@@ -1,0 +1,27 @@
+/* Movimento (micro.js). Só vale no celular do painel e durante a viagem no canvas; o quadro parado não anima */
+.mi-rastro{overflow:visible;pointer-events:none;left:0;top:0;z-index:0}.mi-rastro path{fill:none;stroke:#5cd394;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.mi-rastro .aura{stroke-width:18;opacity:.2}
+.mi-mundo{pointer-events:none}
+.node .phone,#world29 .vnode>.vphone,.lgt{transition:outline-color .25s ease-out}
+.node.mi-indo.mi-indo .phone,#world29 .mi-indo>.vphone,.mi-indo>.lgt.lgt,.mi-indo>.map.map,.mi-indo>.lg-mapa.lg-mapa{outline-color:#61ee9a00!important}
+#question:not([hidden]),#ask29:not([hidden]){animation:mi-abre .36s cubic-bezier(.22,1,.36,1)}@keyframes mi-abre{from{opacity:0;scale:.96}}
+#toast29:not([hidden]){animation:mi-sobe .46s cubic-bezier(.22,1,.36,1)}@keyframes mi-sobe{from{opacity:0;translate:0 26px}}
+.mi-perg{position:fixed;z-index:7;box-sizing:border-box;padding:17px;border:1px solid #74dea0;border-radius:19px;background:#232624;box-shadow:0 12px 34px #0006;overflow:hidden;pointer-events:none;font:600 15px Manrope}
+.mi-perg p{font-size:14px;color:#bdcbbf;margin:8px 0}.mi-perg button{display:block;width:100%;text-align:left;margin-top:6px}.mi-perg .suggest{background:#284f39;color:#cef7d9;border-color:#458760}
+.mi-perg .foi.foi,.mi-eco.mi-eco{background:#338449!important;color:#fff!important;border-color:#5cd394!important}
+.live,#v29 .device29{position:relative}
+.mi-velho{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}.live .mi-velho{border-radius:20px}.live .mi-velho .phone{outline:0}.live .phone.mi-cima,.device29 .vphone.mi-cima{z-index:3}#v29 .device29 .mi-cima{position:relative}
+.mi-toque{position:absolute;z-index:6;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(17,40,26,.22);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.4);pointer-events:none}
+/* o quadro parado fica parado; o celular do painel usa os movimentos de micro.js */
+.node:not(.mi-toca) .phone.native,.node:not(.mi-toca) .phone.native *,.node:not(.mi-toca) .phone.native *::after{animation:none!important}
+.live .native .drawer,.live .native .stamp{animation:none}
+.live .native .content .timeline .wait{animation:mi-pulsa 1.6s ease-out infinite}@keyframes mi-pulsa{0%{box-shadow:0 0 0 0 #33844955}70%,100%{box-shadow:0 0 0 11px #33844900}}
+.live .native .skel{animation:load 1.4s ease-in-out infinite alternate}
+.device29 .skeleton .sk,.device29 .sktile .sk{background-image:linear-gradient(100deg,transparent 30%,#f7fbf8cc 50%,transparent 70%);background-size:250% 100%;background-position:130% 0;background-repeat:no-repeat;animation:mi-brilho 1.4s ease-in-out infinite}@keyframes mi-brilho{to{background-position:-60% 0}}
+.mi-parada .device29 .sk,.paused .live .native *{animation-play-state:paused!important}
+.live .native .toggle input{transition:background-color .2s ease}.live .native .toggle input:before{transition:transform .38s cubic-bezier(.34,1.4,.5,1)}
+.live .native .choice,.live .native .plan{transition:box-shadow .2s ease,background-color .2s ease,outline-color .2s ease}.live .native .segment label{transition:color .2s ease,background-color .2s ease}
+.live .native .field input,.live .native select{transition:border-color .2s ease,box-shadow .2s ease}.live .native .field input:focus{border-color:#338449;box-shadow:0 0 0 3px #33844926;outline:0}
+.live .segment.mi-corre{position:relative}.live .native .segment.mi-corre label:has(:checked){background:none;box-shadow:none}.mi-aba{position:absolute;background:#fff;box-shadow:0 2px 6px #0001}.live .segment.mi-corre label{z-index:1}
+.progress div{transition:width .5s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+[data-mi-n]{position:relative;color:transparent!important}[data-mi-n]::after{content:attr(data-mi-n);position:absolute;inset:0;color:var(--mi-cor);text-align:inherit}
