@@ -23,13 +23,18 @@ function contas(st){
  if(st.pix)pagas.push({id:'pix',t:'Pix para '+st.pix.nome,s:'Enviado hoje',v:st.pix.v,data:HOJE,forma:'Saldo Pay',para:st.pix.nome,cod:'IGR-PIX-7K2M-0610'})
  if(st.recarga)pagas.push({id:'recnova',t:'Recarga de '+String(st.recarga.e).replace('.',',')+' kWh',s:'Paga hoje',v:st.recarga.c,data:HOJE,forma:'Saldo de recarga',para:'iGreen, Estação Paulista',cod:'IGR-REC-5T8Q-0610'})
  if(st.p){const [t,s,v]=dados.falta[st.p];agora.push(espera(st.p,{k:st.p,t,s,v,ir:st.p==='luz'?'comprovante':'quitar'}))}
- if(tem(st,'luz')){if(st.paga)pagas.push({id:'luz10',t:'Conta de luz, outubro',s:'Paga hoje',v:dados.conta,data:HOJE,forma:forma('luz'),para:'iGreen',cod:'IGR-LUZ-4F7A-0610'});else agora.push(espera('luz',{k:'luz',t:'Conta de luz de outubro',s:'Vence em 5 dias, 11/10',curto:'Vence em 11/10',v:dados.conta,ir:'pagar'}))}
- if(tem(st,'cel'))depois.push({k:'cel',t:'Plano de celular',s:'Renova em 15/10',v:dados.plano,ir:'uso'})
- if(tem(st,'seg'))depois.push({k:'seg',t:'Seguro do carro',s:'Vence em 20/10',v:dados.parcela,ir:'apolice'})
+ const F=window.Faturas,fl=F?F.lista(st):[],fat=id=>fl.find(f=>f.id===id),conf=[]
+ for(const f of fl){if(f.grupo==='vencida'){const c=F.CONTINUA[f.sit];agora.push({k:f.k,fat:f.id,t:f.t,s:F.FALA[f.sit]||`Vencida há ${f.dias===1?'1 dia':f.dias+' dias'}, valor de hoje`,v:f.total/100,ir:c?c[0]:'fpix',cta:c?c[1]:''})}
+  if(f.grupo==='confirma')conf.push({k:f.k,fat:f.id,t:f.t,s:F.FALA[f.sit],v:f.total/100,ir:F.CONTINUA[f.sit][0]})
+  if(f.hoje&&f.id!=='luz-10')pagas.push({...F.paga(f.id,st)})}
+ const livre=k=>!F||fat(k+'-10')?.grupo==='aberta'
+ if(tem(st,'luz')){if(st.paga)pagas.push({id:'luz10',t:'Conta de luz, outubro',s:'Paga hoje',v:dados.conta,data:HOJE,forma:forma('luz'),para:'iGreen',cod:'IGR-LUZ-4F7A-0610'});else if(livre('luz'))agora.push(espera('luz',{k:'luz',t:'Conta de luz de outubro',s:'Vence em 5 dias, 11/10',curto:'Vence em 11/10',v:dados.conta,ir:'pagar'}))}
+ if(tem(st,'cel')&&livre('cel'))depois.push({k:'cel',t:'Plano de celular',s:'Renova em 15/10',v:dados.plano,ir:'uso'})
+ if(tem(st,'seg')&&livre('seg'))depois.push({k:'seg',t:'Seguro do carro',s:'Vence em 20/10',v:dados.parcela,ir:'apolice'})
  if(st.analise&&st.analise!=='luz'&&dados.falta[st.analise]){const [t,,v]=dados.falta[st.analise];pagas.push({id:'pedido',t,s:'Paga hoje',v,data:HOJE,forma:forma(st.analise),para:st.analise==='seg'?'BP Seguradora':'iGreen',cod:'IGR-PED-9C3D-0610'})}
- if(tem(st,'luz'))pagas.push({id:'luz9',t:'Conta de luz, setembro',s:'Paga',v:dados.anterior,data:'10/09/2026, 09:18',forma:'Pix',para:'iGreen',cod:'IGR-LUZ-2B6E-1009'})
+ if(tem(st,'luz')&&(st.venc||[]).includes('luz'))pagas.push(F.paga('luz-08',st));else if(tem(st,'luz'))pagas.push({id:'luz9',t:'Conta de luz, setembro',s:'Paga',v:dados.anterior,data:'10/09/2026, 09:18',forma:'Pix',para:'iGreen',cod:'IGR-LUZ-2B6E-1009'})
  if(tem(st,'rec')&&!st.nova)pagas.push({id:'rec',t:'Recarga de 18,4 kWh',s:'Paga',v:dados.recarga,data:'02/10/2026, 19:31',forma:'Saldo de recarga',para:'iGreen, Estação Paulista',cod:'IGR-REC-1H4W-0210'})
- return {agora,depois,pagas}
+ return {agora,depois,pagas,conf}
 }
 // o número só aparece quando a pessoa precisa agir. Renovação, análise e parcela distante não acendem aviso
 const avisos=st=>({carteira:contas(st).agora.length,servicos:st.corrigir?1:0})
@@ -48,11 +53,11 @@ const bt=(t,to,cl='',mais='')=>`<button type="button" class="barra-bt ${cl}" dat
 const quatro=[['Pix','fazer um Pix','pix'],['Pagar','pagar uma conta','pagar'],['Receber','receber dinheiro','receber'],['Cartão','usar o cartão','cartao']]
 const acoes=()=>`<div class="barra-acoes">${quatro.map(([t,p,i])=>`<button type="button" data-pay="${p}">${svg(IC[i],23)}${t}</button>`).join('')}</div>`
 const secao=(t,s,cl='')=>`<section class="barra-sec ${cl}"><h3>${t}</h3>${s}</section>`
-const linha=(c,ir,st)=>`<button type="button" class="barra-linha" data-to="${ir(c.ir,st)}"${c.esp?` data-k="${c.k}"`:''}>${img(c.k)}<span>${c.t}<small>${c.curto||c.s}</small></span><strong>${din(c.v)}</strong>${svg(IC.vai,18)}</button>`
+const linha=(c,ir,st)=>`<button type="button" class="barra-linha" data-to="${ir(c.ir,st)}"${c.esp?` data-k="${c.k}"`:''}${c.fat?` data-fat="${c.fat}"`:''}>${img(c.k)}<span>${c.t}<small>${c.curto||c.s}</small></span><strong>${din(c.v)}</strong>${svg(IC.vai,18)}</button>`
 function blocoAgora(l,st,ir){
  const [a,...r]=l
  return `<section class="barra-sec barra-agora"><h3>${l.length===1?'Para pagar':l.length+' contas para pagar'}</h3>
- <div class="barra-conta">${img(a.k)}<span>${a.t}<small>${a.s}</small></span></div><div class="barra-valor">${din(a.v)}</div>${bt({quitar:'Pagar agora',comprovante:'Enviar comprovante',boleto:'Ver boleto',pixconta:'Ver código Pix'}[a.ir]||'Pagar com Pix',ir(a.ir==='pagar'?'pixconta':a.ir,a.ir==='pagar'?{...st,pagando:'luz'}:st),'',a.esp||a.ir==='pagar'?`data-k="${a.k}"`:'')}${a.ir==='pagar'?bt('Pagar de outra forma',ir('pagar',st),'barra-sec2'):''}
+ <div class="barra-conta">${img(a.k)}<span>${a.t}<small>${a.s}</small></span></div><div class="barra-valor">${din(a.v)}</div>${bt({quitar:'Pagar agora',comprovante:'Enviar comprovante',boleto:'Ver boleto',pixconta:'Ver código Pix'}[a.ir]||a.cta||'Pagar com Pix',ir(a.ir==='pagar'?'pixconta':a.ir,a.ir==='pagar'?{...st,pagando:'luz'}:st),'',a.fat?`data-fat="${a.fat}"`:a.esp||a.ir==='pagar'?`data-k="${a.k}"`:'')}${a.fat?bt('Ver detalhes',ir('fdetalhe',st),'barra-sec2',`data-fat="${a.fat}"`):''}${a.ir==='pagar'?bt('Pagar de outra forma',ir('pagar',st),'barra-sec2'):''}
  ${r.length?`<div class="barra-lista">${r.map(c=>linha(c,ir,st)).join('')}</div>`:''}</section>`
 }
 // esconder o saldo é uma escolha só, dividida com partes/pay: quem escondeu na Home não vê o valor aqui
@@ -61,10 +66,10 @@ function blocoPay(st){
  const v=din(typeof st.pay==='number'?st.pay:dados.saldoPay),fala=oculto?'Mostrar saldo':'Esconder saldo'
  return `<section class="barra-sec barra-pay"><div class="pay-bloco barra-saldo${oculto?' pay-oculto':''}"><span>Saldo na conta Pay<strong data-pay-saldo="${v}">${oculto?'<span aria-hidden="true">R$&nbsp;••••••</span><span class="pay-voz">Saldo escondido</span>':v}</strong></span>${window.payParte?`<button type="button" class="pay-olho barra-olho" data-pay-olho aria-label="${fala}" title="${fala}">${svg('M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0').replace('</svg>','<path d="M4 4l16 16"/></svg>')}</button>`:img('pay')}</div>${acoes()}</section>`
 }
-const blocoSemPay=(st,ir)=>`<section class="barra-sec"><div class="barra-conta">${img('pay')}<span>Conta Pay grátis<small>Só para Pix, pagar, receber e cartão. Abra se quiser.</small></span></div>${acoes()}${st.payAnalise?'<button type="button" class="barra-bt barra-sec2" data-pay="">Conta em análise</button>':`<button type="button" class="barra-bt barra-sec2" data-to="${ir('abrirpay',st)}">Conhecer a conta Pay</button>`}</section>`
+const blocoSemPay=(st,ir)=>`<section class="barra-sec eco-abre">${st.payAnalise?'<h3>Sua conta iGreen Pay está em análise</h3><p>Quando estiver pronta, o Pix e o cartão aparecem aqui.</p>':`<h3>Abra sua conta iGreen Pay</h3><p>Com ela você usa Pix, paga contas, recebe dinheiro e pede o cartão.</p><button type="button" class="barra-bt" data-to="${ir('abrirpay',st)}">Abrir conta grátis</button>`}</section>`
 const blocoRecarga=(st,ir)=>`<section class="barra-sec barra-rec">${img('rec')}<span>Saldo para recarregar<strong>${din(st.saldo??dados.saldoRecarga)}</strong></span><button type="button" class="barra-mini" data-to="${ir('recargas',st)}" aria-label="Ver recargas">Ver</button></section>`
 function carteira(estado={},{ir=api.ir}={}){
- const st=estado,{agora,depois,pagas}=contas(st),semServico=!(st.s||[]).length&&!st.p&&!st.analise
+ const st=estado,{agora,depois,pagas,conf}=contas(st),semServico=!(st.s||[]).length&&!st.p&&!st.analise
  let vazio=''
  if(!agora.length)vazio=semServico
   ?`<section class="barra-sec barra-vazio"><img src="${api.base}530a9345d0.webp" alt=""><h3>Suas contas vão aparecer aqui</h3><p>Quando você tiver um serviço, a gente mostra o valor e o vencimento.</p>${bt('Ver serviços',ir('servicos',st))}</section>`
@@ -72,17 +77,18 @@ function carteira(estado={},{ir=api.ir}={}){
  return `<div class="barra-carteira">
  <div class="barra-topo"><h2>Carteira</h2><button type="button" class="barra-ajuda" aria-label="Ajuda" data-to="${ir('ajuda',st)}">${svg(IC.ajuda)}</button></div>
  ${agora.length?blocoAgora(agora,st,ir):vazio}
- ${st.pay||st.pay===0?blocoPay(st):''}
+ ${conf.length?secao('Em confirmação',`<div class="barra-lista">${conf.map(c=>linha(c,ir,st)).join('')}</div>`):''}
+ ${window.Faturas?Faturas.entrada(st):''}
+ ${st.pay||st.pay===0?blocoPay(st):blocoSemPay(st,ir)}
  ${tem(st,'rec')?blocoRecarga(st,ir):''}
  ${depois.length?secao('Próximas',`<div class="barra-lista">${depois.map(c=>linha(c,ir,st)).join('')}</div>`):''}
  ${pagas.length?secao('Já pagas',`<div class="barra-lista">${pagas.map(c=>`<button type="button" class="barra-linha" data-comp="${c.id}"><span>${c.t}<small>${c.s}</small></span><strong>${din(c.v)}</strong>${svg(IC.vai,18)}</button>`).join('')}</div>`):''}
- ${st.pay||st.pay===0?'':blocoSemPay(st,ir)}
  </div>`
 }
 // conteúdo da folha do comprovante; quem integra põe dentro de drawer()
 function comprovante(id,estado={}){
- const c=contas(estado).pagas.find(x=>x.id===id);if(!c)return ''
- return `<div class="barra-comp"><h2>Comprovante</h2><p>${c.t}</p><div class="barra-valor">${din(c.v)}</div>${[['Situação','Pago'],['Data e hora',c.data],['Forma',c.forma],['Quem pagou',typeof pessoa==='function'?pessoa():'Rafael Moura'],['Quem recebeu',c.para],['Código',c.cod]].map(([a,b])=>`<div class="barra-dado"><span>${a}</span><strong>${b}</strong></div>`).join('')}<button type="button" class="barra-bt" data-envia="${id}">Enviar comprovante</button><button type="button" class="barra-bt barra-sec2" data-dismiss>Fechar</button></div>`
+ const c=contas(estado).pagas.find(x=>x.id===id)||window.Faturas?.paga(id,estado);if(!c)return ''
+ return `<div class="barra-comp"><h2>Comprovante</h2><p>${c.t}</p><div class="barra-valor">${din(c.v)}</div>${[...(c.partes||[]),['Situação','Pago'],['Data e hora',c.data],['Forma',c.forma],['Quem pagou',typeof pessoa==='function'?pessoa():'Rafael Moura'],['Quem recebeu',c.para],['Código',c.cod]].map(([a,b])=>`<div class="barra-dado"><span>${a}</span><strong>${b}</strong></div>`).join('')}<button type="button" class="barra-bt" data-envia="${id}">Enviar comprovante</button><button type="button" class="barra-bt barra-sec2" data-dismiss>Fechar</button></div>`
 }
 // tela inteira, com a barra: use dentro de <div class="phone native">
 const tela=(estado,o)=>`<div class="content barra-content">${carteira(estado,o)}</div>${barra('carteira',estado,o)}`

@@ -10,11 +10,11 @@ for(const line of (raw+'\n'+auto+'\n'+rawCasas).split('\n')){
 }
 for(let p=1;p<=3;p++)groups[p].forEach((id,i,a)=>nodes[id].next=a[i+1]||(p===1?'1.2':p===2?'4.4':'4.6'))
 for(const c of CASAS){const n=nodes[c.id],um=c.cadeias[0][0];n.next=c.no[um];n.cta=PASSOS[um][0]}
-nodes['4.3b'].type='sucesso';for(const id in tipoDe)if(tipoDe[id]==='pago')Object.assign(nodes[id],{type:'sucesso',anim:true})
+nodes['4.3b'].type='sucesso';for(const id in tipoDe)if(['pago','fpago'].includes(tipoDe[id]))Object.assign(nodes[id],{type:'sucesso',anim:true})
 for(const id of LoginQuadro.ids){const n=nodes[id]={...LoginQuadro.nos[id],ref:'-',desc:'',cta:'',q:'',problem:'',next:null};if(!n.alt)groups[0].push(id)}
-const saiDe={economia:['pagar','1.3a'],pagar:['boleto','senha','4.3e'],quitar:['boleto','senha','4.3e'],tconf:['boleto','senha'],pixconta:['pagar','4.3e'],boleto:['4.3e'],senha:['4.3e'],apolice:['3.18','3.17a','3.17'],recargas:['4.18a','4.18m'],servicos:['1.2a','1.2b','1.2c','1.2f','4.17a'],comeco:['2.2'],posto:['mapa','veiculos','addsaldo','comorec'],mapaposto:['confira'],confira:['addsaldo'],veiculos:['0.6d'],pago:['1.3a'],quitado:['1.3a'],pixok:['1.3a']}
+const saiDe={economia:['pagar','1.3a'],pagar:['boleto','senha','4.3e'],quitar:['boleto','senha','4.3e'],tconf:['boleto','senha'],pixconta:['pagar','4.3e'],boleto:['4.3e'],senha:['4.3e'],apolice:['3.18','3.17a','3.17'],recargas:['4.18a','4.18m'],cashback:['1.3a'],servicos:['1.2a','1.2b','1.2c','1.2f','4.17a'],comeco:['2.2'],posto:['mapa','veiculos','addsaldo','comorec'],mapaposto:['confira'],confira:['addsaldo'],veiculos:['0.6d'],pago:['1.3a'],quitado:['1.3a'],pixok:['1.3a'],fdetalhe:['fpix','fboleto','fcartao','fconfere'],fdia:['fpix','fboleto','fcartao'],fpix:['fpago','fpixfim','fconfere'],fpixfim:['fpix','fconfere'],fconfere:['fpago'],fcartao:['fpago','frecusado','fbanco'],frecusado:['fcartao','fpix'],fbanco:['fpago','fpix'],fboleto:['fcompensa'],fcompensa:['fpago'],flista:['fpix','fdetalhe','fdia','fcomp','fnada'],fcomp:['flista']}
 // 'boleto' e 'senha' ficam na própria linha quando ela tem; senão, na linha da conta de luz ou do pedido
-const saiCasa=n=>(saiDe[tipoDe[n.id]]||[]).map(k=>nodes[k]?k:casaPorId[n.base].no[k]||(tipoDe[n.id]==='quitar'?casaPorId['4.3']:casaPorId['4.4']).no[k]).filter(k=>k&&k!==n.id)
+const saiCasa=n=>(saiDe[tipoDe[n.id]]||[]).map(k=>nodes[k]?k:casaPorId[n.base].no[k]||(k[0]==='f'&&k!=='falhou')?casaPorId[n.base].no[k]:(tipoDe[n.id]==='quitar'?casaPorId['4.3']:casaPorId['4.4']).no[k]).filter(k=>k&&k!==n.id)
 const exits=n=>!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):n.p===4?[...new Set([n.next,...(n.alt?saiCasa(n):[...casaPorId[n.id].cadeias.map(c=>casaPorId[n.id].no[c[0]]),...(casaPorId[n.id].no.pagar?[casaPorId[n.id].no.pagar]:[]),...(n.id==='4.2'?['2.2','3.2','1.2f']:n.id==='4.3'?['4.3f']:[])])])].filter(k=>nodes[k]):[n.next,...n.children,...({'1.2':['4.17a','4.19a'],'1.2c':['4.17a'],'1.3':['1.2a','1.2b','1.2c','1.2f','4.17a'],'1.3b':['1.2d','1.3c','0.10a'],'2.15':['4.4a'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
 const cars=['BYD Dolphin Mini • RMA2E41','Fiat Pulse flex • SQX4F82','Fiat Mobi flex • MOB1A23'],plans=['Premium','Basic','Parcial'],money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const row=(a,b='')=>'<div class="row">'+a+'<strong>'+b+'</strong></div>'
@@ -34,6 +34,8 @@ function box(x,y,cl,s,attrs=''){return '<div class="pos '+cl+'" style="left:'+x+
 const list=()=>Object.values(nodes).filter(n=>n.p===prod&&(!n.original||mode===1))
 // as telas do login original só aparecem em "Estados"
 const modoDe=id=>nodes[id].original?1:0
+// telas de fatura mostram antes, depois e motivo
+const antesDe=n=>PASSOS[tipoDe[n.id]]?.[5]||(casaPorId[n.id]?.venc.length?'A Home só conhecia a conta a vencer. Uma conta vencida não aparecia.':'')
 const legends=['⟶ A pessoa segue','⇢ Outro estado','⇢ Deu errado','↶ Volta','◇ Decisão','➜ Outro fluxo']
 const codes={G:'index',S:'seguro',V:'seguro-v2'}
 let originals={}
@@ -86,7 +88,7 @@ function draw(){
  if(diff&&n.ref!=='-')html+=before(n)
  let cuts=(n.anim?'<button class="short" data-replay="'+id+'">↻　Repetir a animação</button>':'')+exits(n).map((k,i)=>'<button class="short '+(nodes[k].error?'bad':'')+'" data-jump="'+k+'">'+(nodes[k].p!==prod?'➜':nodes[k].x<=X&&nodes[k].y<=Y?'↶':'→')+' '+k+' · '+(i?nodes[k].title:n.cta)+'</button>').join('')
  html+=box(X,Y,'node',map?'<button class="map">'+label+'<small>'+n.type+(n.ref==='-'?' · novo':'')+'</small></button>':'<div class="caption">'+label+' <small> '+(n.ref==='-'?'· novo':'')+'</small></div>'+phone(n)+(diff?'':cuts),'data-id="'+id+'"')
- if(diff){if(n.ref==='-')html+=box(X+430,Y,'why','<b>Por que incluir</b><p>'+newNotes[id]+'</p><b>Como funciona</b><p>'+n.cta+'</p>');continue}
+ if(diff){if(n.ref==='-')html+=box(X+430,Y,'why',antesDe(n)?'<b>Antes</b><p>'+antesDe(n)+'</p><b>Depois</b><p>'+(PASSOS[tipoDe[id]]?.[1]||n.desc)+'</p><b>Motivo</b><p>'+(n.alt?newNotes[id]:'Quem está com conta vencida vê logo o valor certo e o que fazer.')+'</p>':'<b>Por que incluir</b><p>'+newNotes[id]+'</p><b>Como funciona</b><p>'+n.cta+'</p>');continue}
  if(states){html+=box(X,Y-90,'route',n.type);if(n.alt)wire(id,'M'+(X-175)+' '+cy+' H'+(X-8),n.error?2:1);continue}
  if(!n.alt&&n.q){html+=box(X+594,cy-88,'diamond','<span>'+n.q+'</span>','data-d="'+id+'"')+(nodes[n.next].p===prod?box(X+820,cy-6,'route',n.cta):'')}
  if(!n.alt&&nodes[n.next].x>X&&nodes[n.next].p===prod){
@@ -125,6 +127,7 @@ function drawCasas(html,map){
  for(const t of c.soltas){const v=nodes[segueDe(c,t)],n=nodes[c.no[t]];if(VEM[t].length&&t!=='falhou'&&v?.p===4)fio(n.id,v.id,'M'+(n.x+390)+' '+(cy+(map?20:120))+' h30 V'+volta+' H'+(v.x-58)+' V'+(cy+(map?20:40))+' H'+(v.x-9),3)} // da tela fora do caminho para onde ela segue
  if(c.no.pagar){const n=nodes[c.no.pagar];fio(c.id,n.id,'M'+(X+390)+' '+cy+' h40 V'+bus+' H'+(n.x-50)+' V'+cy+' H'+(n.x-9),0)} // a Home também paga direto
  if(c.id==='4.3'){const a=nodes['4.3a'],d=nodes['4.3e'],b=topo-(map?31:99);fio('4.3','4.3f','M'+(X+390)+' '+cy+' h40 V'+bus+' H'+(nodes['4.3f'].x-50)+' V'+cy+' H'+(nodes['4.3f'].x-9),1);fio('4.3a','4.3e','M'+(a.x+390)+' '+(cy+60)+' h55 V'+b+' H'+(d.x-65)+' V'+(cy+60)+' H'+(d.x-9),2);fio('4.3e','4.3a','M'+d.x+' '+(cy-90)+' h-30 V'+volta+' H'+(a.x-65)+' V'+(cy-90)+' H'+(a.x-9),3)}
+ {const r=rotaDaCasa(c);for(let i=1;i<r.length;i++)if(r[i]!==c.id&&!paths[r[i-1]+'_'+r[i]]){const a=nodes[r[i-1]],b=nodes[r[i]];if(b.x>a.x)fio(a.id,b.id,'M'+(a.x+390)+' '+(cy+60)+' h55 V'+(topo-(map?31:99))+' H'+(b.x-65)+' V'+(cy+60)+' H'+(b.x-9),1);else fio(a.id,b.id,'M'+a.x+' '+(cy-(map?25:90))+' h-30 V'+volta+' H'+(b.x-65)+' V'+(cy-(map?25:90))+' H'+(b.x-9),3)}} // caminhos que voltam ou pulam uma tela
  w=Math.max(w,x);y=topo+alt+(map?90:28+Math.max(...ids.map(id=>exits(nodes[id]).length))*62+(c.id==='4.16'?120:90))
  }
  W=w+200;H=y+100
@@ -170,7 +173,7 @@ $('#less').onclick=()=>scale(.8);$('#more').onclick=()=>scale(1.25)
 $('#fit').onclick=()=>{mi.mexeu();zoom=Math.min((innerWidth-(play?460:40))/W,(innerHeight-160)/H);x=(innerWidth-(play?450:0)-W*zoom)/2;y=(innerHeight-H*zoom)/2;apply()}
 function step(i){if(play)return move(i);let a=list(),j=a.findIndex(n=>n.id===selected);focusNode(a[(j+i+a.length)%a.length].id)}
 $('#left').onclick=()=>step(-1);$('#right').onclick=()=>step(1);$('#slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);document.getAnimations().forEach(a=>a.playbackRate=slow?.4:1)}
-onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
+onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.closest('.live .eco'))$('.live [data-calcula]').click();if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
  if(e.key===' '&&play){e.preventDefault();toggle();return}
  let k={ArrowLeft:'left',ArrowRight:'right','+':'more','=':'more','-':'less','0':'fit','/':'find'}[e.key];if(k){e.preventDefault();if(k==='find')$('#find').focus();else $('#'+k).click()}}
 onhashchange=()=>{let id=location.hash.slice(1);id=ANTIGOS[id]||id;if(nodes[id])jump(id)}

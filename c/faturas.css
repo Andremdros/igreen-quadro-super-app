@@ -1,0 +1,32 @@
+/* Faturas. Prefixo fat-. O resto vem de native.css, casas.css e barra.css */
+.phone.native .fat-painel .cs-prazo small{color:#76510f}.phone.native .fat-painel .cs-prazo:not(.cs-espera) small{color:#525f56}
+.phone.native .fat-painel .cs-espera{background:#fff4e0;color:#3b2a08}.phone.native .fat .cs-selo{margin:0}.fat-junto{white-space:nowrap}
+.phone.native .fat-fala{font-size:15px;line-height:1.4;margin:10px 2px 0;color:#3f4c43}.phone.native .fat-fala:empty{display:none}
+.phone.native .page>.fat-fala{margin:0 4px}
+.phone.native .fat-ic{width:64px;height:64px;border-radius:20px;background:#fff4e0;color:#76510f;display:grid;place-items:center;flex-shrink:0}
+.phone.native .fat-mini{margin-top:10px}
+.phone.native .fat-mini button{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;padding:7px 2px;background:none;color:#17211b;font-size:15px;font-weight:700;line-height:1.3;border-radius:0;border-top:1px solid #e5ebe7}
+.phone.native .fat-mini img{width:38px;height:38px;object-fit:contain}.phone.native .fat-mini span{flex:1;min-width:0}.phone.native .fat-mini strong{font-weight:800;white-space:nowrap}.phone.native .fat-mini svg{color:#525f56;margin-left:-4px}
+.phone.native .fat-entrada{width:100%;min-height:62px;display:flex;align-items:center;gap:12px;text-align:left;padding:9px 14px;border-radius:22px;background:#fff;color:#17211b;font-size:15px;font-weight:800;line-height:1.3}
+.phone.native .fat-entrada>span:nth-child(2){flex:1}.phone.native .fat-entrada>svg{color:#525f56}
+.phone.native .cs-serv+.fat-entrada{width:calc(100% - 32px);margin:10px 16px 0;padding:9px 14px;background:#fff;border-radius:22px;font-size:15px}
+.phone.native .fat-filtros{display:flex;gap:6px}
+.phone.native .fat-filtros button{flex:1 1 auto;min-width:48px;min-height:48px;padding:0 10px;border-radius:23px;background:#fff;color:#3f4c43;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px #dbe4de}
+.phone.native .fat-filtros [aria-pressed=true]{background:#276638;color:#fff;box-shadow:none}
+.phone.native .fat-grupo>h3{display:flex;justify-content:space-between;gap:10px;margin:8px 4px 8px}.phone.native .fat-grupo>h3 span:last-child{white-space:nowrap}
+.phone.native .fat-grupo .paper+.paper{margin-top:10px}
+.phone.native .fat-lista,.phone.native .fat-vencida{padding:6px 15px}.phone.native .fat-vencida{padding-bottom:15px;box-shadow:inset 0 0 0 2px #e0a03a}.phone.native .fat-vencida .cs-bt{margin-top:4px}.phone.native .fat-vencida small{color:#76510f}
+.phone.native button.fat-linha{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:8px 0;border-radius:0;background:none;color:#131916;text-align:left;font-size:15px;line-height:20px;font-weight:700}
+.phone.native button.fat-linha+button.fat-linha{border-top:1px solid #e5ebe7}
+.phone.native .fat-obs{font-size:14px;line-height:1.4;margin:6px 4px 0}
+.phone.native .fat-vazio{text-align:center;padding:22px 17px}.phone.native .fat-vazio i{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#e3f1e7;color:#276638;display:grid;place-items:center}
+.phone.native .fat-topo{text-align:center}.phone.native .fat-topo small{font-size:15px;margin-top:10px}
+.phone.native .fat-chip{display:inline-block;padding:6px 13px;border-radius:15px;background:#e3f1e7;color:#205a30;font-size:15px;font-weight:800}.phone.native .fat-atraso .fat-chip{background:#ffe2a8;color:#5c3c00}
+.phone.native .fat-num{font-size:38px;line-height:1.2;font-weight:800;letter-spacing:-1.4px;color:#1f5c31;font-variant-numeric:tabular-nums}
+.phone.native .fat .row strong{white-space:nowrap;max-width:none}.phone.native .fat-total{font-weight:800}.phone.native .fat .fat-total span{color:#131916}.phone.native .fat .fat-total strong{font-size:18px;color:#1f5c31}
+.phone.native .fat-nota{padding:13px 15px;border-radius:17px;background:#e3e8e5;font-size:15px;line-height:1.4;color:#17211b}.phone.native .fat-nota b{display:block;font-weight:800}.phone.native .fat-nota span{font-weight:500;color:#3f4c43}
+.phone.native .fat .stamp{width:76px;height:76px;margin:28px auto 26px}.phone.native .fat .fat-espera{background:#8a5a0c;box-shadow:0 0 0 12px #8a5a0c18,0 0 0 25px #8a5a0c0b}
+.phone.native .fat .cs-dupla{margin-top:0}.phone.native .fat .foot{padding-top:0}
+.phone.native .fat-cartoes .choice:first-child{margin-top:0}
+.phone .fat button:focus-visible,.phone .fat-painel button:focus-visible,.phone .fat-entrada:focus-visible{outline:3px solid #0f3d20;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.phone.native .fat .stamp{animation:none}}

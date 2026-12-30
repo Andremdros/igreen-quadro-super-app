@@ -1,7 +1,7 @@
 let following=true,route=[],index=0,running=false,speed=1,elapsed=0,last=0,custom=false,pathName='',ended=false,historyIds=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const routes=[{},{'Primeiros passos':Object.assign(['1.2','1.2d','1.2','1.3','1.3a','1.2'],{todo:1}),'Interesse em luz':Object.assign(['4.2','4.2b','1.2a','2.2'],{todo:1}),'Interesse em seguro':Object.assign(['4.2','4.2b','1.2b','3.2'],{todo:1}),'Club':Object.assign(['4.2','4.2b','1.2c','1.3'],{todo:1})},
 {'Sem a conta em mãos':['2.4a','2.4b'],'Conta em aberto':['2.7b'],'Empresa':['2.7d'],'Com testemunha':['2.9a'],'Titular diferente':['2.7c'],'Conta antiga':['2.7a'],'Sem permissão':['2.5a','2.4a','2.4b'],'Consumo ilegível':['2.6b'],'Cartão automático':['2.10a'],'Não aprovado':['2.14b'],'Retomada':['2.4d','2.4e','2.4'],'Senha errada':['2.12a','2.12'],'Documento devolvido':['2.14a',...groups[2].slice(7,14)]},
-{'Comparar associação':['3.2a'],'Carro não encontrado':['3.3a','3.3'],'Carro não aceito':['3.3b'],'Zero km':['3.3c'],'Basic':['3.5a'],'Parcial':['3.5b'],'Pacote completo':['3.8a'],'Extras individuais':['3.8b'],'Cartão':['3.9a'],'Boleto':['3.9b'],'Pagamento recusado':['3.11a','3.9','3.10','3.11'],'Sem vistoria':['3.12b'],'Proposta recusada':['3.12a'],'Desistência':['3.12c','3.12d'],'Pix':['3.11c'],'Refazer fotos':['3.14a','3.14'],'Retomar cotação':['3.3d','3.3'],'Sinistro':['3.17a']},{...Object.fromEntries(CASAS.slice(1).map(c=>[c.nome,Object.assign(rotaDaCasa(c),{todo:1})])),'Pagamento não concluído':Object.assign(['4.3','4.3a','4.3e','4.3a','4.3g','4.3b','4.3c'],{todo:1}),'Pagar a luz com boleto':Object.assign(['4.4','4.4b','4.4e','4.4c','4.4'],{todo:1}),'Pagar a luz com cartão':Object.assign(['4.4','4.4b','4.4f','4.4c','4.4'],{todo:1}),'Conta da Enel em aberto':Object.assign(['4.3f','2.7b','2.8'],{todo:1})}]
+{'Comparar associação':['3.2a'],'Carro não encontrado':['3.3a','3.3'],'Carro não aceito':['3.3b'],'Zero km':['3.3c'],'Basic':['3.5a'],'Parcial':['3.5b'],'Pacote completo':['3.8a'],'Extras individuais':['3.8b'],'Cartão':['3.9a'],'Boleto':['3.9b'],'Pagamento recusado':['3.11a','3.9','3.10','3.11'],'Sem vistoria':['3.12b'],'Proposta recusada':['3.12a'],'Desistência':['3.12c','3.12d'],'Pix':['3.11c'],'Refazer fotos':['3.14a','3.14'],'Retomar cotação':['3.3d','3.3'],'Sinistro':['3.17a']},{...Object.fromEntries(CASAS.slice(1).map(c=>[c.nome,Object.assign(rotaDaCasa(c),{todo:1})])),'Pagamento não concluído':Object.assign(['4.3','4.3a','4.3e','4.3a','4.3g','4.3b','4.3c'],{todo:1}),'Pagar a luz com boleto':Object.assign(['4.4','4.4b','4.4e','4.4c','4.4'],{todo:1}),'Pagar a luz com cartão':Object.assign(['4.4','4.4b','4.4f','4.4c','4.4'],{todo:1}),'Já paguei o Pix':Object.assign(['4.26','4.26a','4.26b','4.26c','4.26'],{todo:1}),'Cartão não aprovado, pagar com Pix':Object.assign(['4.27','4.27a','4.27b','4.27c','4.27e','4.27'],{todo:1}),'Nenhuma fatura em aberto':Object.assign(['4.25','4.25a','4.25d','4.25'],{todo:1}),'Conta da Enel em aberto':Object.assign(['4.3f','2.7b','2.8'],{todo:1})}]
 function build(p,key){
  let a=groups[p].slice(),b=routes[p][key]
  if(b?.todo)return [...b]
@@ -32,11 +32,14 @@ function tail(id){const casa=store.ctx?.casa||(nodes[id].p===4?nodes[id].base:'1
 // a situação da pessoa acompanha o caminho: muda quando ela contrata, paga ou troca de cliente
 const casaIgual=s=>CASAS.find(c=>!c.p&&c.id!=='4.16'&&c.s.length===s.length&&c.s.every(k=>s.includes(k)))?.id
 // um serviço novo entra e os outros ficam
-function ganha(x,novo){x.s=SERVICOS.filter(k=>k===novo||x.s.includes(k));if(x.p===novo)x.p='';if(x.analise===novo)x.analise='';const y=casaIgual(x.s);if(y&&!x.p)x.casa=y;else{x.casa='4.16';store.livre={s:x.s,p:x.p}}}
+function ganha(x,novo){if(!x.s.includes(novo))x.novos=[...(x.novos||[]),novo];x.s=SERVICOS.filter(k=>k===novo||x.s.includes(k));if(x.p===novo)x.p='';if(x.analise===novo)x.analise='';const y=casaIgual(x.s);if(y&&!x.p)x.casa=y;else{x.casa='4.16';store.livre={s:x.s,p:x.p}}}
 function situacao(id,from){
  const n=nodes[id],t=tipoDe[id],raiz=n.p===4&&!n.alt||id==='1.2'||['2.1','3.1'].includes(id)&&!store.ctx,c=casaDe(n)
  if(!store.ctx||raiz&&store.ctx.casa!==c){store.ctx={...estadoBase(c),casa:c};store.aba=''}
  const x=store.ctx
+ if(raiz)delete x.fat
+ if(ehFatura(t))entraFatura(t,x,tipoDe[from])
+ if(FORMA.includes(t)&&x.fs?.['luz-10']){const {['luz-10']:_,...r}=x.fs;x.fs=r}
  const cobra=k=>{x.pagando=k}
  if(t==='pagar'){cobra('luz');x.fora=x.lista?-1:{boleto:1,senha:2}[tipoDe[from]]??0;x.lista=false;if((+store.light||0)===x.fora)store.light=x.fora?0:1}if(t==='quitar')cobra(x.p||'cel');if(t==='tconf')cobra('cel')
  if(FORMA.includes(t)){if(!x.pagando||x.pagando==='luz'&&x.paga)x.pagando=['4.3','4.17'].includes(n.base)?'cel':'luz'
@@ -96,9 +99,9 @@ function enter(){
  mi.troca(foto,{dir,erro:n.error,atraso:clicou&&!Micro.mao?.closest?.('.live')?Math.min(420,mi.T*.35):0});mi.opcoes(panel)
 }
 // a cobrança do painel segue a conta que está sendo paga agora
-const saidasAgora=n=>{let ex=exits(n);const x=store.ctx;if(x&&FORMA.includes(tipoDe[n.id])&&x.pagando){const f=alvo(cobranca(x.pagando).fim,x);ex=[f,...ex.filter(k=>!['pago','quitado'].includes(tipoDe[k]))]}return [...new Set(ex)]}
+const saidasAgora=n=>{let ex=exits(n);const x=store.ctx;if(x&&ehFatura(tipoDe[n.id]))return [...new Set([...(route[index+1]?[route[index+1]]:[]),...(saiDe[tipoDe[n.id]]||[]).filter(k=>Faturas.desvia(telaFatura(k),x)===telaFatura(k)&&!(k==='fconfere'&&Faturas.escolhida(x)?.grupo==='paga')).map(k=>alvo(k,x)),x.casa])].filter(k=>nodes[k]);if(x&&FORMA.includes(tipoDe[n.id])&&x.pagando){const f=alvo(cobranca(x.pagando).fim,x);ex=[f,...ex.filter(k=>!['pago','quitado'].includes(tipoDe[k]))]}return [...new Set(ex)]}
 const systemStates=new Set('2.2a 2.2b 2.5a 2.6a 2.6b 2.6c 2.6d 2.7a 2.7b 2.7c 2.7d 2.7e 2.7f 2.7g 2.7h 2.8a 2.9a 2.12a 2.13a 2.14a 2.14b 2.14c 2.14d 2.14e 3.2b 3.3a 3.3b 3.4a 3.11a 3.11b 3.11c 3.12a 3.12b 3.13a 3.14a 3.15a 3.15b 3.16a 4.3e'.split(' '))
-const simula=(n,k)=>{const t=tipoDe[n.id],d=tipoDe[k],pg=d==='pago'||d==='quitado';return t==='pixconta'&&pg?'Simular: Pix pago':t==='boleto'&&pg?'Simular: boleto pago':t==='addsaldo'&&d==='posto'?'Simular: Pix do saldo recebido':t==='conectar'&&d==='carregando'?'Simular: cabo conectado':t==='abrirpay'?'Simular: conta aprovada':/^3\.11[bc]$/.test(n.id)?'Simular: pagamento confirmado':d==='falhou'?'Simular: pagamento não concluído':''}
+const simula=(n,k)=>{const t=tipoDe[n.id],d=tipoDe[k],fa={'fpix>fpago':'Pix pago','fpix>fpixfim':'o código venceu','fcartao>fpago':'cartão aprovado','fcartao>frecusado':'cartão não aprovado','fcartao>fbanco':'o banco pede confirmação','fcompensa>fpago':'o banco confirmou','fconfere>fpago':'pagamento localizado'}[t+'>'+d],pg=d==='pago'||d==='quitado';return fa?'Simular: '+fa:t==='pixconta'&&pg?'Simular: Pix pago':t==='boleto'&&pg?'Simular: boleto pago':t==='addsaldo'&&d==='posto'?'Simular: Pix do saldo recebido':t==='conectar'&&d==='carregando'?'Simular: cabo conectado':t==='abrirpay'?'Simular: conta aprovada':/^3\.11[bc]$/.test(n.id)?'Simular: pagamento confirmado':d==='falhou'?'Simular: pagamento não concluído':''}
 function options(n){const ex=saidasAgora(n);let items=ex.map((k,i)=>'<button data-to="'+k+'" class="exit '+(k===route[index+1]?'suggest ':'')+(nodes[k].error?'bad':'')+'">'+(simula(n,k)||(i||n.p===4?nodes[k].title:n.cta))+'</button>');let sys=items.filter((_,i)=>systemStates.has(ex[i]));return items.filter((_,i)=>!systemStates.has(ex[i])).join('')+(n.cta==='Agora não'||n.p===4?'':'<button class="exit" data-to="save">Agora não</button>')+(sys.length?'<div class="muted" style="margin-top:12px">O que pode acontecer</div>'+sys.join(''):'')}
 function refresh(){let b=$('[data-c=toggle]');if(!b)return;b.textContent=ended?'↻':running?'Ⅱ':'▶';b.title=ended?'Repetir':running?'Pausar':'Tocar';document.body.classList.toggle('paused',!running&&!ended)} // a pausa para só o avanço; as animações da tela terminam
 function toggle(){if(login.ativo)return login.alterna();if(ended){index=0;running=true;enter();return}running=!running;last=performance.now();refresh()}
@@ -107,12 +110,13 @@ function move(d){if(login.ativo)return login.anda(d);if(d<0&&doLogin===index){do
  enter()}
 // depois de pago, voltar não reabre a cobrança
 const resolvida=id=>{const t=tipoDe[id],x=store.ctx||{};if(!t)return false
+ if(ehFatura(t))return Faturas.resolvida(telaFatura(t),x)
  if(t==='pagar')return !!x.paga;if(t==='quitar')return !x.p&&!!x.analise
  if(FORMA.includes(t))return x.pagando==='luz'||nodes[id].base==='4.4'||nodes[id].base==='4.1'?!!x.paga:x.p!==x.pagando&&!!x.analise
  if(['tpag','tconf'].includes(t))return x.analise==='cel'
  if(/^pix(chave|valor|confere)$/.test(t))return !!x.pixfeito
  return ['confirma','conectar','carregando','encerrar'].includes(t)&&!!x.recok}
-const FIM=['pago','quitado','pixok','concluida']
+const FIM=['fpago','pago','quitado','pixok','concluida']
 function choose(k){
  if(!nodes[k]?.p&&nodes[k]){if(play&&!login.ativo)doMapa=/^(0\.6|0\.10)/.test(k)&&store.ctx?{...store.ctx,volta:selected}:null;const parado=play&&!login.ativo&&!running;login.ir(k);if(parado)login.pausa();return}
  if(login.ativo){const parado=!login.tocando;login.para();prod=nodes[k].p;start('',k);if(parado){running=false;refresh()}return}
@@ -153,6 +157,7 @@ function frame(t){
 requestAnimationFrame(frame)
 document.oninput=e=>{
  if(login.ativo)return
+ if(e.target.dataset.fcartao){running=false;refresh();store.ctx.cartao=+e.target.dataset.fcartao;save();return}
  let k=e.target.dataset.key;if(!k)return
  running=false;refresh()
  const v=e.target.value
@@ -168,7 +173,7 @@ document.oninput=e=>{
  }
  save()
  const conta=(s,v,h)=>{const e=$(s);if(!e)return;const era=mi.valorDe($(s+' '+v)?.textContent);e.innerHTML=h;if(era!=null)mi.corre($(s+' '+v),era,760)}
- if(k==='value'){const l=e.target.closest('label'),x=l?.querySelector('.err');l?.classList.remove('invalid');if(x)x.textContent='';const c=$('.live .calc');conta('.live .calc','.amount',v&&!temValor()?'<p class="calc-vazio">Informe um valor válido.</p>':calcMiolo(c?.dataset.curto!=null));if(ehCasa(selected)&&temValor()&&store.ctx?.guia)Passos.concluiu('simular')}
+ if(k==='value'){const l=e.target.closest('label'),x=l?.querySelector('.err');l?.classList.remove('invalid');if(x)x.textContent='';const c=$('.live .calc');if(c?.closest('.eco'))c.innerHTML='';else conta('.live .calc','.amount',v&&!temValor()?'<p class="calc-vazio">Informe um valor válido.</p>':calcMiolo(c?.dataset.curto!=null));}
  if(e.target.type!=='text')conta('.live .cost','strong',price());else if($('.live .cost'))$('.live .cost').innerHTML=price()
  updateNode(selected)
 }
@@ -188,7 +193,7 @@ const login=LoginQuadro.painel({
  // cliente entra com os serviços que tem; quem se cadastrou para carregar o carro tem só a recarga; quem criou a conta agora ainda não tem nenhum
  const c=doMapa?.casa||(cliente?'4.1':carro?'4.8':'4.2'),ctx=doMapa||{...estadoBase(c),casa:c,nova:!cliente,foco:{seguro:'seg',luz:'luz'}[interesse]||'',guia:!!primeira},id=c,veio=!!doMapa;doMapa=null;if(primeira&&!veio){Passos.zera({visto:true});if(valor)Passos.concluiu('simular')} // os primeiros passos ficam só na linha da Home
  prod=nodes[id].p;start('',id,false,ctx);doLogin=index;if(!tocando){running=false;refresh()}if(veio&&ctx.nova&&ctx.s.includes('rec')&&ordena(ctx).length>1&&!destino)abreAba('rec')
- if(destino){running=false;ctx.mat={...(destino==='qr'?{carregador:'qr'}:destino==='lista'?{mapa:'lista'}:{})};choose(nodes[destino]?destino:alvo({qr:'carregador',lista:'mapa'}[destino]||destino,store.ctx));running=false;refresh()}else{LoginQuadro.aviso($('.live'),titulo,texto);const i=$('.live .cs-simula [data-key=value]');if(i&&!valor&&!tocando)i.focus({preventScroll:true})}},
+ if(destino){running=false;ctx.mat={...(destino==='qr'?{carregador:'qr'}:destino==='lista'?{mapa:'lista'}:{})};choose(nodes[destino]?destino:alvo({qr:'carregador',lista:'mapa'}[destino]||destino,store.ctx));running=false;refresh()}else{LoginQuadro.aviso($('.live'),titulo,texto);const i=$('.live .eco [data-key=value]');if(i&&!valor&&!tocando)i.focus({preventScroll:true})}},
  deCasa:()=>!!doMapa
 })
 // ---------- folhas, avisos curtos e conferências ----------
@@ -197,7 +202,7 @@ const para=()=>{running=false;refresh()}
 const abreFolha=h=>{para();const c=camadaViva();c.innerHTML=h;mi.folhaAbre(c)}
 const fecha=()=>{const c=camadaViva();mi.folhaFecha(c);c.innerHTML=''}
 // tocar fora ou arrastar para baixo: fecha a folha e volta para onde a pessoa estava
-const fechaPorFora=()=>{para();if(camadaViva()?.firstChild)return fecha();choose($('.live .cs-folha')?store.ctx.casa:'back')}
+const fechaPorFora=()=>{para();if(camadaViva()?.firstChild)return fecha();if(tipoDe[selected]==='fcomp')return choose(alvo('flista',store.ctx));choose($('.live .cs-folha')?store.ctx.casa:'back')}
 let avisoT;function avisa(t){const f=$('.live .phone');if(!f||!t)return;f.querySelector('.cs-toast')?.remove();const a=document.createElement('div');a.className='cs-toast';a.setAttribute('role','status');a.textContent=t;f.append(a);clearTimeout(avisoT);avisoT=setTimeout(()=>a.remove(),2800)}
 const erroNo=(i,t)=>{para();const l=i.closest('label'),e=l.querySelector('.err');e.textContent=t;l.classList.add('invalid');mi.treme(l);i.focus({preventScroll:true});return false}
 function confere(k){const i=$('.live [data-key='+k+']');if(!i)return true;const v=i.value.trim()
@@ -250,9 +255,17 @@ document.onclick=e=>{
  if(c&&!c.checked&&!['2.12','2.12a','3.11','3.11a'].includes(selected)){running=false;refresh();{const e=$('.live .err');e.textContent='Leia os termos e marque a caixa para continuar.';mi.an(e,[{opacity:0,translate:'0 -6px'},{}],320);mi.treme(c.closest('.choice')||c)};c.scrollIntoView({block:'center'});return}
  }
  if('car'in d){let field=$('.live [data-key=lookup]');field.value=['RMA2E41','SQX4F82','Mobi'][d.car];field.dispatchEvent(new Event('input',{bubbles:true}));return}
- if('dismiss'in d)return fecha()
+ if('dismiss'in d)return tipoDe[selected]==='fcomp'&&!b.closest('.modal-layer')?choose(alvo('flista',store.ctx)):fecha()
  if(d.k)store.ctx.pagando=d.k
- if('simula'in d&&!temValor())return erroNo($('.live [data-key=value]'),'Digite o valor da sua conta.')
+ if(store.ctx){const x=store.ctx
+  if(d.fat){x.fat=d.fat;if('fdesfaz'in d)Faturas.marca(x,d.fat,'')}
+  if('ffiltro'in d){x.filtro=d.ffiltro;save();if(!d.to){para();const y=$('.live .content').scrollTop;$('.live .fat').innerHTML=Faturas.todas(x);$('.live .content').scrollTop=y;return $('.live [data-ffiltro="'+d.ffiltro+'"]').focus({preventScroll:true})}}
+  // quem já avisou que pagou não chega a outra cobrança da mesma conta, por nenhum caminho
+  const t=tipoDe[d.to],luz=['pagar',...FORMA].includes(t)&&(t==='pagar'||x.pagando==='luz')
+  if(luz&&Faturas.CONFIRMA.includes(Faturas.situacao(x,'luz-10'))){x.fat='luz-10';d={...d,to:alvo(Faturas.CONTINUA[Faturas.situacao(x,'luz-10')][0],x)}}
+  else if(ehFatura(t)&&d.fat){const q=Faturas.desvia(telaFatura(t),x);if(q!==telaFatura(t))d={...d,to:alvo(q,x)}}}
+ if('calcula'in d){const i=$('.live .eco [data-key=value]');para();if(!temValor())return erroNo(i,i.value?'Confira o valor. Use só números, como 320,00.':'Digite o valor da sua conta.')
+  const c=$('.live .eco .calc');c.innerHTML=Economia.miolo();mi.an(c,[{opacity:0,translate:'0 8px'},{}],320);if(store.ctx?.guia)Passos.concluiu('simular');return}
  if(store.ctx&&tipoDe[d.to]==='pagar')store.ctx.lista=b.matches('.pay-vence,.barra-linha,.cs-aberta') // de uma lista de contas, a folha mostra as três formas
  if(d.aviso){para();return avisa(d.aviso)}
  if(d.comp)return abreFolha(drawer(Barra.comprovante(d.comp,stBarra(store.ctx))))
@@ -269,7 +282,7 @@ document.onclick=e=>{
  if(d.a==='seg'||d.a==='luz'){
  const dest=d.a==='seg'?'3.2':'2.2'
  if(d.a==='luz'&&selected==='3.1'){
- running=false;refresh();$('.live .painel').innerHTML=h('Quanto você pode economizar?')+simulador()
+ running=false;refresh();$('.live .painel')?.remove();$('.live .eco [data-key=value]')?.focus()
  all('.live [data-a]').forEach(el=>el.setAttribute('aria-selected',el.dataset.a==='luz'));return
  }
  return choose(dest)
