@@ -1,4 +1,4 @@
-const products=['','Entrada','Conta de luz','Seguro de carro'],titles=['','Conhecer o app','Simular e aderir','Cotar e proteger']
+const products=['Login','Entrada','Conta de luz','Seguro de carro'],titles=['Entrar no app','Conhecer o app','Simular e aderir','Cotar e proteger']
 const raw=`1.1|Boas-vindas|-|Oi! Eu sou a Sol. Conheça luz, celular, recarga de carro elétrico e seguros sem contratar.|Explorar o app|Quer ajuda?
 1.1a|Guia rápido|-|Escolha um objetivo na Home. Pix e cartão usam a conta Pay opcional. As quatro abas continuam disponíveis.|Entendi|1.2|outro
 1.2|Início|-|O que você quer resolver hoje? Conheça preços sem CPF ou conta Pay.|Ver produtos|Qual interesse?

@@ -1,5 +1,5 @@
 let following=true,route=[],index=0,running=false,speed=1,elapsed=0,last=0,custom=false,pathName='',ended=false,historyIds=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const routes=[{}, {'Guia rápido':['1.1a'],'Interesse em luz':['1.2a'],'Interesse em seguro':['1.2b'],'Club':['1.2c']},
+const routes=[{},{'Guia rápido':['1.1a'],'Interesse em luz':['1.2a'],'Interesse em seguro':['1.2b'],'Club':['1.2c']},
 {'Sem a conta em mãos':['2.4a','2.4b'],'Conta em aberto':['2.7b'],'Empresa':['2.7d'],'Com testemunha':['2.9a'],'Titular diferente':['2.7c'],'Conta antiga':['2.7a'],'Sem permissão':['2.5a','2.4a','2.4b'],'Consumo ilegível':['2.6b'],'Cartão automático':['2.10a'],'Não aprovado':['2.14b'],'Retomada':['2.4d','2.4e','2.4'],'Senha errada':['2.12a','2.12'],'Documento devolvido':['2.14a',...groups[2].slice(7,14)]},
 {'Comparar associação':['3.2a'],'Carro não encontrado':['3.3a','3.3'],'Carro não aceito':['3.3b'],'Zero km':['3.3c'],'Basic':['3.5a'],'Parcial':['3.5b'],'Pacote completo':['3.8a'],'Extras individuais':['3.8b'],'Cartão':['3.9a'],'Boleto':['3.9b'],'Pagamento recusado':['3.11a','3.9','3.10','3.11'],'Sem vistoria':['3.12b'],'Proposta recusada':['3.12a'],'Desistência':['3.12c','3.12d'],'Pix':['3.11c'],'Refazer fotos':['3.14a','3.14'],'Retomar cotação':['3.3d','3.3'],'Sinistro':['3.17a']}]
 function build(p,key){
@@ -11,8 +11,11 @@ function build(p,key){
  return path
 }
 const panel=$('aside'),question=$('#question')
-function closePlay(){play=running=false;panel.hidden=question.hidden=$('#follow').hidden=true;document.body.classList.remove('play','paused');$('#dot')?.setAttribute('hidden','');$('.lit')?.classList.remove('lit')}
+function closePlay(){login.para();play=running=false;panel.hidden=question.hidden=$('#follow').hidden=true;document.body.classList.remove('play','paused');$('#dot')?.setAttribute('hidden','');$('.lit')?.classList.remove('lit')}
+let doLogin=null
 function start(key='',id,chain=false){
+ if(id?!nodes[id].p:!prod)return id?login.ir(id):login.abre('primeiro')
+ doLogin=null
  mode=0;play=following=running=true;custom=ended=false;pathName=key;index=elapsed=0
  route=build(prod,key)
  if(chain&&prod===1)route.push(...groups[2])
@@ -47,9 +50,11 @@ function enter(){
 const systemStates=new Set('2.2a 2.2b 2.5a 2.6a 2.6b 2.6c 2.6d 2.7a 2.7b 2.7c 2.7d 2.7e 2.7f 2.7g 2.7h 2.8a 2.9a 2.12a 2.13a 2.14a 2.14b 2.14c 2.14d 2.14e 3.2b 3.3a 3.3b 3.4a 3.11a 3.11b 3.11c 3.12a 3.12b 3.13a 3.14a 3.15a 3.15b 3.16a'.split(' '))
 function options(n){let items=exits(n).map((k,i)=>'<button data-to="'+k+'" class="exit '+(k===route[index+1]?'suggest ':'')+(nodes[k].error?'bad':'')+'">'+(i?nodes[k].title:n.cta)+'</button>');let sys=items.filter((_,i)=>systemStates.has(exits(n)[i]));return items.filter((_,i)=>!systemStates.has(exits(n)[i])).join('')+'<button class="exit" data-to="save">Agora não</button>'+(sys.length?'<div class="muted" style="margin-top:12px">O que pode acontecer</div>'+sys.join(''):'')}
 function refresh(){let b=$('[data-c=toggle]');if(!b)return;b.textContent=ended?'↻':running?'Ⅱ':'▶';b.title=ended?'Repetir':running?'Pausar':'Tocar';document.body.classList.toggle('paused',!running&&!ended)}
-function toggle(){if(ended){index=0;running=true;enter();return}running=!running;last=performance.now();refresh()}
-function move(d){if(index+d<0||index+d>=route.length)return;index+=d;enter()}
+function toggle(){if(login.ativo)return login.alterna();if(ended){index=0;running=true;enter();return}running=!running;last=performance.now();refresh()}
+function move(d){if(login.ativo)return login.anda(d);if(d<0&&doLogin===index){doLogin=null;return login.deVolta()};if(index+d<0||index+d>=route.length)return;index+=d;enter()}
 function choose(k){
+ if(!nodes[k]?.p&&nodes[k])return login.ir(k)
+ if(login.ativo){login.para();prod=nodes[k].p;return start('',k)}
  let n=nodes[selected]
  if(k==='back'){if(index)return move(-1);k=prod===1?'1.2':prod+'.1'}
  if(k==='save'){store.resume=selected;save();k=prod===1?'1.2':prod+'.1'}
@@ -84,6 +89,7 @@ function frame(t){
 }
 requestAnimationFrame(frame)
 document.oninput=e=>{
+ if(login.ativo)return
  let k=e.target.dataset.key;if(!k)return
  running=false;refresh()
  const v=e.target.value
@@ -100,10 +106,26 @@ document.oninput=e=>{
  if($('.live .cost'))$('.live .cost').innerHTML=price()
  updateNode(selected)
 }
+// Login: o mesmo módulo da Versão A. Aqui só o que é próprio deste quadro.
+const login=LoginQuadro.painel({
+ titulo:'iGreen · Versão B',painel:()=>panel,escala:()=>Math.min(.78,Math.max(.32,(innerHeight-520)/844)),
+ entra(){if(prod||mode){prod=0;mode=0;draw()}play=following=true;running=false;ended=false;doLogin=null;$('#follow').hidden=true;panel.hidden=false;document.body.classList.add('play');document.body.classList.remove('paused')},
+ foco:id=>{if(prod||mode){prod=0;mode=0;draw()}focusNode(id)},segue(){following=true;$('#follow').hidden=true},
+ fecha:()=>closePlay(),vel:()=>speed*(slow?.4:1),velocidade:()=>speed,mudaVel:f=>{speed=Math.min(16,Math.max(.5,speed*f))},
+ acende:id=>$('[data-lg-d="'+id+'"]')?.classList.add('lit'),apaga:()=>$('.lit')?.classList.remove('lit'),
+ pergunta(s){question.hidden=!s;if(!s)return $('.lit')?.classList.remove('lit');question.innerHTML=s;question.style.left=Math.max(10,innerWidth-770)+'px';question.style.top='90px'},
+ enche:p=>question.style.setProperty('--fill',p+'%'),
+ ponto(p){const d=$('#dot');if(!d)return;d.hidden=!p;if(p){d.style.left=p.x+'px';d.style.top=p.y+'px'}},
+ casa({primeira,titulo,texto},tocando){const id=primeira?'1.1':'1.2';prod=1;start('',id,true);doLogin=index;if(!tocando){running=false;refresh()}LoginQuadro.aviso($('.live'),titulo,texto)}
+})
 document.onclick=e=>{
+ if(login.clique(e))return
  const b=e.target.closest('button,[data-id],[data-jump],[data-start]');if(!b)return
  if(block&&b.closest('main')){block=false;return}
  let d=b.dataset
+ if(d.lgRun){$('#results').innerHTML='';$('#find').value='';mode=0;prod=0;draw();return login.abre(d.lgRun)}
+ if(d.lgIr){return play?login.ir(d.lgIr):jump(d.lgIr)}
+ if('lgCasa'in d){closePlay();return jump(selected==='0.5'?'1.1':'1.2')}
  if(d.tab!=null){closePlay();mode=+d.tab;draw();home();return}
  if('start'in d||b.id==='run')return start('',null,b.classList.contains('pos'))
  if(d.replay){updateNode(d.replay);if(play&&selected===d.replay)enter();return}
@@ -141,7 +163,7 @@ if(d.to){if(selected==='2.7b')store.pending='defer'in d
  if(d.c){
  if(d.c==='close')return closePlay()
  if(d.c==='toggle')return toggle()
- if(d.c==='restart'){following=true;$('#follow').hidden=true;index=0;running=true;return enter()}
+ if(d.c==='restart'){if(doLogin!=null){doLogin=null;return login.recomeca()}following=true;$('#follow').hidden=true;index=0;running=true;return enter()}
  if(d.c==='prev'||d.c==='next')return move(d.c==='prev'?-1:1)
  speed=Math.min(16,Math.max(.5,speed*(d.c==='plus'?2:.5)));$('#speed').textContent=speed+'×';return
  }
@@ -149,4 +171,6 @@ if(d.to){if(selected==='2.7b')store.pending='defer'in d
  if(id){if(play)choose(id);else if(mode===2)jump(id);else if(id===selected&&b.closest('.active'))start('',id);else focusNode(id)}
 }
 $('#follow').onclick=()=>{following=true;$('#follow').hidden=true;focusNode(selected)}
-Promise.all(Object.entries(codes).map(async([k,v])=>(await (await fetch(v+'.json')).json()).forEach((a,i)=>originals[k+i]=a))).then(()=>{draw();home();onhashchange()})
+const abreQuadro=()=>{draw();home();onhashchange()},noLogin=/^(#0\..*)?$/.test(location.hash)
+if(noLogin)abreQuadro() // o login não depende das telas de "Antes e depois"
+Promise.all(Object.entries(codes).map(async([k,v])=>(await (await fetch(v+'.json')).json()).forEach((a,i)=>originals[k+i]=a))).then(()=>{if(!noLogin)abreQuadro();else if(mode===3)draw()})
