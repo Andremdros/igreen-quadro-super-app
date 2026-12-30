@@ -1,24 +1,29 @@
-/* Tela 1.1, a porta. Tudo começa em .porta; nada aqui muda outra tela. Usa a fonte Manrope que a página já carrega. */
-.porta{position:absolute;inset:0;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;background:#fff;color:#111513;font:500 16px/1.45 Manrope,system-ui,sans-serif;text-align:left}
+/* Telas 0.1, 0.1b e 0.1c, a abertura. Tudo começa em .porta; nada aqui muda outra tela. Usa a fonte Manrope que a página já carrega. */
+.porta{position:absolute;inset:0;overflow:auto;scrollbar-width:none;background:#0b2617;color:#fff;font:500 16px/1.45 Manrope,system-ui,sans-serif;text-align:left}
 .porta::-webkit-scrollbar{display:none}
 .porta *{box-sizing:border-box}
-.porta .porta-hero{position:relative;flex:1 0 210px;overflow:hidden;background:#0b2617}
-.porta .porta-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
-.porta .porta-f4 .porta-foto{object-position:50% 0}
-.porta .porta-sol .porta-foto{object-position:50% 20%}
-.porta .porta-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,17,.6) 0,rgba(9,28,17,0) 34%);pointer-events:none}
-.porta .porta-topo{position:absolute;z-index:1;left:16px;right:16px;top:28px;display:flex;align-items:center;justify-content:space-between}
+.porta .porta-dentro{position:relative;min-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.porta .porta-foto{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.porta .porta-topo{position:relative;z-index:2;flex:0 0 auto;margin:28px 16px 0;display:flex;align-items:center;justify-content:space-between}
+/* a foto fica livre até embaixo do sorriso; o texto começa depois */
+.porta .porta-texto{position:relative;z-index:1;margin-top:auto;padding:150px 20px 26px;background:linear-gradient(180deg,rgba(11,38,23,0) 0,rgba(11,38,23,.72) 110px,rgba(11,38,23,.93) 190px,#0b2617 300px)}
+.porta .porta-topo+.porta-texto{pointer-events:none}.porta .porta-texto>*{pointer-events:auto}
+.porta .porta-dentro::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,rgba(9,28,17,.6),rgba(9,28,17,0));pointer-events:none}
 .porta .porta-selo{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px 0 6px;border-radius:22px;background:rgba(9,38,22,.72);color:#fff;font-size:15px;font-weight:800}
 .porta .porta-selo i{width:32px;height:32px;border-radius:50%;background:#00a859;display:grid;place-items:center}
-.porta .porta-selo svg{stroke:none}
-.porta .porta-aviso{position:absolute;z-index:1;left:16px;right:16px;bottom:44px;min-height:44px;padding:10px 14px;border-radius:16px;background:#fff;color:#1f5f35;display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:20px;font-weight:700;box-shadow:0 8px 24px rgba(8,24,14,.22)}
 .porta svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.porta .porta-folha{position:relative;z-index:2;flex:0 0 auto;margin-top:-28px;padding:26px 20px 24px;border-radius:30px 30px 0 0;background:#fff}
-.porta .porta-t{margin:0;font:800 27px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:#111513;text-wrap:balance}
-.porta .porta-p{margin:10px 0 0;font-size:16px;line-height:23px;font-weight:500;color:#525f56;text-wrap:pretty}
-.porta .porta-serv{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.porta .porta-serv li{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;line-height:17px;font-weight:700;color:#3e4541}
-.porta .porta-serv img{width:46px;height:46px;object-fit:contain;display:block}
+.porta .porta-selo svg{stroke:none}
+.porta .porta-aviso{margin:0 0 18px;min-height:44px;padding:10px 14px;border-radius:16px;background:#fff;color:#1f5f35;display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:20px;font-weight:700}
+.porta .porta-chip{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:9px 15px 9px 9px;border-radius:20px;background:rgba(9,38,22,.72);border:1px solid rgba(255,255,255,.28);color:#fff}
+.porta .porta-chip i{width:36px;height:36px;border-radius:12px;background:#fff;color:#276638;display:grid;place-items:center}
+.porta .porta-chip b{display:block;font-size:14px;line-height:18px;font-weight:800}
+.porta .porta-chip small{display:block;margin-top:1px;font-size:13px;line-height:17px;font-weight:600;color:#e4ece7}
+.porta .porta-t{margin:0;font:800 29px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.porta .porta-p{margin:12px 0 0;font-size:16px;line-height:23px;font-weight:500;color:#dbe6df;text-wrap:pretty}
+.porta .porta-serv{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.porta .porta-serv li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;line-height:17px;font-weight:700;color:#fff}
+.porta .porta-serv span{width:54px;height:54px;border-radius:18px;background:#f1f5f2;display:grid;place-items:center}
+.porta .porta-serv img{width:42px;height:42px;object-fit:contain;display:block}
 .porta .porta-eu{margin-top:16px;padding:12px;border-radius:22px;background:#f1f5f2;display:flex;align-items:center;gap:12px}
 .porta .porta-eu img{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:#ddefe3}
 .porta .porta-quem{flex:1;min-width:0}
@@ -28,27 +33,27 @@
 .porta .porta-bt{width:100%;min-height:54px;margin:0;padding:12px 18px;border:0;border-radius:27px;background:#338449;color:#fff;font:800 16px/1.3 Manrope,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .16s ease}
 .porta .porta-bt:hover{background:#2c7540}
 .porta .porta-bt:active{transform:scale(.97)}
-.porta .porta-bt:focus-visible{outline:3px solid #111513;outline-offset:2px}
-.porta .porta-sec{background:#e3f1e7;color:#276638}
-.porta .porta-sec:hover{background:#d5e9db}
-.porta .porta-link{min-height:44px;margin:-2px 0 -8px;background:none;color:#276638;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-.porta .porta-link:hover{background:#f1f5f2}
+.porta .porta-bt:focus-visible{outline:3px solid #8fe3ad;outline-offset:2px}
+.porta .porta-sec{background:rgba(11,38,23,.55);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.72)}
+.porta .porta-sec:hover{background:#1b3f2a}
 .porta .porta-troca{width:auto;min-height:44px;padding:0 15px;border-radius:22px;background:#fff;color:#276638;font-size:14.5px;box-shadow:inset 0 0 0 1.5px #338449}
 .porta .porta-troca:hover{background:#e3f1e7}
 .porta .porta-ajuda{width:auto;min-height:44px;padding:0 17px;border-radius:22px;background:rgba(9,38,22,.72);color:#fff;font-size:15px}
 .porta .porta-ajuda:hover{background:#0b2617}
 .porta .porta-ajuda:focus-visible{outline-color:#fff}
 /* No motor do login há barra de status e câmera no topo */
-.porta.porta-motor .porta-topo{top:56px}
+.porta.porta-motor .porta-topo{margin-top:56px}
+/* tela baixa: menos espaço antes do texto, para os botões caberem sem rolar */
+.porta{container:porta/size}
+@container porta (max-height:740px){.porta .porta-texto{padding-top:104px;padding-bottom:18px}.porta .porta-t{font-size:26px}.porta .porta-serv{margin-top:14px}.porta .porta-acoes{margin-top:16px;gap:8px}.porta .porta-foto{top:-34px}}
 /* Chegada: mesma curva do micro.js. Dentro do painel do quadro quem anima é o micro.js */
 @keyframes porta-sobe{from{opacity:0;transform:translateY(22px)}}
-@keyframes porta-foto{from{transform:scale(1.05)}}
+@keyframes porta-foto{from{transform:scale(1.04)}}
 @keyframes porta-salta{from{opacity:0;transform:translateY(12px) scale(.8)}}
 .porta .porta-foto{animation:porta-foto .9s cubic-bezier(.22,1,.36,1) backwards}
-.porta .porta-folha>*,.porta .porta-aviso{animation:porta-sobe .46s cubic-bezier(.22,1,.36,1) .06s backwards}
-.porta .porta-folha>.porta-acoes{animation-delay:.16s}
-.porta .porta-aviso{animation-delay:.3s}
+.porta .porta-texto>*{animation:porta-sobe .46s cubic-bezier(.22,1,.36,1) .06s backwards}
+.porta .porta-texto>.porta-acoes{animation-delay:.16s}
 .porta .porta-serv img{animation:porta-salta .5s cubic-bezier(.34,1.4,.5,1) .16s backwards}
 .porta .porta-serv li:nth-child(2) img{animation-delay:.21s}.porta .porta-serv li:nth-child(3) img{animation-delay:.26s}.porta .porta-serv li:nth-child(4) img{animation-delay:.31s}.porta .porta-serv li:nth-child(5) img{animation-delay:.36s}
-.live .porta :is(.porta-foto,.porta-folha>*,.porta-aviso,.porta-serv img){animation:none}
+.live .porta :is(.porta-foto,.porta-texto>*,.porta-serv img){animation:none}
 @media(prefers-reduced-motion:reduce){.porta *,.porta *::after{animation:none!important;transition:none!important}.porta .porta-bt:active{transform:none}}

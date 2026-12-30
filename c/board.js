@@ -31,7 +31,9 @@ function price(){
 const car=()=>cars[store.car||0]
 const action=(label,target,main=false)=>'<button class="'+(main?'action':'alt')+'" data-to="'+target+'">'+label+'</button>'
 function box(x,y,cl,s,attrs=''){return '<div class="pos '+cl+'" style="left:'+x+'px;top:'+y+'px" '+attrs+'>'+s+'</div>'}
-const list=()=>Object.values(nodes).filter(n=>n.p===prod)
+const list=()=>Object.values(nodes).filter(n=>n.p===prod&&(!n.original||mode===1))
+// as telas do login original só aparecem em "Estados"
+const modoDe=id=>nodes[id].original?1:0
 const legends=['⟶ A pessoa segue','⇢ Outro estado','⇢ Deu errado','↶ Volta','◇ Decisão','➜ Outro fluxo']
 const codes={G:'index',S:'seguro',V:'seguro-v2'}
 let originals={}
@@ -70,7 +72,7 @@ function draw(){
  }
  W=Math.max(1820,...list().map(n=>n.x+740));H=max+(map?420:1400)
  if(!diff&&!states){
- html+=box(60,map?top+180:top,'intro','<button class="green" data-start>▶　Executar fluxo</button><p>'+['','Início, serviços, carteira e ajuda.','Da simulação à primeira fatura com desconto.','Do preço estimado à assistência e ao sinistro.'][prod]+'</p>')+box(260,top+(map?44:384),'pill',prod===1?'Vem do login':'Início • Home',prod===1?'data-jump="1.1"':'')
+ html+=box(60,map?top+180:top,'intro','<button class="green" data-start>▶　Executar fluxo</button><p>'+['','Início, serviços, carteira e ajuda.','Da simulação à primeira fatura com desconto.','Do preço estimado à assistência e ao sinistro.'][prod]+'</p>')+box(260,top+(map?44:384),'pill',prod===1?'Vem do login':'Início • Home',prod===1?'data-jump="0.1"':'')
  }
  const center=map?80:422
  function wire(id,d,color=0){
@@ -131,24 +133,31 @@ function drawCasas(html,map){
 }
 function drawLogin(html){
  let html0=html,L
- if(mode===3){html0+=box(60,480,'why lg-igual','<b>Sem antes e depois</b><p>O login parte do protótipo aprovado, com os textos e o caminho sem cadastro desta versão. Veja as telas em Fluxos.</p>');list().forEach(n=>{n.x=60;n.y=480});W=1820;H=1000;plane.innerHTML=html0+'<div id="dot" class="pos" hidden></div>'}
+ if(mode===3){const op=(x,t,k)=>box(x,480,'','<div class="caption">'+t+'</div><div class="lgt" data-lgt="'+k+'"></div>')
+  html0+=op(60,'<b>Opção 2</b> • em uso, 0.1','0.1')+op(560,'<b>Opção 1</b> • guardada','0.1-op1')+box(1060,480,'why','<b>Abertura: a mesma foto, dois textos</b><p>Entrar e Criar conta ficam na primeira tela.</p><b>Por que a opção 2</b><p>Fala dos cinco serviços. No teste simulado, Ana veio pela luz e estranhou uma abertura só de carro.</p><b>Quando usar a opção 1</b><p>Em campanhas para quem tem carro elétrico.</p><b>O resto do login</b><p>Parte do protótipo aprovado. Veja em Fluxos.</p>')
+  // o cadastro: antes, só do Eletroposto; agora, um só para todos
+  const c2=(x,t,k)=>box(x,1560,'','<div class="caption">'+t+'</div><div class="lgt" data-lgt="'+k+'"></div>')
+  html0+=c2(60,'<b>Antes</b> • login original, 0.6','0.6')+c2(560,'<b>Agora</b> • 0.12','0.12')+c2(1060,'<b>Agora</b> • 0.15','0.15')+box(1560,1560,'why','<b>Cadastro único</b><p>Antes, quem não tinha cadastro só podia criar uma conta para recarregar o carro.</p><b>Por que mudou</b><p>Quem vem pela luz, pelo celular ou pelo seguro não quer responder sobre carro. Agora a conta é a mesma para todos. O carro só é pedido a quem escolhe carregar o carro.</p><b>Regra a confirmar com a iGreen</b><p>No login original, os outros serviços só são liberados depois da primeira recarga.</p><b>As outras telas antigas</b><p>0.6a a 0.6c e 0.6f a 0.6h estão em Estados, como login original.</p>')
+  list().forEach(n=>{n.x=60;n.y=480});W=2320;H=2540;plane.innerHTML=html0+'<div id="dot" class="pos" hidden></div>';LoginQuadro.hidrata(plane)}
  else{L=trilhosLogin=LoginQuadro.desenha({x0:60,y0:470,modo:mode,no:id=>'data-id="'+id+'" data-lg="'+id+'"',classe:'node'});for(const id in L.pos){nodes[id].x=L.pos[id].x;nodes[id].y=L.pos[id].y}W=L.w+200;H=L.fim;plane.innerHTML=html0+L.html+'<div id="dot" class="pos" hidden></div>';LoginQuadro.hidrata(plane)}
  plane.style.width=W+'px';plane.style.height=H+'px'
 }
 function apply(){plane.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';$('#pct').textContent=Math.round(zoom*100)+'%'}
 function home(){mi.mexeu();zoom=Math.min(.66,(innerHeight-140)/1400);x=15;y=8;apply()}
 function scale(f,cx=innerWidth/2,cy=innerHeight/2){mi.mexeu();const z=Math.max(.015,Math.min(2,zoom*f));x=cx-(cx-x)*z/zoom;y=cy-(cy-y)*z/zoom;zoom=z;apply()}
+// endereços que mudaram de número continuam abrindo a tela certa
+const ANTIGOS={'1.1':'0.1','1.1b':'0.1b','1.1c':'0.1c','1.1a':'1.2d','1.2e':'1.3a'}
 function focusNode(id,change=true){
- let n=nodes[id];if(!n)return
- if(mode===3&&!n.p)mode=0
- if(prod!==n.p){prod=n.p;draw()}
+ let n=nodes[id=ANTIGOS[id]||id];if(!n)return
+ const m=!n.p&&(mode===3||n.original)?modoDe(id):mode
+ if(prod!==n.p||m!==mode){mode=m;prod=n.p;draw()}
  const de=selected,mesmo=visto===desenhado;visto=desenhado
  selected=id;all('.node.active').forEach(el=>el.classList.remove('active'));$('[data-id="'+id+'"]').classList.add('active')
  if(change){history.replaceState(null,'','#'+id);window.avisaFora?.(id)}
  const d=repouso(n),chegou=mi.chegaMundo(d)
  mi.foca(d,mesmo?de:null,id,{animado:chegou||mesmo&&(play||Micro.agora()),seguindo:!play||following})
 }
-function jump(id){if(play)return choose(id);mode=0;prod=nodes[id].p;draw();focusNode(id)}
+function jump(id){if(play)return choose(id);mode=modoDe(id);prod=nodes[id].p;draw();focusNode(id)}
 let drag,block=false
 $('main').onpointerdown=e=>{if(e.target.closest('.old'))return;drag=[e.clientX,e.clientY,x,y];block=false}
 onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>5){block=true;mi.mexeu();x=drag[2]+dx;y=drag[3]+dy;apply();if(play){following=false;$('#follow').hidden=false}}}
@@ -164,4 +173,4 @@ $('#left').onclick=()=>step(-1);$('#right').onclick=()=>step(1);$('#slow').oncli
 onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
  if(e.key===' '&&play){e.preventDefault();toggle();return}
  let k={ArrowLeft:'left',ArrowRight:'right','+':'more','=':'more','-':'less','0':'fit','/':'find'}[e.key];if(k){e.preventDefault();if(k==='find')$('#find').focus();else $('#'+k).click()}}
-onhashchange=()=>{let id=location.hash.slice(1);if(id==='1.1a'||id==='1.2e')id=id==='1.1a'?'1.2d':'1.3a';if(nodes[id])jump(id)}
+onhashchange=()=>{let id=location.hash.slice(1);id=ANTIGOS[id]||id;if(nodes[id])jump(id)}

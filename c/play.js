@@ -174,7 +174,7 @@ const login=LoginQuadro.painel({
  titulo:'iGreen · Versão C',painel:()=>panel,escala:()=>Math.min(.78,Math.max(.32,(innerHeight-520)/844)),
  linhaPara:(a,b)=>mi.parte(a,b,{espera:true}),losango:id=>mi.losango(trilhosLogin?.centros[id]),congela:s=>mi.congela(s),eco:b=>mi.eco(b),opcoes:e=>mi.opcoes(e),
  entra(){if(prod||mode){prod=0;mode=0;draw()}play=following=true;running=false;ended=false;doLogin=null;$('#follow').hidden=true;panel.hidden=false;document.body.classList.add('play');document.body.classList.remove('paused')},
- foco:id=>{if(prod||mode){prod=0;mode=0;draw()}focusNode(id)},segue(){following=true;$('#follow').hidden=true},
+ foco:id=>{const m=login.original?1:modoDe(id);if(prod||mode!==m){prod=0;mode=m;draw()}focusNode(id)},segue(){following=true;$('#follow').hidden=true},
  fecha:()=>closePlay(),vel:()=>speed*(slow?.4:1),velocidade:()=>speed,mudaVel:f=>{speed=Math.min(16,Math.max(.5,speed*f))},
  acende:id=>$('[data-lg-d="'+id+'"]')?.classList.add('lit'),apaga:()=>$('.lit')?.classList.remove('lit'),
  pergunta(s){if(!s){somePergunta();return $('.lit')?.classList.remove('lit')}question.hidden=false;question.innerHTML=s;question.style.left=Math.max(10,innerWidth-770)+'px';question.style.top='90px'},
@@ -253,7 +253,7 @@ document.onclick=e=>{
  if(d.envia)return abreFolha(folhaEnvia(d.envia))
  if('idioma'in d)return abreFolha(folhaIdioma())
  if(d.breve)return abreFolha(drawer(heading(d.breve,'Em breve. Por enquanto, este serviço ainda não dá para contratar pelo app.')+fechaFolha()))
- if('sair'in d)return abreFolha(drawer(heading('Sair da conta?','Para entrar de novo, você vai usar seu CPF e sua senha.')+action('Sair da conta','1.1c',true)+fechaFolha('Continuar no app',false)))
+ if('sair'in d)return abreFolha(drawer(heading('Sair da conta?','Para entrar de novo, você vai usar seu CPF e sua senha.')+action('Sair da conta','0.1c',true)+fechaFolha('Continuar no app',false)))
  if('pessoa'in d)return abreFolha(drawer(heading('Falar com uma pessoa','O atendimento com uma pessoa por aqui chega em breve. Enquanto isso, veja as dúvidas mais comuns desta tela.')+fechaFolha()))
  if('pergunta'in d){const i=$('.live [data-key=question]');if(!i.value.trim())return erroNo(i,'Escreva sua dúvida antes de enviar.');return abreFolha(drawer(heading('Ainda não sei responder isso','Veja as dúvidas desta tela ou fale com uma pessoa.')+'<button class="action" data-pessoa>Falar com uma pessoa</button>'+fechaFolha('Voltar',false)))}
  if('outroboleto'in d)return abreFolha(saldoPay(store.ctx)==null?convitePay(store.ctx):drawer(heading('Pagar outro boleto','Digite o número que fica no boleto.')+`<label class="field">Número do boleto<input autocomplete="off" inputmode="numeric" maxlength="60" data-key="question" placeholder="Só números"><span class="err" role="alert"></span></label><button class="action" data-boleto>Continuar</button>`+fechaFolha('Agora não',false)))

@@ -1,8 +1,9 @@
-// Tela 1.1 da Versão C: a porta do app, com Entrar e Criar conta.
+// Telas 0.1, 0.1b e 0.1c da Versão C: a abertura do app, com Entrar e Criar conta sobre a foto.
 // porta(estado, opcoes) devolve o HTML de dentro do .phone.native.
 //   estado: 'primeira' (primeira vez no app), 'conta' (já tem conta neste celular), 'saiu' (saiu da conta)
 //   opcoes.base: caminho até a pasta c/ (vazio quando a página já está em c/)
 //   opcoes.motor: true dentro do motor do login (imagens em img/ e espaço para a barra de status)
+//   opcoes.op: 2 (padrão, em uso) com os cinco serviços; 1 (guardada) com o título da recarga e a etiqueta
 //   opcoes.entrada: 'digital' (padrão), 'rosto' (iPhone) ou 'senha' (sem digital ligada). Só muda o estado 'conta'
 // Cada botão leva em data-to o número da tela. data-porta-cen é o caminho do login que combina com a escolha.
 window.porta=(()=>{
@@ -11,7 +12,8 @@ const svg=(d,w=22)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hi
 const IC={
  digital:['M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4','M14 13.12c0 2.38 0 6.38-1 8.88','M17.29 21.02c.12-.6.43-2.3.5-3.02','M2 12a10 10 0 0 1 18-6','M2 16h.01','M21.8 16c.2-2 .131-5.354 0-6','M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2','M8.65 22c.21-.66.45-1.32.57-2','M9 6.8a6 6 0 0 1 9 5.2v2'],
  rosto:['M4 8V6a2 2 0 0 1 2-2h2','M16 4h2a2 2 0 0 1 2 2v2','M20 16v2a2 2 0 0 1-2 2h-2','M8 20H6a2 2 0 0 1-2-2v-2','M9 9.5v1','M15 9.5v1','M9 15a4 4 0 0 0 6 0'],
- ok:['m5 12 5 5 9-10']
+ ok:['m5 12 5 5 9-10'],
+ recarga:['M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z','m2 22 3-3','M7.5 13.5 10 11','M10.5 16.5 13 14','m18 3-4 4h6l-4 4']
 }
 const SERVICOS=[['dfedb3b93e','Luz'],['a75622b42d','Celular'],['9ef4bdc069','Seguro'],['1f3ed103cf','Recarga'],['e45786ee38','Club']]
 const PESSOA={nome:'Rafael',completo:'Rafael Moura',cpf:'***.333.444-**',foto:'9028121450'} // os mesmos dados da tela 0.7c
@@ -19,25 +21,26 @@ const ENTRADA={digital:['Entrar com a digital','0.7','bio-ok','0.7c'],rosto:['En
 const bt=(t,to,cen,{cl='',ic='',rot=''}={})=>`<button type="button" class="porta-bt ${cl}" data-to="${to}" data-porta-cen="${cen}"${rot?` aria-label="${rot}"`:''}>${ic?svg(IC[ic]):''}<span>${t}</span></button>`
 const criar=()=>bt('Criar conta','0.11','prop-conta',{cl:'porta-sec'})
 const FALA={
- primeira:()=>({foto:'login/img/foto-bv5.webp',cl:'porta-f5',
-  corpo:`<h2 class="porta-t">Tudo da iGreen em um só app</h2>
-<ul class="porta-serv" aria-label="Serviços iGreen">${SERVICOS.map(([p,n])=>`<li><img src="@${p}.webp" alt="" width="46" height="46">${n}</li>`).join('')}</ul>
+ primeira:o=>({corpo:+o.op===1?`<div class="porta-chip" aria-hidden="true"><i>${svg(IC.recarga,19)}</i><span><b>Recarga iniciada</b><small>C-02 · 22 kW · R$&nbsp;1,89/kWh</small></span></div>
+<h2 class="porta-t">Recarregue seu carro na rede iGreen</h2>
+<p class="porta-p">Encontre o carregador livre mais perto, pague com Pix e só pelo que usar.</p>`
+  :`<h2 class="porta-t">Tudo da iGreen em um só app</h2>
+<ul class="porta-serv" aria-label="Serviços iGreen">${SERVICOS.map(([p,n])=>`<li><span><img src="@${p}.webp" alt="" width="42" height="42"></span>${n}</li>`).join('')}</ul>
 <p class="porta-p">Já é cliente? Entre com seu CPF, mesmo que seja a primeira vez no app.</p>`,
-  acoes:bt('Entrar','0.2','primeiro')+criar()+bt('Rever a apresentação','0.1','primeiro',{cl:'porta-link'})}),
- conta:o=>{const e=ENTRADA[o.entrada]||ENTRADA.digital,ic=o.entrada==='senha'?'':ENTRADA[o.entrada]?o.entrada:'digital';return {foto:'c13cdae8a1.webp',cl:'porta-sol',
+  acoes:bt('Entrar','0.2','primeiro')+criar()}),
+ conta:o=>{const e=ENTRADA[o.entrada]||ENTRADA.digital,ic=o.entrada==='senha'?'':ENTRADA[o.entrada]?o.entrada:'digital';return {
   corpo:`<h2 class="porta-t">Oi, ${PESSOA.nome}! Que bom te ver</h2>
 <div class="porta-eu"><img src="@${PESSOA.foto}.webp" alt="" width="46" height="46"><span class="porta-quem"><strong>${PESSOA.completo}</strong><small>CPF ${PESSOA.cpf}</small></span>${bt('Trocar','0.2','saiu',{cl:'porta-troca',rot:'Trocar de conta'})}</div>`,
   acoes:bt(e[0],e[1],e[2],{ic})+(e[3]?bt('Entrar com a senha',e[3],o.entrada==='rosto'?'face-falhou':'usar-senha',{cl:'porta-sec'}):'')}},
- saiu:()=>({foto:'login/img/foto-bv4.webp',cl:'porta-f4',
-  aviso:'Você saiu da conta neste celular',
+ saiu:()=>({aviso:'Você saiu da conta neste celular',
   corpo:`<h2 class="porta-t">Quer entrar de novo?</h2>
 <p class="porta-p">Use seu CPF e sua senha. Se quiser, ligue a digital de novo na mesma tela.</p>`,
   acoes:bt('Entrar','0.2','saiu')+criar()})
 }
 function porta(estado='primeira',opcoes={}){
  const o={base:'',entrada:'digital',...opcoes},k=FALA[estado]?estado:'primeira',f=FALA[k](o)
- const img=n=>o.motor?'img/'+(n.startsWith('login/img/')?n.slice(10):'porta-'+n.replace('c13cdae8a1','sol')):o.base+n
- return `<div class="porta porta-${k}${o.motor?' porta-motor':''}" data-porta="${k}"><div class="porta-hero ${f.cl}"><img class="porta-foto" src="@${f.foto}" alt=""><div class="porta-topo"><span class="porta-selo"><i>${G}</i>iGreen</span>${bt('Ajuda','0.10','ajuda',{cl:'porta-ajuda'})}</div>${f.aviso?`<div class="porta-aviso" role="status">${svg(IC.ok,18)}<span>${f.aviso}</span></div>`:''}</div><div class="porta-folha">${f.corpo}<div class="porta-acoes">${f.acoes}</div></div></div>`.replace(/src="@([^"]+)/g,(_,n)=>'src="'+img(n))
+ const img=n=>o.motor?'img/'+(n.startsWith('login/img/')?n.slice(10):'porta-'+n):o.base+n
+ return `<div class="porta porta-${k}${o.motor?' porta-motor':''}" data-porta="${k}"><div class="porta-dentro"><img class="porta-foto" src="@login/img/foto-bv0.webp" alt=""><div class="porta-topo"><span class="porta-selo"><i>${G}</i>iGreen</span>${bt('Ajuda','0.10','ajuda',{cl:'porta-ajuda'})}</div><div class="porta-texto">${f.aviso?`<div class="porta-aviso" role="status">${svg(IC.ok,18)}<span>${f.aviso}</span></div>`:''}${f.corpo}<div class="porta-acoes">${f.acoes}</div></div></div></div>`.replace(/src="@([^"]+)/g,(_,n)=>'src="'+img(n))
 }
 porta.estados=[['primeira','Primeira vez no app'],['conta','Já tem conta neste celular'],['saiu','Saiu da conta']]
 return porta
