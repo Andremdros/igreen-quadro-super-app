@@ -1,0 +1,22 @@
+#pages29{position:fixed;z-index:9;top:21px;left:18px;width:164px;font-weight:800;background:#252b28}
+body>header,#v29 header{left:194px}
+body.version29>:is(main,header,footer,aside,#question,#follow){display:none!important}
+#modes29,#hits29,#ask29,#toast29{padding:6px;border-radius:19px;border:1px solid #414643;background:#232624;box-shadow:0 12px 34px #0006}
+#modes29{display:flex;gap:6px}#group29{max-width:285px}#find29{margin-left:auto;width:235px;cursor:text}#hits29{position:absolute;right:0;top:60px;max-height:65vh;overflow:auto;width:365px}#hits29:empty{display:none}#hits29 button{width:100%;text-align:left}
+#world29{position:absolute;transform-origin:0 0;white-space:nowrap}#world29 .vphone,#v29 aside .vphone{white-space:normal}#world29 .vphone{box-shadow:0 15px 40px #0004}
+#world29 .focus29>.vphone,#world29 .focus29>.map{outline:7px solid var(--mint);outline-offset:6px}
+#world29 .caption{font-size:22px;bottom:calc(100% + 20px);cursor:pointer}
+#world29 button:not(.vphone *){font-size:22px;border-radius:24px;min-height:58px;padding:0 22px}
+#world29 .map{width:390px;height:134px;white-space:normal;font-size:24px}
+#world29 .text29{font-size:26px;color:#d0dad3;line-height:1.8}
+#world29 .branches{position:absolute;top:calc(100% + 26px);width:440px;white-space:normal;display:flex;gap:10px;flex-wrap:wrap}
+#world29 .branches button{font-size:18px;min-height:42px;padding:0 14px}
+#world29 .decision29{font-size:21px;display:grid;place-items:center;line-height:1.2;text-align:center;width:320px;height:168px;background:#344c40;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#world29 .lit29{background:#338449}#world29 .tag29{font-size:20px;background:#191c1b;padding:0 10px;transform:translate(-50%,-50%);color:#abe9bc}
+#v29.playing header>:is(input,button,#hits29){display:none}#v29.playing footer{left:calc(50% - 218px)}
+#v29 .device29{margin:12px auto;overflow:auto;scrollbar-width:none;border-radius:24px;outline:7px solid #0b0d0c}
+#v29 .device29 .vphone{transform-origin:0 0}#v29 aside .exit{line-height:1.3}#v29 .danger29{border-color:#c46d62;color:#ffd2cb}
+#toast29,#ask29,#follow29{position:fixed;z-index:8;right:465px;top:86px}#ask29{width:300px;padding:16px;max-height:65vh;overflow:auto}#ask29 p{margin:9px 0;color:#bdcbbf}#ask29 button{width:100%;margin:3px 0}#ask29 .suggest{background:linear-gradient(90deg,#338449 var(--fill),#274033 var(--fill))}
+#toast29{top:auto;bottom:90px;right:50%;transform:translateX(50%);padding:16px 26px;border-color:var(--mint)}
+#light29{width:26px;height:26px;background:#aaffc1;border-radius:50%;box-shadow:0 0 22px 8px #51e992;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:1400px){body>header button,body>header select,#v29 header button,#group29{padding:0 8px;font-size:13px}#find,#find29{max-width:168px}}
