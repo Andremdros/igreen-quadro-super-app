@@ -1,27 +1,32 @@
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],plane=$('#plane'),nodes={},groups=[[],[],[],[]],tabs=['Fluxos','Estados','Mapa','Antes e depois']
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],plane=$('#plane'),nodes={},groups=[[],[],[],[],[]],tabs=['Fluxos','Estados','Mapa','Antes e depois']
 let prod=0,mode=0,selected='0.1',zoom=.65,x=0,y=0,W,H,paths={},play=false,slow=false
 const store=JSON.parse(sessionStorage.getItem('qc')||'{}'),save=()=>sessionStorage.setItem('qc',JSON.stringify(store))
-for(const line of (raw+'\n'+auto).split('\n')){
+for(const line of (raw+'\n'+auto+'\n'+rawCasas).split('\n')){
  let [id,title,ref,desc,cta,q,type,why,keep]=line.split('|'),base=id.replace(/[a-z]$/,''),p=+id[0],alt=id!==base
  let n=nodes[id]={id,title,ref,desc,cta,p,base,alt,q:alt?'':q,next:alt?q:null,type:alt?type:/Lendo|Buscando preços|Em análise/.test(title)?'carregando':/ativo|ativa|assinado|aprovado|registrado/.test(title)?'sucesso':/lida|Revisão|pessoais|Simular/.test(title)?'preenchido':'padrão',problem:alt?'':type,why,keep,children:[]}
  n.error=/bloqueio|erro|sem conexão|vazio/.test(n.type)
  n.anim=/carregando|sucesso/.test(n.type)||/Foto da conta|Fotos da vistoria/.test(title)
  if(['2.8','3.13','3.15a','2.14c'].includes(id))n.anim=true; if(alt)nodes[base].children.push(id);else groups[p].push(id)
 }
-for(let p=1;p<=3;p++)groups[p].forEach((id,i,a)=>nodes[id].next=a[i+1]||(p===1?'2.1':a[0]))
+for(let p=1;p<=3;p++)groups[p].forEach((id,i,a)=>nodes[id].next=a[i+1]||(p===1?'1.2':p===2?'4.4':'4.6'))
+for(const c of CASAS){const n=nodes[c.id],um=c.cadeias[0][0];n.next=c.no[um];n.cta=PASSOS[um][0]}
+nodes['4.3b'].type='sucesso';for(const id in tipoDe)if(tipoDe[id]==='pago')Object.assign(nodes[id],{type:'sucesso',anim:true})
 for(const id of LoginQuadro.ids){const n=nodes[id]={...LoginQuadro.nos[id],ref:'-',desc:'',cta:'',q:'',problem:'',next:null};if(!n.alt)groups[0].push(id)}
-const exits=n=>!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):[n.next,...n.children,...({'1.3':['3.1','1.2c'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
-const cars=['BYD Dolphin Mini • RMA2E41','Fiat Pulse flex • SQX4F82','Fiat Mobi flex • exemplo'],plans=['Premium','Basic','Parcial'],money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+const saiDe={economia:['1.3a'],pagar:['boleto','senha','4.3e'],quitar:['boleto','senha','4.3e'],tconf:['boleto','senha'],pixconta:['4.3e'],boleto:['4.3e'],senha:['4.3e'],apolice:['3.18','3.17a','3.17'],recargas:['4.18a','4.18m'],servicos:['1.2a','1.2b','1.2c','1.2f','4.17a'],comeco:['2.2'],posto:['mapa','veiculos','addsaldo','comorec'],mapaposto:['confira'],confira:['addsaldo'],veiculos:['0.6d'],pago:['1.3a'],quitado:['1.3a'],pixok:['1.3a']}
+// 'boleto' e 'senha' ficam na própria linha quando ela tem; senão, na linha da conta de luz ou do pedido
+const saiCasa=n=>(saiDe[tipoDe[n.id]]||[]).map(k=>nodes[k]?k:casaPorId[n.base].no[k]||(tipoDe[n.id]==='quitar'?casaPorId['4.3']:casaPorId['4.4']).no[k]).filter(k=>k&&k!==n.id)
+const exits=n=>!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):n.p===4?[...new Set([n.next,...(n.alt?saiCasa(n):[...casaPorId[n.id].cadeias.map(c=>casaPorId[n.id].no[c[0]]),...(n.id==='4.2'?['2.2','3.2','1.2f']:n.id==='4.3'?['4.3f']:[])])])].filter(k=>nodes[k]):[n.next,...n.children,...({'1.2':['4.17a','4.19a'],'1.2c':['4.17a'],'1.3':['1.2a','1.2b','1.2c','1.2f','4.17a'],'1.3b':['1.2d','1.3c','0.10a'],'2.15':['4.4a'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
+const cars=['BYD Dolphin Mini • RMA2E41','Fiat Pulse flex • SQX4F82','Fiat Mobi flex • MOB1A23'],plans=['Premium','Basic','Parcial'],money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const row=(a,b='')=>'<div class="row">'+a+'<strong>'+b+'</strong></div>'
 function choice(k,label,items){return '<label>'+label+'<select data-key="'+k+'">'+items.map((v,i)=>'<option value="'+i+'" '+((store[k]||0)==i?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
 const pay=['Pix','Boleto','Cartão'],extras=['Vidros completos','Reserva por 15 dias','Terceiros até R$ 150 mil'],fees=[12.9,9.9,4.9]
 function bill(){
  let v=Math.round(Number((store.value||'320').replace(',','.'))*100)||32000,d=Math.round(v/8),t=v-d,a=Math.round(t/5)
- return '<div class="amount">'+money(d/100)+' por mês</div>'+row('Enel • exemplo',money(a/100))+row('iGreen • exemplo',money((t-a)/100))+row('Total das duas contas',money(t/100))+row('Economia em 12 meses de desconto',money(12*d/100))+'<p>12,5% de exemplo. Taxa e divisão a confirmar.</p>'
+ return '<div class="amount">'+money(d/100)+' por mês</div>'+row('Enel',money(a/100))+row('iGreen',money((t-a)/100))+row('Total das duas contas',money(t/100))+row('Economia em 12 meses de desconto',money(12*d/100))+'<p>Economia de 12,5%. Valores estimados.</p>'
 }
 function price(){
  let i=+store.plan||0,fee=fees.reduce((s,v,j)=>s+(+store['extra'+j]?v:0),0)
- return row(plans[i]+' • exemplo',i===1?'R$ 85 a 95':i===2?'R$ 140 a 160':money(189.9+fee))+(i?'':row('Franquia em batidas','R$ 4.800')+row('Terceiros',+store.extra2?'Até R$ 150 mil':'Até R$ 100 mil')+row('Fidelidade','Nenhuma'))+'<p>Por mês no Pix ou boleto. Cartão '+(i?'a confirmar':fee===0?'R$ 166,20':fee>27?'R$ 190,40':'a confirmar')+'.</p>'
+ return row(plans[i],i===1?'R$ 85 a 95':i===2?'R$ 140 a 160':money(189.9+fee))+(i?'':row('Franquia em batidas','R$ 4.800')+row('Terceiros',+store.extra2?'Até R$ 150 mil':'Até R$ 100 mil')+row('Fidelidade','Nenhuma'))+'<p>Por mês no Pix ou boleto.'+(i?'':fee===0?' No cartão, R$ 166,20.':fee>27?' No cartão, R$ 190,40.':'')+'</p>'
 }
 const car=()=>cars[store.car||0]
 const action=(label,target,main=false)=>'<button class="'+(main?'action':'alt')+'" data-to="'+target+'">'+label+'</button>'
@@ -49,12 +54,14 @@ function draw(){
  if(play&&desenhado&&desenhado!==prod+'/'+mode)mi.mundo();desenhado=prod+'/'+mode
  paths={};let html='',wires='',a=groups[prod],map=mode===2,states=mode===1,diff=mode===3,dy=map?305:1460,dx=1140,top=map?796:490
  $('#product').value=prod;$('#tabs').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" class="'+(i===mode?'on':'')+'">'+t+'</button>').join('')
- html+=box(60,150,'legend',legends.map((s,i)=>'<span><i style="color:'+['#9ba8a1','#a1bdb2','#ff9781','#aaa','#76df9b','#76df9b'][i]+'">'+s[0]+'</i>'+s.slice(1)+'</span>').join(''))+box(60,226,'','<h1>'+products[prod]+'</h1>')+box(810,246,'green','▶　 Executar '+products[prod],'data-start')+box(60,363,'','<h2><em>'+prod+'</em>　'+titles[prod]+'　·　'+tabs[mode]+'</h2>')
+ html+=box(60,150,'legend',legends.map((s,i)=>'<span><i style="color:'+['#9ba8a1','#a1bdb2','#ff9781','#aaa','#76df9b','#76df9b'][i]+'">'+s[0]+'</i>'+s.slice(1)+'</span>').join(''))+box(60,226,'','<h1>'+products[prod]+'</h1>')+box(420,240,'lg-rotulo','Dados e valores de exemplo')+box(810,246,'green','▶　 Executar '+products[prod],'data-start')+box(60,363,'','<h2><em>'+prod+'</em>　'+titles[prod]+'　·　'+tabs[mode]+'</h2>')
  if(!prod){drawLogin(html);return}
+ if(prod===4&&!diff){drawCasas(html,map);return}
  if(map)html+=box(60,460,'why','<b>Ana · Luz</b><p>“Quanto pago ao todo?” Pode desistir se a foto vier antes da estimativa.</p>','data-jump="2.2"')+box(490,460,'why','<b>Rafael · Seguro</b><p>“E se eu bater?” Pode sair se a franquia só aparecer no fim.</p>','data-jump="3.5"')+box(940,460,'intro','Próximos • Telecom, Telemedicina, Eletroposto e Pagamento automático.')
  const compared=list().filter(n=>n.ref!=='-'), fresh=list().filter(n=>n.ref==='-')
- const novelTop=top+Math.ceil(compared.length/3)*1160+175
+ const novelTop=top+Math.ceil(compared.length/3)*1160+175+(prod===1?1250:0)
  if(diff)html+=box(90,novelTop-160,'','<h2>Novas · sem equivalente no cadastro</h2>')
+ if(diff&&prod===1)html+=comparaPay(top)
  let max=0
  for(const [i,id] of a.entries()){
  let n=nodes[id];[id,...n.children].forEach((k,j)=>{
@@ -63,7 +70,7 @@ function draw(){
  }
  W=Math.max(1820,...list().map(n=>n.x+740));H=max+(map?420:1400)
  if(!diff&&!states){
- html+=box(60,map?top+180:top,'intro','<button class="green" data-start>▶　Executar fluxo</button><p>'+['','Primeiro contato, escolha do serviço e ajuda.','Da simulação à primeira fatura com desconto.','Do preço estimado à assistência e ao sinistro.'][prod]+'</p>')+box(260,top+(map?44:384),'pill','Início • '+(prod===1?'Abrir app':'Home'))
+ html+=box(60,map?top+180:top,'intro','<button class="green" data-start>▶　Executar fluxo</button><p>'+['','Início, serviços, carteira e ajuda.','Da simulação à primeira fatura com desconto.','Do preço estimado à assistência e ao sinistro.'][prod]+'</p>')+box(260,top+(map?44:384),'pill',prod===1?'Vem do login':'Início • Home',prod===1?'data-jump="1.1"':'')
  }
  const center=map?80:422
  function wire(id,d,color=0){
@@ -100,6 +107,28 @@ function draw(){
  compact();plane.style.width=W+'px';plane.style.height=H+'px'
 }
 function compact(){}
+// Homes por situação: uma fileira por cliente. A linha de cima leva da Home a cada serviço; a pontilhada volta.
+function drawCasas(html,map){
+ const L=640,dx=map?500:560,alt=map?150:844,meio=map?80:422;let y=490,fios='',w=0
+ const fio=(a,b,d,cor)=>{const c=['#91a69b','#82b99c','#ee927f','#9aa9a1'][cor];paths[a+'_'+b]=d;fios+='<path id="p'+a+'_'+b+'" d="'+d+'" stroke="'+c+'" stroke-width="3" fill="none" '+(cor?'stroke-dasharray="'+(cor===3?'4 9':'13 9')+'"':'')+' marker-end="url(#end'+cor+')"/>'}
+ for(const c of CASAS){
+ const ids=[c.id,...nodes[c.id].children],topo=y+(map?70:210);let x=L
+ html+=box(60,topo+(map?-10:120),'cs-fila','<h2>'+c.id+' · '+c.nome+'</h2><p>'+c.porque+'</p><button class="green" data-rota="'+c.id+'">▶　Executar fluxo</button>'+(c.id==='4.16'&&!map?seletor():''))
+ for(const id of ids){const n=nodes[id];n.x=x;n.y=topo;x+=dx;html+=box(n.x,topo,'node',map?'<button class="map"><b>'+id+'</b> • '+n.title+'<small>'+n.type+' · novo</small></button>':'<div class="caption"><b>'+id+'</b> • '+n.title+' <small> · novo</small></div>'+phone(n)+exits(n).map((k,i)=>'<button class="short '+(nodes[k].error?'bad':'')+'" data-jump="'+k+'">'+(nodes[k].p!==4?'➜':k===c.id?'↶':'→')+' '+k+' · '+nodes[k].title+'</button>').join(''),'data-id="'+id+'"')}
+ const X=L,cy=topo+meio,bus=topo-(map?22:86),volta=topo-(map?40:112)
+ for(const k of c.cadeias)k.forEach((t,j)=>{const id=c.no[t],n=nodes[id],ant=j?c.no[k[j-1]]:t==='mapa'?c.no.posto:c.id,AX=nodes[ant].x
+ fio(ant,id,nodes[ant].x+dx===n.x?'M'+(n.x-dx+390)+' '+cy+' H'+(n.x-9):'M'+(AX+390)+' '+cy+' h40 V'+bus+' H'+(n.x-50)+' V'+cy+' H'+(n.x-9),0)
+ if(j===k.length-1)fio(id,c.id,'M'+(n.x+390)+' '+(cy+(map?30:150))+' h30 V'+volta+' H'+(X-50)+' V'+cy+' H'+(X-9),3)})
+ for(const t of c.soltas)if(VEM[t].length&&t!=='falhou'){const p=nodes[paiDe(c,t)],n=nodes[c.no[t]];fio(p.id,n.id,'M'+(p.x+390)+' '+(cy+60)+' h55 V'+(topo-(map?31:99))+' H'+(n.x-65)+' V'+(cy+60)+' H'+(n.x-9),1)}
+ for(const t of c.soltas){const v=nodes[segueDe(c,t)],n=nodes[c.no[t]];if(VEM[t].length&&t!=='falhou'&&v?.p===4)fio(n.id,v.id,'M'+(n.x+390)+' '+(cy+(map?20:120))+' h30 V'+volta+' H'+(v.x-58)+' V'+(cy+(map?20:40))+' H'+(v.x-9),3)} // da tela fora do caminho para onde ela segue
+ if(c.no.pagar){const n=nodes[c.no.pagar];fio(c.id,n.id,'M'+(X+390)+' '+cy+' h40 V'+bus+' H'+(n.x-50)+' V'+cy+' H'+(n.x-9),0)} // a Home também paga direto
+ if(c.id==='4.3'){const a=nodes['4.3a'],d=nodes['4.3e'],b=topo-(map?31:99);fio('4.3','4.3f','M'+(X+390)+' '+cy+' h40 V'+bus+' H'+(nodes['4.3f'].x-50)+' V'+cy+' H'+(nodes['4.3f'].x-9),1);fio('4.3a','4.3e','M'+(a.x+390)+' '+(cy+60)+' h55 V'+b+' H'+(d.x-65)+' V'+(cy+60)+' H'+(d.x-9),2);fio('4.3e','4.3a','M'+d.x+' '+(cy-90)+' h-30 V'+volta+' H'+(a.x-65)+' V'+(cy-90)+' H'+(a.x-9),3)}
+ w=Math.max(w,x);y=topo+alt+(map?90:28+Math.max(...ids.map(id=>exits(nodes[id]).length))*62+(c.id==='4.16'?120:90))
+ }
+ W=w+200;H=y+100
+ plane.innerHTML='<svg class="wires" width="1" height="1"><defs>'+['#91a69b','#82b99c','#ee927f','#9aa9a1'].map((c,i)=>'<marker id="end'+i+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="'+c+'"/></marker>').join('')+'</defs>'+fios+'</svg>'+html+'<div id="dot" class="pos" hidden></div>'
+ plane.style.width=W+'px';plane.style.height=H+'px'
+}
 function drawLogin(html){
  let html0=html,L
  if(mode===3){html0+=box(60,480,'why lg-igual','<b>Sem antes e depois</b><p>O login parte do protótipo aprovado, com os textos e o caminho sem cadastro desta versão. Veja as telas em Fluxos.</p>');list().forEach(n=>{n.x=60;n.y=480});W=1820;H=1000;plane.innerHTML=html0+'<div id="dot" class="pos" hidden></div>'}
@@ -126,7 +155,7 @@ onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];
 onpointerup=()=>drag=null
 $('main').onwheel=e=>{if(e.target.closest('.old,.native .content')&&!e.ctrlKey&&!e.metaKey&&e.target.closest('.old,.native .content').scrollHeight>e.target.closest('.old,.native .content').clientHeight)return;e.preventDefault();if(e.ctrlKey||e.metaKey)scale(Math.exp(-e.deltaY*.005),e.clientX,e.clientY);else{mi.mexeu();x-=e.deltaX;y-=e.deltaY;apply()} }
 $('#product').innerHTML=products.map((p,i)=>'<option value="'+i+'">'+i+' • '+p+'</option>').join('')
-$('#product').onchange=e=>{closePlay();prod=+e.target.value;selected=prod+'.1';draw();home();history.replaceState(null,'','#'+selected);window.avisaFora?.(selected)}
+$('#product').onchange=e=>{closePlay();prod=+e.target.value;selected=groups[prod][0];draw();home();history.replaceState(null,'','#'+selected);window.avisaFora?.(selected)}
 $('#find').oninput=e=>{let norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=norm(e.target.value.trim());$('#results').innerHTML=q?Object.values(nodes).filter(n=>norm(n.id+' '+n.title+' '+products[n.p]+' '+titles[n.p]+' '+n.type).includes(q)).map(n=>'<button data-jump="'+n.id+'">'+n.id+' · '+n.title+'</button>').join('')+LoginQuadro.busca(s=>norm(s).includes(q))||'Nenhuma tela encontrada':''}
 $('#less').onclick=()=>scale(.8);$('#more').onclick=()=>scale(1.25)
 $('#fit').onclick=()=>{mi.mexeu();zoom=Math.min((innerWidth-(play?460:40))/W,(innerHeight-160)/H);x=(innerWidth-(play?450:0)-W*zoom)/2;y=(innerHeight-H*zoom)/2;apply()}
@@ -135,4 +164,4 @@ $('#left').onclick=()=>step(-1);$('#right').onclick=()=>step(1);$('#slow').oncli
 onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
  if(e.key===' '&&play){e.preventDefault();toggle();return}
  let k={ArrowLeft:'left',ArrowRight:'right','+':'more','=':'more','-':'less','0':'fit','/':'find'}[e.key];if(k){e.preventDefault();if(k==='find')$('#find').focus();else $('#'+k).click()}}
-onhashchange=()=>{let id=location.hash.slice(1);if(nodes[id])jump(id)}
+onhashchange=()=>{let id=location.hash.slice(1);if(id==='1.1a'||id==='1.2e')id=id==='1.1a'?'1.2d':'1.3a';if(nodes[id])jump(id)}

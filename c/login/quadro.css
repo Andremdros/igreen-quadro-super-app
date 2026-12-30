@@ -21,6 +21,7 @@ aside .lg-vivo{position:relative;margin:12px auto;border-radius:20px;overflow:hi
 aside .lg-vivo iframe{width:390px;height:844px;border:0;display:block;transform-origin:0 0}
 aside .lg-carrega{position:absolute;inset:0;display:grid;place-items:center;color:#338449;font-weight:800;z-index:1}
 aside [data-r]{margin:0 0 10px;line-height:1.4;max-height:78px;overflow:auto}
-.lg-aviso{position:absolute;z-index:20;left:12px;right:12px;bottom:14px;padding:11px 13px;border-radius:13px;background:#2b302d;color:#fff;font:600 12.5px/1.4 Manrope,sans-serif;box-shadow:0 10px 26px #0005;animation:lg-sobe .3s ease-out;pointer-events:none;white-space:normal}
+.lg-aviso{position:absolute;z-index:20;left:12px;right:12px;top:46px;padding:11px 13px;border-radius:13px;background:#2b302d;color:#fff;font:600 12.5px/1.4 Manrope,sans-serif;box-shadow:0 10px 26px #0005;animation:lg-sobe .3s ease-out;pointer-events:none;white-space:normal}
+.lg-aviso.dentro{position:relative;left:auto;right:auto;top:auto;margin:2px 14px 14px;font-size:14px;z-index:1}
 .lg-aviso b{display:block;color:#fff}.lg-aviso span{display:block;color:#d4dcd7;margin-top:2px}
-@keyframes lg-sobe{from{opacity:0;transform:translateY(12px)}}
+@keyframes lg-sobe{from{opacity:0;transform:translateY(-12px)}}

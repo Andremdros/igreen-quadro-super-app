@@ -36,7 +36,7 @@ aside{top:10px;bottom:10px;right:10px;width:434px;padding:16px 18px;overflow:aut
 .exit{border-radius:24px;margin:6px 4px 0 0;font-size:14px;padding:8px 13px}.suggest{background:#284f39;color:#cef7d9;border-color:#458760}
 #question{width:305px;padding:17px;border-color:var(--mint);max-height:47vh;overflow:auto;z-index:5}#question p{font-size:14px;color:#bdcbbf;margin:8px 0}#question button{width:100%;text-align:left;margin-top:6px}#question .suggest{background:linear-gradient(90deg,#338449 var(--fill),#274033 var(--fill))}
 #follow{right:460px;top:90px}#dot{width:34px;height:34px;border-radius:50%;background:#aaffc1;box-shadow:0 0 18px 7px #51e992,0 0 42px 20px #62ef9044;z-index:3;transform:translate(-50%,-50%)}
-[hidden]{display:none!important}.paused .motion,.paused .scan:after{animation-play-state:paused}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important}}
 .sheet img{width:100%;height:245px;object-fit:cover;object-position:50% 18%;border-radius:20px;margin-bottom:16px}.sheet h3{font-size:26px;margin:10px 0}.sheet p{margin-bottom:12px}.sheet small{color:#276638}
 #plane>.green{display:flex;align-items:center;cursor:pointer}

@@ -528,10 +528,10 @@ TELAS.boasvindas = {
       animate(chips[i], { opacity: [0, 1], y: [10, 0], scale: [0.96, 1] }, { duration: 0.45, delay: 0.12, ease: EASE });
     };
     $$('.bv-toque', el).forEach(b => b.addEventListener('click', () => mostra(i + Number(b.dataset.dir))));
-    liga(el, '#bv-cta', () => (i < ULTIMO && !lean ? mostra(i + 1) : vai('cpf')));
+    liga(el, '#bv-cta', () => (i < ULTIMO && !lean ? mostra(i + 1) : vai('porta')));
     // top 'Pular' skips this slide; 'Pular apresentação' under the button skips the whole welcome
     pulos[0].addEventListener('click', () => mostra(i + 1));
-    pulos[1] && pulos[1].addEventListener('click', () => vai('cpf'));
+    pulos[1] && pulos[1].addEventListener('click', () => vai('porta'));
     el.mostra = mostra;
     // lean proposal: the slides turn every 3 s and the current bar fills as they go
     if (lean) {
@@ -556,6 +556,28 @@ TELAS.boasvindas = {
 // CPF: our screen, with the security help link
 // the CPF screen always offers the social buttons, except right after Google or Apple ("Falta só o seu CPF")
 const temSocial = dd => !dd.socialCpf;
+// ---------- 1.1, a porta: entrar ou criar conta (porta.js e porta.css) ----------
+TELAS.porta = {
+  escuro: true,
+  html: (dd = {}) => porta(dd.estado || 'primeira', { motor: true, entrada: S.semBiometria || !S.bio ? 'senha' : bioIos() ? 'rosto' : 'digital' }),
+  liga: (el, dd = {}) => {
+    const vaiPara = {
+      '0.1': () => hist.length > 1 && hist[hist.length - 2].id === 'boasvindas' ? volta() : vai('boasvindas'),
+      '0.2': b => {
+        S.prop = S.criar = false;
+        // "Trocar" faz o mesmo que já faz na tela 0.7c: esquece a conta deste celular
+        if (b.classList.contains('porta-troca')) { S.salvo = false; S.jaTinha = false; S.bio = false; S.cpf = ''; hist.length = 0; hist.push({ id: 'porta', dados: { estado: 'saiu' } }); toast('Você saiu desta conta neste aparelho', 'info'); }
+        vai('cpf');
+      },
+      '0.11': () => { S.prop = true; S.criar = cenarioAtual && cenarioAtual.prop ? !!cenarioAtual.criar : true; S.cpf = ''; vai('cpf'); },
+      '0.10': () => vai('ajuda'),
+      '0.7': () => pedeDigitalLogin(), '0.7h': () => pedeDigitalLogin(),
+      '0.7c': () => vai('senha', { dados: { salvo: true } }), '0.7j': () => vai('senha', { dados: { salvo: true } }), '0.7e': () => vai('senha', { dados: { salvo: true } }),
+    };
+    $$('[data-to]', el).forEach(b => b.addEventListener('click', () => vaiPara[b.dataset.to](b)));
+  },
+};
+
 TELAS.cpf = {
   html: (dd = {}) => `<div class="rola" style="bottom: 252px">${cabecalho()}
 ${dd.socialCpf ? titulo('Falta só o seu CPF', `${cap(provO())} confirma que é você, mas não informa o CPF. É ele que liga esta conta aos serviços que você já tem na iGreen.`) + chipSocial() : titulo('Qual é o seu CPF?', 'Com ele a gente vê se você já tem cadastro na iGreen e segue pelo caminho certo.')}
@@ -606,7 +628,7 @@ TELAS.conhecer = {
 ${titulo('Quanto você pode economizar na luz?', 'Digite o valor da sua última conta. Não precisa de CPF.')}
 <div style="margin: 18px 16px 0"><div class="campo-rot"><span class="rotulo">Valor da conta de luz</span><div class="campo foco" id="conta-caixa"><input id="conta" readonly inputmode="numeric" aria-label="Valor da conta de luz"></div></div></div>
 <div class="cartao" style="margin: 12px 16px 0; padding: 14px 16px" role="status" id="conta-res"></div>
-<div style="margin: 10px 20px 0"><div class="dica">${ico('info', 15)}<span>Exemplo de 12,5%. Taxa a confirmar.</span></div></div></div>
+<div style="margin: 10px 20px 0"><div class="dica">${ico('info', 15)}<span>Economia de 12,5%. Valor estimado.</span></div></div></div>
 <div class="rodape sobre-teclado">${botao('Criar minha conta', { id: 'criar-conta' })}</div>
 ${tecladoNum()}`,
   liga: el => {
@@ -671,6 +693,8 @@ const segueCpf = d => {
   // a new phone signs in like any other: the device is registered at the first payment above R$ 200, not here
   if (p === 'aparelho-novo') { S.aposSenha = 'biometria'; return vai('senha'); }
   if (p === 'com-acesso') { S.aposSenha = 'biometria'; return vai('senha'); }
+  // quem tocou em "Criar conta" já disse o que quer: não perguntamos de novo
+  if (S.prop && S.criar) { S.fluxoSenha = 'livre'; return vai('cadastro'); }
   return vai(S.prop ? 'sem-cadastro' : 'nao-cliente');
 };
 
@@ -712,7 +736,7 @@ ${tecladoAlfa()}`,
     // back to the fingerprint without leaving this screen: closing or "Usar senha" keeps the person here
     liga(el, '#usar-digital', () => pedeDigital({ aoOk: () => entraHome('cliente', 'Bem-vindo de volta, Rafael'), aoBloqueio: () => vai('senha', { modo: 'fade', dados: { salvo: true, bloqueioBio: true } }) }));
     liga(el, '[data-trocar]', () => {
-      if (dd.salvo) { S.salvo = false; S.jaTinha = false; S.bio = false; S.cpf = ''; hist.length = 0; hist.push({ id: 'boasvindas' }); vai('cpf'); toast('Você saiu desta conta neste aparelho', 'info'); }
+      if (dd.salvo) { S.salvo = false; S.jaTinha = false; S.bio = false; S.cpf = ''; hist.length = 0; hist.push({ id: 'porta', dados: { estado: 'saiu' } }); vai('cpf'); toast('Você saiu desta conta neste aparelho', 'info'); }
       else volta();
     });
   },
@@ -737,7 +761,7 @@ TELAS['senha-pausada'] = {
   html: () => auraTela('pausado', `<div class="rodape">${botao('Redefinir minha senha', { id: 'redefinir' })}<button class="link" id="inicio">Voltar ao início</button></div>`),
   liga: el => {
     liga(el, '#redefinir', () => { S.tentSenha = 0; S.aposCodigo = 'criar-senha'; S.fluxoSenha = 'nova'; vai('canal'); });
-    liga(el, '#inicio', () => { S.tentSenha = 0; vai('boasvindas', { modo: 'raiz' }); });
+    liga(el, '#inicio', () => { S.tentSenha = 0; vai('porta', { modo: 'raiz' }); });
   },
 };
 
@@ -751,7 +775,7 @@ TELAS.desbloquear = {
     ligaCab(el);
     liga(el, '#usar-digital', () => pedeDigitalLogin());
     liga(el, '#usar-senha', () => vai('senha', { dados: { salvo: true } }));
-    liga(el, '#nao-sou-eu', () => { S.salvo = false; S.bio = false; vai('boasvindas', { modo: 'raiz' }); toast('Você saiu desta conta neste aparelho', 'info'); });
+    liga(el, '#nao-sou-eu', () => { S.salvo = false; S.bio = false; vai('porta', { modo: 'raiz', dados: { estado: 'saiu' } }); toast('Você saiu desta conta neste aparelho', 'info'); });
   },
 };
 
@@ -816,7 +840,7 @@ TELAS.codigo = {
   html: (dd) => `${cabecalho()}
 ${titulo('Digite o código de 6 dígitos', `Enviamos para <strong>${S.destino.replace(/ (por|pelo) .*/, '')}</strong> ${S.destino.match(/ (por|pelo) .*/)[0].trim()}.`)}
 <div style="margin: 20px 16px 0"><div class="codigo-caixas" id="caixas" role="group" aria-label="Digite os 6 dígitos">${'<span></span>'.repeat(6)}</div><div id="cod-msg" style="margin-top: 8px"></div></div>
-<div style="margin: 14px 16px 0"><div class="aviso laranja" role="note"><span class="ai">${ico('alerta', 16, 2.2)}</span><span class="at">A iGreen nunca pede esse código. Nem por telefone, nem por WhatsApp, nem por e&#8209;mail. Se alguém pediu, é golpe.</span></div></div>
+<div style="margin: 14px 16px 0"><div class="aviso laranja" role="note"><span class="ai">${ico('alerta', 16, 2.2)}</span><span class="at">Digite só aqui. Ninguém da iGreen vai pedir este código por telefone ou mensagem.</span></div></div>
 <div style="margin: 4px 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span id="reenviar" style="font-size: 12.5px; color: #6A726D; font-variant-numeric: tabular-nums">Reenviar em 0:38</span>${dd.semCanal ? '' : '<button class="link verde" id="outro-canal">Escolher outro canal</button>'}</div>
 <div class="rodape sobre-teclado">${botao('Continuar', { id: 'continuar', des: true })}</div>
 ${tecladoNum()}`,
@@ -882,11 +906,11 @@ ${tecladoAlfa()}`; },
     const pinta = v => {
       const r = testa(v);
       regras.forEach((el2, i) => { const ok = r[i] && v.length > 0; el2.className = 'regra' + (ok ? ' ok' : tentou ? ' falha' : ''); $('.bola', el2).innerHTML = ok ? ico('check', 12, 3) : tentou ? ico('xC', 18, 2) : ''; });
-      habilita(b, v.length > 0);
+      habilita(b, r.every(Boolean)); // só ganha a cor de pronto com a senha completa
       return r.every(Boolean);
     };
     const cria = async () => {
-      if (!ativo(b)) return;
+      if (!inp.value) { $('#senha-msg', el).innerHTML = msgErro('Crie uma senha para continuar.'); return; }
       tentou = true;
       if (!pinta(inp.value)) { $('#senha-caixa', el).className = 'campo erro'; const r = testa(inp.value); $('#senha-msg', el).innerHTML = msgErro(!r[2] ? 'É a sua data de nascimento. Use letras e números.' : 'A senha ainda não cumpre as regras abaixo.'); return; }
       b.innerHTML = gira.replace('#D5DAD7', 'rgba(255,255,255,0.4)').replace('#338449', '#FFFFFF');
@@ -1103,7 +1127,7 @@ TELAS['carro-encontrado'] = {
       const linha = mm && mm.closest('div[style*="min-height"], button');
       if (linha) animate(linha, { backgroundColor: ['#E5F1E8', 'rgba(229,241,232,0)'] }, { duration: 2.2, delay: 0.3 });
     }
-    liga(p, porTexto(p, 'Cadastrar carro'), () => { if (!S.v2) return vai('carro-ok'); if (S.prop) return entraHome('cliente', 'Carro cadastrado'); S.salvo = true; vai('home-eletroposto', { modo: 'fade', dados: S.bonus ? { bonus: 'abre' } : { pedeLocal: true, carroNovo: true } }); });
+    liga(p, porTexto(p, 'Cadastrar carro'), () => { if (!S.v2) return vai('carro-ok'); if (deCasa && deCasa()) return entraHome('eletroposto', 'Carro cadastrado'); if (S.prop) return entraHome('cliente', 'Carro cadastrado'); S.salvo = true; vai('home-eletroposto', { modo: 'fade', dados: S.bonus ? { bonus: 'abre' } : { pedeLocal: true, carroNovo: true } }); });
     liga(p, porTexto(p, 'Cadastrar depois'), () => entraHome('eletroposto', 'Conta pronta. Bora para a primeira recarga?'));
   },
 };
@@ -1241,13 +1265,13 @@ const bonusAvanca = (el, k) => {
   if (antes === 'ativo') return;
   S.bonusEst[k] = antes === 'livre' ? 'analise' : 'ativo';
   const [nome, g] = BONUS_ROT[k];
-  if (S.bonusEst[k] === 'analise') toast(`Simulação: dados enviados. ${nome} em análise`, 'info');
-  else toast(`Simulação: ${nome.toLowerCase()} aprovad${g}. ${k === 'escudo' ? 'A 1ª mensalidade volta em saldo' : 'R$ 50 conquistados'}`);
+  if (S.bonusEst[k] === 'analise') toast(`Dados enviados. ${nome} em análise`, 'info');
+  else toast(`${nome[0].toUpperCase()}${nome.slice(1).toLowerCase()} aprovad${g}. ${k === 'escudo' ? 'A 1ª mensalidade volta em saldo' : 'R$ 50 conquistados'}`);
   bonusRedesenha(el, k);
 };
 const bonusAprova = el => {
   BONUS_ORDEM.forEach(k => { if (S.bonusEst[k] === 'analise') S.bonusEst[k] = 'ativo'; });
-  toast('Simulação: análise aprovada');
+  toast('Análise aprovada');
   bonusRedesenha(el);
   if (!$('#c-folha').classList.contains('aberta')) brilhaLembrete(el);
 };
@@ -1261,17 +1285,40 @@ const abreBonus = el => {
   };
   abreFolhaApp(bonusSheetHtml(), f => {
     liga(f, '[aria-label="Fechar"]', fecha);
-    liga(f, porTexto(f, 'Como funcionam os bônus'), () => toast('Essa etapa fica fora deste protótipo', 'info'));
+    liga(f, porTexto(f, 'Como funcionam os bônus'), () => toast('Em breve por aqui', 'info'));
     bonusLigaLinhas(el, f);
   });
   $('#c-folha [data-fecha]').onclick = fecha;
   el.fechaBonus = fecha;
   bonusPasso(el); atualizaSim();
 };
+// Versão C: a Home do Eletroposto tem voltar e os botões levam às telas de recarga do quadro (4.18)
+const cabEletro = html => {
+  const d = document.createElement('div'); d.innerHTML = html;
+  const cab = $('header', d), b = document.createElement('button');
+  b.setAttribute('aria-label', 'Voltar'); b.setAttribute('style', 'width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; border: 1px solid #E1E5E2; background: #FFFFFF; color: #111513; display: flex; align-items: center; justify-content: center');
+  b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+  cab.prepend(b);
+  const n = x => x.textContent.replace(/\s+/g, ' ').trim();
+  $$('button', d).filter(x => /^(Pontos|Configurações)$/.test(n(x))).forEach(x => x.remove());
+  $$('section', d).filter(x => /^Para você$/.test(n($('h2', x) || x))).forEach(x => x.remove());
+  return d.innerHTML;
+};
+const ligaEletro = el => {
+  if (!aoEntrar) return;
+  const n = x => x.textContent.replace(/\s+/g, ' ').trim(), vai4 = destino => aoEntrar({ cliente: !naoCliente(), primeira: novato(), carro: true, interesse: S.interesse || '', titulo: '', texto: '', destino });
+  const R = [[/^@Voltar$/, null], [/^@Central de ajuda/, '1.3c'], [/^@Trocar veículo/, 'veiculos'], [/^@Ver todos os serviços|^Ver todos$/, 'lista'], [/^@Traçar rota/, 'rota'], [/^Adicionar$/, 'addsaldo'], [/^Mapa$/, 'mapa'], [/^QR Code$/, 'qr'], [/^Recargas$/, 'recargas'], [/^Saldo$|^Saldo e pagamentos/, 'faturas'], [/^Veículos$/, 'veiculos'], [/^Carregar aqui$/, 'carregador'], [/^Como recarregar/, 'comorec'], [/^Reportar um problema/, '1.3c']];
+  $('.home-eletro', el).addEventListener('click', e => {
+    const b = e.target.closest('button, a'); if (!b || b.closest('.mapa-vazio, .bonus-lembrete')) return;
+    const l = [b.getAttribute('aria-label') && '@' + b.getAttribute('aria-label'), n(b)].filter(Boolean), r = R.find(([re]) => l.some(t => re.test(t)));
+    if (!r) return; e.preventDefault(); travado = false;
+    r[1] ? vai4(r[1]) : chegaNaHome();
+  });
+};
 TELAS['home-eletroposto'] = {
-  html: () => `<div class="rola"><div class="home-eletro">${V2.homeEletro.replace('<!--MAPA-VAZIO-->', mapaVazio()).replace('<!--BONUS-->', () => (S.bonus ? comImagens(BONUS.lembrete) : ''))}</div></div><div class="vidro-topo" aria-hidden="true"></div>`,
+  html: () => `<div class="rola"><div class="home-eletro">${cabEletro(V2.homeEletro).replace('<!--MAPA-VAZIO-->', mapaVazio()).replace('<!--BONUS-->', () => (S.bonus ? comImagens(BONUS.lembrete) : ''))}</div></div><div class="vidro-topo" aria-hidden="true"></div>`,
   liga: async (el, dd) => {
-    vidroAoRolar(el);
+    vidroAoRolar(el); ligaEletro(el);
     el.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
     const vazio = $('.mapa-vazio', el), rola = $('.rola', el);
     let recusas = 0;
@@ -1323,7 +1370,7 @@ ${titulo('Vamos confirmar sua identidade de outro jeito', 'São três caminhos. 
 ${[['raio', 'Usar os dados da sua fatura', 'Número de instalação e valor da última fatura', 'Na hora', true], ['documento', 'Enviar documento e selfie', 'RG ou CNH e uma foto do seu rosto', 'Análise em até 24 horas', false], ['fone', 'Falar com o atendimento', 'Seg a sex, 8h às 20h · sáb, 8h às 14h', 'Espera média de 4 min', false]].map(([ic, t, s, tag, v]) => `<button class="opcao"><span class="ic" style="align-self: flex-start; margin-top: 2px">${ico(ic, 19)}</span><span class="tx"><b>${t}</b><span>${s}</span><span class="selo-tempo${v ? ' verde' : ''}">${tag}</span></span><span class="seta">${ico('seta', 18)}</span></button>`).join('')}
 </div></div>
 <div style="margin: 12px 20px 24px"><div class="dica">${ico('info', 15)}<span>Se a conta foi aberta por um licenciado e você nunca recebeu esses dados, fale com o atendimento.</span></div></div></div>`,
-  liga: el => { ligaCab(el); $$('.opcao', el).forEach(b => b.addEventListener('click', () => toast('Essa etapa fica fora deste protótipo', 'info'))); },
+  liga: el => { ligaCab(el); $$('.opcao', el).forEach(b => b.addEventListener('click', () => toast('Em breve por aqui', 'info'))); },
 };
 TELAS.bloquear = {
   html: () => `<div class="rola" style="bottom: 150px">${cabecalho({ ajuda: false })}
@@ -1340,7 +1387,7 @@ ${['Consultar e baixar faturas', 'Energia, telecom, seguros e Club', 'Suporte e 
 TELAS.bloqueado = {
   classe: 'v3',
   html: () => auraTela('bloqueado', `<div class="rodape">${botao('Enviar documento para desbloquear', { id: 'doc' })}<button class="link" id="inicio">Voltar ao início</button></div>`),
-  liga: el => { liga(el, '#doc', () => vai('identidade')); liga(el, '#inicio', () => vai('boasvindas', { modo: 'raiz' })); },
+  liga: el => { liga(el, '#doc', () => vai('identidade')); liga(el, '#inicio', () => vai('porta', { modo: 'raiz' })); },
 };
 
 // ---------- scenarios: each opens on its key screen and lists its screens (all clickable) ----------
@@ -1352,13 +1399,13 @@ const CENARIOS = [
   { g: 'Primeira vez no app' },
   { id: 'primeiro', t: 'Primeiro acesso de cliente', tl: 'Primeiro acesso de quem já é cliente', r: 'Tem energia, telecom ou outro produto, mas nunca entrou no app: confirma com código, cria a senha e já entra. A digital fica para o próximo login.', cpf: CPF.primeiro, inicio: 0,
     estado: s => { s.cpf = CPF.primeiro; s.aposCodigo = 'criar-senha'; s.fluxoSenha = 'cliente'; }, passos: [
-    Pa('Boas-vindas (primeira vez no app)', 'boasvindas'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('Para onde enviamos o código', 'canal'), Pa('Código de 6 dígitos', 'codigo'), Pa('Crie sua senha', 'criar-senha'), Pa('Home iGreen', 'home-cliente')] },
-  { id: 'emails', t: 'Cliente com mais de um e&#8209;mail', tl: 'Primeiro acesso com mais de um e&#8209;mail', r: 'O CPF tem e-mails de produtos diferentes: escolhe o seu ou cadastra outro, sem travar.', cpf: CPF.emails, inicio: 2,
+    Pa('Apresentação (primeira vez no app)', 'boasvindas'), Pa('Entrar ou criar conta', 'porta'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('Para onde enviamos o código', 'canal'), Pa('Código de 6 dígitos', 'codigo'), Pa('Crie sua senha', 'criar-senha'), Pa('Home iGreen', 'home-cliente')] },
+  { id: 'emails', t: 'Cliente com mais de um e&#8209;mail', tl: 'Primeiro acesso com mais de um e&#8209;mail', r: 'O CPF tem e-mails de produtos diferentes: escolhe o seu ou cadastra outro, sem travar.', cpf: CPF.emails, inicio: 3,
     estado: s => { s.cpf = CPF.emails; s.aposCodigo = 'criar-senha'; s.fluxoSenha = 'cliente'; }, passos: [
-    Pa('Boas-vindas (primeira vez no app)', 'boasvindas'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('Qual desses e-mails é seu?', 'emails'), Pa('Cadastre o e-mail que é seu', 'email-novo'), Pa('Código de 6 dígitos', 'codigo', { dados: { semCanal: true } }), Pa('Crie sua senha', 'criar-senha'), Pa('Home iGreen', 'home-cliente')] },
-  { id: 'nao-cliente', t: 'Ainda não é cliente', tl: 'Ainda não é cliente: cadastro do Eletroposto', r: 'CPF fora da base: conta só para recarregar, sem código. Depois da senha vem o carro (obrigatório); localização e notificações são pedidas quando o app precisa delas.', cpf: CPF.naoCliente, inicio: 3,
+    Pa('Apresentação (primeira vez no app)', 'boasvindas'), Pa('Entrar ou criar conta', 'porta'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('Qual desses e-mails é seu?', 'emails'), Pa('Cadastre o e-mail que é seu', 'email-novo'), Pa('Código de 6 dígitos', 'codigo', { dados: { semCanal: true } }), Pa('Crie sua senha', 'criar-senha'), Pa('Home iGreen', 'home-cliente')] },
+  { id: 'nao-cliente', t: 'Ainda não é cliente', tl: 'Ainda não é cliente: cadastro do Eletroposto', r: 'CPF fora da base: conta só para recarregar, sem código. Depois da senha vem o carro (obrigatório); localização e notificações são pedidas quando o app precisa delas.', cpf: CPF.naoCliente, inicio: 4,
     estado: s => { s.cpf = CPF.naoCliente; s.fluxoSenha = 'conta'; s.homeAlvo = 'eletroposto'; }, passos: [
-    Pa('Boas-vindas (primeira vez no app)', 'boasvindas'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('CPF inválido', 'cpf', { so: s => { s.cpf = ''; }, depois: el => el.preencher('12345678900') }),
+    Pa('Apresentação (primeira vez no app)', 'boasvindas'), Pa('Entrar ou criar conta', 'porta'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('CPF inválido', 'cpf', { so: s => { s.cpf = ''; }, depois: el => el.preencher('12345678900') }),
     Pa('Quer recarregar seu carro?', 'nao-cliente'), Pa('O que a 1ª recarga libera', 'nao-cliente', { depois: el => { const b = porTexto($('.prancha', el), 'Ver o que a 1'); b && b.click(); } }),
     Pa('Seus dados para recarregar', 'cadastro'), Pa('E-mail e celular já usados', 'cadastro', { depois: async el => { el.preencher({ nome: 'Rafael Moura', nasc: '14031991', email: USADOS.email, cel: USADOS.cel }); await espera(60); $('#continuar', el).click(); } }),
     Pa('Crie sua senha', 'criar-senha'), Pa('Seu carro, com o aviso de conta criada', 'carro-placa', { dados: { contaCriada: true } }), Pa('Carro encontrado na mesma tela', 'carro-encontrado', { dados: { achou: true } }),
@@ -1372,6 +1419,8 @@ const CENARIOS = [
   { g: 'Já tem conta neste celular' },
   { id: 'bio-ok', t: 'Login com biometria', r: 'O app abre, pede a digital e entra direto na home.', estado: BIO, inicio: 0, passos: [
     Pa('Abertura do app com o pedido da digital', 'splash'), Pa('Home iGreen', 'home-cliente')] },
+  { id: 'porta-conta', t: 'Entrar com a senha, pela porta', tl: 'Já tem conta: entrar com a senha', r: 'Quem fechou o pedido da digital vê a porta com o próprio nome e entra com a senha.', estado: BIO, inicio: 0, passos: [
+    Pa('Oi, Rafael', 'porta', { dados: { estado: 'conta' } }), Pa('Senha', 'senha', { dados: { salvo: true } }), Pa('Home iGreen', 'home-cliente')] },
   { id: 'bio-bloqueada', t: 'Digital não reconhecida', r: 'O erro aparece dentro da própria folha do Android (“Não reconhecida”) e a pessoa tenta de novo ali, sem tela do app. Depois de 5 erros, o próprio Android bloqueia a digital por 30 segundos e fecha a folha; o app abre a senha, que tem “Entrar com a digital” para quando o bloqueio passar.', estado: BIO, inicio: 0, passos: [
     Pa('Abertura do app com o pedido da digital', 'splash'), Pa('Senha depois de 5 erros', 'senha', { dados: { salvo: true, bloqueioBio: true } }), Pa('Home iGreen', 'home-cliente')] },
   { id: 'v2-bio', t: 'Ativar a biometria no login', tl: 'Próximo login: ativar a biometria', r: 'A biometria não é pedida no cadastro. No próximo login com senha, a pessoa liga “Entrar com a digital” e passa a entrar só com ela.', cpf: CPF.naoCliente, inicio: 0,
@@ -1393,7 +1442,7 @@ const CENARIOS = [
   { g: 'Trocou de celular ou saiu da conta' },
   { id: 'saiu', t: 'Entrar com a senha', tl: 'Celular novo ou depois de sair da conta', r: 'Num celular novo ou depois de sair da conta: CPF e senha, e ali pode ligar a digital. Três erros pausam o acesso por 30 minutos.', cpf: CPF.saiu, inicio: 1,
     estado: s => { s.cpf = CPF.saiu; s.aposSenha = 'home'; }, passos: [
-    Pa('Boas-vindas (só no celular novo)', 'boasvindas'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('Senha', 'senha'), Pa('Senha incorreta', 'senha', { depois: el => { el.preencher('senha0000'); $('#entrar', el).click(); } }),
+    Pa('Entrar depois de sair da conta', 'porta', { dados: { estado: 'saiu' } }), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO), Pa('Senha', 'senha'), Pa('Senha incorreta', 'senha', { depois: el => { el.preencher('senha0000'); $('#entrar', el).click(); } }),
     Pa('Acesso pausado (3 erros)', 'senha-pausada'), Pa('Para onde enviamos o código', 'canal', { prep: s => { s.fluxoSenha = 'nova'; s.aposCodigo = 'criar-senha'; } }), Pa('Código de 6 dígitos', 'codigo'), Pa('Crie uma nova senha', 'criar-senha'), Pa('Home iGreen', 'home-cliente')] },
   { g: 'Ajuda' },
   { id: 'ajuda', t: 'Problema de segurança na conta', r: 'Roubo, uso indevido ou cadastro desconhecido: bloqueia os pagamentos ou confirma a identidade de outro jeito.', inicio: 1, passos: [
@@ -1902,7 +1951,7 @@ const irPara = async (c, k = c.inicio || 0) => {
   S = novoEstado(); S.cenario = c.id; S.cpfTeste = c.cpf || '';
   // the Apple flows run on an iPhone
   $('#moldura').classList.toggle('ios', !!c.ios);
-  S.prop = !!c.prop;
+  S.prop = !!c.prop; S.criar = !!c.criar;
   c.estado && c.estado(S);
   S.jaTinha = S.salvo; // quadro: separa a primeira entrada de quem já usava este celular
   c.passos.slice(0, k + 1).forEach(p => p.prep && p.prep(S));
@@ -2002,10 +2051,10 @@ const atualizaSim = () => {
 };
 
 // ---------- quadro: ligação com o painel das versões A e B ----------
-let aoEntrar = null, aoTocar = null, acoesAgora = [];
+var aoEntrar = null, aoTocar = null, deCasa = null, acoesAgora = [];
 const novato = () => !S.jaTinha && (['conta', 'livre'].includes(S.fluxoSenha) || ['sem-acesso', 'varios-emails'].includes(perfil(S.cpf)));
 const naoCliente = () => S.homeAlvo === 'eletroposto' || ['conta', 'livre'].includes(S.fluxoSenha);
-const chegaNaHome = (titulo = '', texto = '') => aoEntrar({ cliente: !naoCliente(), primeira: novato(), titulo, texto });
+const chegaNaHome = (titulo = '', texto = '') => aoEntrar({ cliente: !naoCliente(), primeira: novato(), carro: S.homeAlvo === 'eletroposto' || S.interesse === 'carro', interesse: S.interesse || '', titulo, texto });
 
 // passos que no original são só um botão "Simular" e aqui também são telas do quadro
 const passosDe = id => CENARIOS.find(c => c.id === id).passos;
@@ -2020,12 +2069,12 @@ CENARIOS.push({ id: 'usar-senha', oculto: true, t: 'Usar a senha no lugar da dig
 
 // proposta ao lado do caminho original: conta criada sem falar em recarga
 const LIVRE = s => { s.cpf = CPF.naoCliente; s.fluxoSenha = 'livre'; };
-const P1 = [Pa('Boas-vindas (primeira vez no app)', 'boasvindas'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO)];
+const P1 = [Pa('Apresentação (primeira vez no app)', 'boasvindas'), Pa('Entrar ou criar conta', 'porta'), Pa('Qual é o seu CPF?', 'cpf', CPF_VAZIO)];
 const P2 = [Pa('Você ainda não tem cadastro', 'sem-cadastro'), Pa('Seus dados', 'cadastro'), Pa('Crie sua senha', 'criar-senha'), Pa('O que você quer resolver primeiro?', 'resolver')];
 CENARIOS.push({ g: 'Proposta: sem cadastro' },
-  { id: 'prop-conta', prop: true, t: 'Sem cadastro (proposta)', r: 'O CPF não está na iGreen: a pessoa cria a conta, diz o que quer resolver e entra na Home sem serviços. Regra a confirmar com a iGreen.', cpf: CPF.naoCliente, inicio: 1, estado: LIVRE, passos: [...P1, ...P2, Pa('Home sem serviços', 'home-cliente')] },
-  { id: 'prop-conhecer', prop: true, t: 'Sem cadastro: conhecer antes (proposta)', r: 'Antes de informar o CPF, a pessoa simula a economia na conta de luz. Depois cria a conta se quiser.', cpf: CPF.naoCliente, inicio: 2, estado: LIVRE, passos: [...P1, Pa('Simular a economia sem cadastro', 'conhecer'), Pa('De volta ao CPF', 'cpf', CPF_VAZIO), ...P2, Pa('Home sem serviços', 'home-cliente')] },
-  { id: 'prop-carro', prop: true, t: 'Sem cadastro: carregar o carro (proposta)', r: 'O carro só é pedido a quem escolhe carregar o carro.', cpf: CPF.naoCliente, inicio: 5, estado: LIVRE, passos: [...P1, ...P2, Pa('Seu carro pela placa', 'carro-placa'), Pa('Carro encontrado na mesma tela', 'carro-encontrado', { dados: { achou: true } }), Pa('Home sem serviços', 'home-cliente')] });
+  { id: 'prop-conta', prop: true, criar: true, t: 'Criar conta (proposta)', r: 'A pessoa toca em Criar conta, informa o CPF, confere os dados, diz o que quer resolver e entra na Home sem serviços. Regra a confirmar com a iGreen.', cpf: CPF.naoCliente, inicio: 2, estado: LIVRE, passos: [...P1, ...P2.slice(1), Pa('Home sem serviços', 'home-cliente')] },
+  { id: 'prop-conhecer', prop: true, criar: true, t: 'Sem cadastro: conhecer antes (proposta)', r: 'Antes de informar o CPF, a pessoa simula a economia na conta de luz. Depois cria a conta se quiser.', cpf: CPF.naoCliente, inicio: 3, estado: LIVRE, passos: [...P1, Pa('Simular a economia sem cadastro', 'conhecer'), Pa('De volta ao CPF', 'cpf', CPF_VAZIO), ...P2.slice(1), Pa('Home sem serviços', 'home-cliente')] },
+  { id: 'prop-carro', prop: true, t: 'Sem cadastro: carregar o carro (proposta)', r: 'O CPF não tem cadastro. O carro só é pedido a quem escolhe carregar o carro.', cpf: CPF.naoCliente, inicio: 6, estado: LIVRE, passos: [...P1, ...P2, Pa('Seu carro pela placa', 'carro-placa'), Pa('Carro encontrado na mesma tela', 'carro-encontrado', { dados: { achou: true } }), Pa('Home sem serviços', 'home-cliente')] });
 
 const camada = sel => $('#sys-conteudo ' + sel);
 // a tela do quadro que corresponde ao que está no celular agora (null = no meio de uma troca)
@@ -2074,6 +2123,7 @@ const telaDoQuadro = () => {
     const v = $('.mapa-vazio', el);
     return v && !v.hidden && (d.semLocal || el.dataset.negou) && !$('#c-sys').classList.contains('aberta') ? '0.6g' : '0.6f';
   }
+  if (id === 'porta') return bio.aberto ? '0.7' : { conta: '1.1b', saiu: '1.1c' }[d.estado] || '1.1';
   if (id === 'conta-social') { const b = $('.btn-social:disabled', el); return b ? null : S.contaProv === 'apple' ? '0.9f' : '0.8g'; }
   return { conhecer: '0.11a', 'sem-cadastro': '0.12', resolver: '0.15', boasvindas: '0.1', canal: '0.3', codigo: '0.4', 'criar-senha': '0.5', 'splash-marca': '0.7d', emails: '0.2b', 'email-novo': '0.2c', 'senha-pausada': '0.2f', 'carro-placa': '0.6d', 'carro-encontrado': '0.6e', recarregando: '0.6h', vincular: '0.8c', ajuda: '0.10', bloquear: '0.10a', bloqueado: '0.10b', identidade: '0.10c' }[id] || null;
 };
@@ -2083,12 +2133,13 @@ const telaDoPasso = (c, p) => {
   if (p.camada) return { contas: '0.8', permissao: '0.8a', volta: '0.8d', adicionar: '0.8e', falha: '0.8f', cancelou: ios ? '0.9a' : '0.2', apple: '0.9', faceid: '0.9b', 'volta-a': '0.9c', apres: '0.9d', 'sem-conta-a': '0.9e', 'perm-face': '0.7l' }[p.camada];
   if (c.prop && { cpf: 1, cadastro: 1, 'criar-senha': 1 }[p.id]) return { cpf: '0.11', cadastro: '0.13', 'criar-senha': '0.14' }[p.id];
   if (p.id === 'cpf') return d.socialCpf ? '0.8b' : p.t === 'CPF inválido' ? '0.2a' : ios ? '0.9a' : '0.2';
-  if (p.id === 'senha') return p.t === 'Senha incorreta' ? '0.2e' : !d.salvo ? '0.2d' : d.reativar ? '0.7f' : d.bloqueioBio ? '0.7b' : c.id === 'sem-biometria' ? '0.7g' : c.id === 'face-falhou' ? '0.7j' : c.id === 'usar-senha' ? '0.7c' : ios ? '0.7k' : '0.7e';
+  if (p.id === 'senha') return p.t === 'Senha incorreta' ? '0.2e' : !d.salvo ? '0.2d' : d.reativar ? '0.7f' : d.bloqueioBio ? '0.7b' : c.id === 'sem-biometria' ? '0.7g' : c.id === 'face-falhou' ? '0.7j' : ['usar-senha', 'porta-conta'].includes(c.id) ? '0.7c' : ios ? '0.7k' : '0.7e';
   if (p.id === 'splash') return p.t === 'Rosto não reconhecido' ? '0.7i' : p.t === 'Digital não reconhecida' ? '0.7a' : ios ? '0.7h' : '0.7';
   if (p.id === 'nao-cliente') return p.depois ? '0.6a' : '0.6';
   if (p.id === 'cadastro') return p.depois ? '0.6c' : '0.6b';
   if (p.id === 'home-eletroposto') return d.semLocal ? '0.6g' : d.pedeLocal ? '0.6f' : d.bonus === 'abre' ? (d.est === 'analise' ? '0.6k' : d.est ? '0.6l' : '0.6i') : d.bonus ? (d.est ? '0.6m' : '0.6j') : 'home';
   if (p.id === 'home-cliente') return 'home';
+  if (p.id === 'porta') return { conta: '1.1b', saiu: '1.1c' }[d.estado] || '1.1';
   if (p.id === 'conta-social') return c.id === 'apl-no-android' ? '0.9f' : '0.8g';
   return { conhecer: '0.11a', 'sem-cadastro': '0.12', resolver: '0.15', boasvindas: '0.1', canal: '0.3', codigo: '0.4', 'criar-senha': '0.5', 'splash-marca': '0.7d', emails: '0.2b', 'email-novo': '0.2c', 'senha-pausada': '0.2f', 'carro-placa': '0.6d', 'carro-encontrado': '0.6e', recarregando: '0.6h', vincular: '0.8c', ajuda: '0.10', bloquear: '0.10a', bloqueado: '0.10b', identidade: '0.10c' }[p.id];
 };
@@ -2107,6 +2158,7 @@ const agir = async (no, prox) => {
   const vivo = () => atual && atual.el === el, c = cenarioAtual || {}, texto = t => clica(porTexto(el, t));
   const digita = async (v, botao) => { el.preencher(v); await pausa(700); return vivo() && clica($(botao, el)); };
   switch (no) {
+    case '1.1': case '1.1b': case '1.1c': return clica($(`[data-to="${prox}"]`, el) || $(`[data-to="${c.prop ? '0.11' : '0.2'}"]`, el));
     case '0.1': return clica($('#bv-cta', el));
     case '0.11': if (prox === '0.11a') return clica($('#conhecer', el)); // falls through
     case '0.2': case '0.9a': case '0.2a': case '0.8f': case '0.8b':
@@ -2206,7 +2258,7 @@ window.LOGIN = {
   simular: () => acoesAgora.filter(a => a[0] !== 'Recomeçar o fluxo').map(([t, f, icone, destaque]) => ({ t, f, destaque: !!destaque })),
   ios: bioIos, casa: () => chegaNaHome(),
   ritmo: v => { ritmo = v; }, trava: v => { travado = v; },
-  liga: o => { aoEntrar = o.entrar; aoTocar = o.tocar; window.LOGIN.aoFechar = o.fechar; },
+  liga: o => { aoEntrar = o.entrar; aoTocar = o.tocar; deCasa = o.deCasa; window.LOGIN.aoFechar = o.fechar; },
   pronto: Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]),
 };
 })();

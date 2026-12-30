@@ -17,7 +17,7 @@
 .live .native .content .timeline .wait{animation:mi-pulsa 1.6s ease-out infinite}@keyframes mi-pulsa{0%{box-shadow:0 0 0 0 #33844955}70%,100%{box-shadow:0 0 0 11px #33844900}}
 .live .native .skel{animation:load 1.4s ease-in-out infinite alternate}
 .device29 .skeleton .sk,.device29 .sktile .sk{background-image:linear-gradient(100deg,transparent 30%,#f7fbf8cc 50%,transparent 70%);background-size:250% 100%;background-position:130% 0;background-repeat:no-repeat;animation:mi-brilho 1.4s ease-in-out infinite}@keyframes mi-brilho{to{background-position:-60% 0}}
-.mi-parada .device29 .sk,.paused .live .native *{animation-play-state:paused!important}
+.mi-parada .device29 .sk{animation-play-state:paused!important}
 .live .native .toggle input{transition:background-color .2s ease}.live .native .toggle input:before{transition:transform .38s cubic-bezier(.34,1.4,.5,1)}
 .live .native .choice,.live .native .plan{transition:box-shadow .2s ease,background-color .2s ease,outline-color .2s ease}.live .native .segment label{transition:color .2s ease,background-color .2s ease}
 .live .native .field input,.live .native select{transition:border-color .2s ease,box-shadow .2s ease}.live .native .field input:focus{border-color:#338449;box-shadow:0 0 0 3px #33844926;outline:0}

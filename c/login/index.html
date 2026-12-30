@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600&family=Roboto:wght@400;500&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
 <link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="porta.css">
 <style>
   /* só o celular: menus, botões e contador ficam no painel do quadro */
   html, body { overflow: hidden; }
@@ -67,6 +68,7 @@
 
 <script src="motion.js"></script>
 <script src="dados.js"></script>
+<script src="porta.js"></script>
 <script src="login.js"></script>
 <script>/* quadro: o mesmo aperto de botão das outras telas (0,26 s) */
 {let u=0;for(const t of ['pointerdown','click'])addEventListener(t,e=>{const b=e.target.closest?.('button');if(!b||b.disabled||performance.now()-u<400&&t==='click'||matchMedia('(prefers-reduced-motion: reduce)').matches||b.matches('.bv-toque'))return;u=performance.now();b.animate({scale:[1,.97,1]},{duration:260,easing:'ease-out'})},true)}</script>

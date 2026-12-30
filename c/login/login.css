@@ -525,3 +525,9 @@
   .toast svg { flex-shrink: 0; color: #8FD3A3; }
 
   @media (prefers-reduced-motion: reduce) { .campo.buscando::after { animation-duration: 2.4s; } .sensor .varredura::before { animation: none; } .codigo-caixas span.foco::after { animation: none; } }
+
+  /* a área de toque passa do desenho: botões pequenos respondem em pelo menos 44 px */
+  .campo .acao, .usuario .trocar, .folha-apple .a-x, .g-link, .btn-g { position: relative; }
+  .campo .acao::after, .usuario .trocar::after { content: ""; position: absolute; inset: -6px 0; }
+  .folha-apple .a-x::after, button[aria-label="Fechar"]::after { content: ""; position: absolute; inset: -8px; }
+  .g-link::after, .btn-g::after { content: ""; position: absolute; inset: -6px 0; }

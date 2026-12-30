@@ -120,7 +120,7 @@
 .native .drawer .inline{margin:9px 0}
 .native .content .foot .action{flex-shrink:0}
 .native .content .timeline .wait{animation:pulse 1.5s infinite alternate}
-.paused .timeline .wait,.paused .native .stamp,.paused .native .skel,.paused .native .lens:after{animation-play-state:paused}
+
 .nativeHome .painel .field{font-size:15px}
 .native .content .paper .tag{font-weight:800}
 .native .greeting .drawer .heroart{object-position:50% 17%}

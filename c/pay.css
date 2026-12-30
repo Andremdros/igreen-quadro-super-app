@@ -1,0 +1,63 @@
+/* Bloco Pix, Pagar, Receber e Cartão. A classe repetida vence .native.nativeHome button sem !important. */
+.pay-bloco{position:relative;margin:14px 16px 0;font-family:Manrope,sans-serif;color:#111513;letter-spacing:0}
+.pay-bloco.pay-bloco button{appearance:none;margin:0;border:0;cursor:pointer;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.pay-bloco.pay-bloco button:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 0 3px #111513}
+.pay-bloco svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pay-bloco b{color:inherit;font-weight:800}
+.pay-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pay-bloco .pay-valor{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pay-bloco.pay-bloco .pay-olho{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:none;color:inherit}
+.pay-olho path:last-child{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s cubic-bezier(.22,1,.36,1)}.pay-oculto .pay-olho path:last-child{stroke-dashoffset:0}
+
+/* ---------- opção 1: Carteira viva ---------- */
+.pay-op1{border-radius:28px;padding:6px;color:#fff;background:radial-gradient(120% 130% at 96% -10%,#3fa765 0,#1c6a3b 34%,#0c4224 68%,#08331b 100%);box-shadow:0 14px 26px -14px #06281599,inset 0 0 0 1px #ffffff1f}
+.pay-op1 .pay-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;height:90px;padding:0 6px 0 12px}
+.pay-bloco.pay-op1 .pay-conta{flex:1;min-width:0;padding:0;background:none;color:#fff}
+.pay-op1 .pay-rot{display:flex;align-items:center;gap:0;font-size:14px;line-height:20px;font-weight:700;color:#cdeed8}
+.pay-bloco.pay-op1 .pay-convite{min-height:60px;border-radius:14px}.pay-op1 .pay-convite b{display:flex;align-items:center;gap:5px;font-size:22px;line-height:28px;letter-spacing:-.5px}
+.pay-bloco.pay-op1 .pay-abre{display:block;min-height:44px;padding:0;border-radius:12px;background:none;color:#fff}
+.pay-op1 .pay-valor{font-size:26px;line-height:32px;letter-spacing:-.8px}.pay-op1 .pay-abre{margin-top:-1px}
+.pay-op1.pay-devendo .pay-valor{font-size:22px}.pay-op1.pay-devendo .pay-longo{font-size:18px}
+.pay-op1 .pay-arte{position:relative;width:112px;height:90px;flex-shrink:0}.pay-op1 .pay-arte img{position:absolute;right:0;top:-11px;width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 10px 10px #0419108c)}
+.pay-bloco.pay-op1 .pay-vence{flex-shrink:0;min-height:58px;padding:7px 8px 7px 13px;border-radius:18px;background:#ffd66b;color:#2b2003}
+.pay-op1 .pay-vence span{display:block;font-size:14px;line-height:17px;font-weight:700}.pay-op1 .pay-vence b{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:19px;line-height:25px;letter-spacing:-.4px}
+.pay-op1 .pay-doca{position:relative;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2px;padding:6px;border-radius:22px;background:#fff}
+.pay-bloco.pay-op1 .pay-f{min-width:0;min-height:62px;padding:0;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;color:#1d5c34;font-size:14px;line-height:18px}
+.pay-op1 .pay-f b{color:#111513}.pay-op1 .pay-cartao path:first-child{fill:#cdeed8}
+.pay-bloco.pay-op1 .pay-pix{position:relative;overflow:hidden;flex-direction:row;gap:8px;margin-right:4px;background:linear-gradient(140deg,#2f8449,#1f6b39);color:#fff;font-size:18px;box-shadow:0 8px 14px -8px #1f6b39}
+.pay-op1 .pay-pix b{color:#fff}
+.pay-pix::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff59 50%,transparent 65%);translate:-110% 0;pointer-events:none}
+
+/* ---------- opção 2: Mosaico ---------- */
+.pay-op2 .pay-grade{display:grid;grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:68px 68px;gap:8px}
+.pay-bloco.pay-op2 .pay-f{position:relative;overflow:hidden;min-width:0;min-height:0;height:100%;padding:0 10px;border-radius:20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;font-size:14px;line-height:18px;box-shadow:0 8px 16px -12px #11281a80}
+.pay-bloco.pay-op2 .pay-pix{grid-row:1/3;justify-content:flex-start;padding:14px;gap:0;border-radius:26px;background:radial-gradient(110% 90% at 100% 100%,#2f8a4c 0,#17592f 55%,#0a3b1f 100%);color:#fff;box-shadow:0 12px 20px -12px #06281599,inset 0 0 0 1px #ffffff24}
+.pay-op2 .pay-pix .pay-ic{display:none}.pay-op2 .pay-pix b{font-size:27px;line-height:31px;letter-spacing:-.8px}.pay-op2 .pay-pix small{display:block;font-size:14px;line-height:18px;font-weight:600;color:#d6f2df}
+.pay-op2 .pay-pix img{position:absolute;right:-8px;bottom:-10px;width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 6px 8px #04191080)}
+.pay-op2 .pay-largo{position:relative;grid-column:2/4;display:flex;align-items:center;gap:6px;padding-right:7px;border-radius:20px;background:#fff;box-shadow:0 8px 16px -12px #11281a80}
+.pay-bloco.pay-op2 .pay-pagar{flex:1;padding:0 12px;background:none;box-shadow:none;color:#1d5c34}.pay-op2 .pay-pagar b{color:#111513}
+.pay-op2 .pay-barras{position:absolute;right:14px;top:16px;bottom:16px;width:88px;pointer-events:none;color:#1d5c34;opacity:.85;background:linear-gradient(currentColor 0 0) 0/3px 100%,linear-gradient(currentColor 0 0) 7px/6px 100%,linear-gradient(currentColor 0 0) 17px/2px 100%,linear-gradient(currentColor 0 0) 23px/4px 100%,linear-gradient(currentColor 0 0) 32px/7px 100%,linear-gradient(currentColor 0 0) 43px/2px 100%,linear-gradient(currentColor 0 0) 49px/5px 100%,linear-gradient(currentColor 0 0) 58px/2px 100%,linear-gradient(currentColor 0 0) 64px/6px 100%,linear-gradient(currentColor 0 0) 74px/3px 100%,linear-gradient(currentColor 0 0) 81px/7px 100%;background-repeat:no-repeat}
+.pay-bloco.pay-op2 .pay-vence{flex-shrink:0;min-height:54px;padding:6px 11px;border-radius:15px;background:#ffd66b;color:#2b2003}
+.pay-op2 .pay-vence span{display:block;font-size:14px;line-height:17px;font-weight:700}.pay-op2 .pay-vence b{font-size:16px;line-height:21px;letter-spacing:-.3px}
+.pay-bloco.pay-op2 .pay-receber{background:#c9efd5;color:#17522d}.pay-bloco.pay-op2 .pay-cartao{background:linear-gradient(135deg,#25352b,#0e1a13);color:#fff}
+.pay-op2 .pay-cartao::before{content:"";position:absolute;right:-16px;top:-18px;width:58px;height:58px;border-radius:50%;background:#48c777;opacity:.9}
+.pay-op2 .pay-faixa{display:flex;align-items:center;margin-top:8px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #11281a0f}
+.pay-bloco.pay-op2 .pay-abre{flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;color:#4a564e;font-size:14px;line-height:20px;font-weight:600}
+.pay-op2 .pay-abre b{color:#1d5c34}.pay-op2 .pay-abre .pay-valor{font-size:18px;color:#111513}.pay-op2 .pay-olho{color:#1d5c34}
+
+/* ---------- movimento: uma vez, na chegada ---------- */
+@keyframes pay-chega{from{opacity:0;translate:0 14px;rotate:8deg;scale:.86}}
+@keyframes pay-brilho{to{translate:110% 0}}
+@keyframes pay-aviso{0%{opacity:0;scale:.9}60%{opacity:1;scale:1.03}}
+.pay-arte img,.pay-op2 .pay-pix img{animation:pay-chega .62s cubic-bezier(.22,1,.36,1) .12s backwards}
+.pay-op1 .pay-pix::after{animation:pay-brilho .9s cubic-bezier(.65,0,.35,1) .6s}
+.pay-vence{animation:pay-aviso .46s cubic-bezier(.22,1,.36,1) .2s backwards}
+@media(prefers-reduced-motion:reduce){.pay-bloco *,.pay-bloco *::before,.pay-bloco *::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.pay-bloco button{border:1px solid ButtonText!important}}
+
+/* linha de saldo dentro das folhas (Pix, cartão, pagar) */
+.phone.native .cs-saldo{align-items:center}.phone.native .cs-saldo>span{display:flex;align-items:center;gap:2px}.cs-saldo .pay-olho{width:48px;height:48px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:50%;background:none;color:#1d5c34;fill:none}.cs-saldo .pay-olho svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pay-larga{font-style:normal}
+/* celular estreito: o aviso da conta e o convite cabem lado a lado */
+.pay-op1{container-type:inline-size}
+@container (max-width:335px){.pay-op1 .pay-larga{display:none}.pay-op1 .pay-convite b{font-size:19px;white-space:nowrap}.pay-op1.pay-devendo .pay-topo{padding:0 4px 0 8px;gap:4px}.pay-bloco.pay-op1 .pay-vence{padding:7px 6px 7px 10px}.pay-op1.pay-devendo .pay-convite b{font-size:17px;gap:1px;letter-spacing:-.4px}.pay-op1.pay-devendo .pay-valor{font-size:19px}}
