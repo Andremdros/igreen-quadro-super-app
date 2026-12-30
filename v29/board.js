@@ -88,7 +88,7 @@ function show(id,focus=true){
 function switchPage(v,hash,restore){
 
  if(v!==!root.hidden){closePlay();stop()}
- root.hidden=!v;document.body.classList.toggle('version29',v);sel.value=v?'v29':'b';document.title=v?'iGreen • Versão 29/12':'iGreen • Jornadas B'
+ root.hidden=!v;document.body.classList.toggle('version29',v);sel.value=v?'v29':'b';document.title=v?'iGreen • Versão A':'iGreen • Versão B'
  if(!v){if(!restore&&nodes[hash.slice(1)])jump(hash.slice(1));return}
  if(!drawn){draw();apply()}
  if(restore&&hash===lastV)return
@@ -128,7 +128,7 @@ function enter(){
  if(p.g===1||['3.1','3.4','5.3'].includes(id))homeId=id
  show(id,tracking)
  const ctrl=(t,c,l)=>`<button title="${l}" data-cmd="${c}" class="${c==='toggle'?'green':''}">${t}</button>`
- panel.innerHTML=`<div class="bar"><div><span class="muted">iGreen · Versão 29/12</span><h3>${p.g}. ${labels[p.g-1]}</h3></div>${ctrl('×','close','Fechar')}</div>
+ panel.innerHTML=`<div class="bar"><div><span class="muted">iGreen · Versão A</span><h3>${p.g}. ${labels[p.g-1]}</h3></div>${ctrl('×','close','Fechar')}</div>
  <div class="device29" style="width:${390*ratio}px;height:${Math.min(844,p.h)*ratio}px"><div style="height:${p.h*ratio}px;overflow:hidden"><div style="transform:scale(${ratio});transform-origin:0 0;width:390px">${screen(id)}</div></div></div>
  <div class="bar"><b>${name(id)}</b><small>Tela ${index+1} de ${route.length}</small></div><div class="progress"><div style="width:${100*(index+1)/route.length}%"></div></div>
  <div class="controls">${ctrl('↺','restart','Recomeçar')+ctrl('‹','prev','Anterior')+ctrl(!next?'↻':running?'Ⅱ':'▶','toggle','Tocar ou pausar')+ctrl('›','next','Próxima')+ctrl('−','minus','Mais devagar')}<span id="rate29">${speed}×</span>${ctrl('+','plus','Mais rápido')}</div>
