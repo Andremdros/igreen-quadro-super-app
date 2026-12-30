@@ -1,5 +1,5 @@
 let following=true,route=[],index=0,running=false,speed=1,elapsed=0,last=0,custom=false,pathName='',ended=false,historyIds=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const routes=[{},{'Primeira entrada':Object.assign(['1.2d','1.2','1.3','1.3a','1.2'],{todo:1}),'Interesse em luz':Object.assign(['4.2','4.2b','1.2a','2.2'],{todo:1}),'Interesse em seguro':Object.assign(['4.2','4.2b','1.2b','3.2'],{todo:1}),'Club':Object.assign(['4.2','4.2b','1.2c','1.3'],{todo:1})},
+const routes=[{},{'Primeiros passos':Object.assign(['1.2','1.2d','1.2','1.3','1.3a','1.2'],{todo:1}),'Interesse em luz':Object.assign(['4.2','4.2b','1.2a','2.2'],{todo:1}),'Interesse em seguro':Object.assign(['4.2','4.2b','1.2b','3.2'],{todo:1}),'Club':Object.assign(['4.2','4.2b','1.2c','1.3'],{todo:1})},
 {'Sem a conta em mãos':['2.4a','2.4b'],'Conta em aberto':['2.7b'],'Empresa':['2.7d'],'Com testemunha':['2.9a'],'Titular diferente':['2.7c'],'Conta antiga':['2.7a'],'Sem permissão':['2.5a','2.4a','2.4b'],'Consumo ilegível':['2.6b'],'Cartão automático':['2.10a'],'Não aprovado':['2.14b'],'Retomada':['2.4d','2.4e','2.4'],'Senha errada':['2.12a','2.12'],'Documento devolvido':['2.14a',...groups[2].slice(7,14)]},
 {'Comparar associação':['3.2a'],'Carro não encontrado':['3.3a','3.3'],'Carro não aceito':['3.3b'],'Zero km':['3.3c'],'Basic':['3.5a'],'Parcial':['3.5b'],'Pacote completo':['3.8a'],'Extras individuais':['3.8b'],'Cartão':['3.9a'],'Boleto':['3.9b'],'Pagamento recusado':['3.11a','3.9','3.10','3.11'],'Sem vistoria':['3.12b'],'Proposta recusada':['3.12a'],'Desistência':['3.12c','3.12d'],'Pix':['3.11c'],'Refazer fotos':['3.14a','3.14'],'Retomar cotação':['3.3d','3.3'],'Sinistro':['3.17a']},{...Object.fromEntries(CASAS.slice(1).map(c=>[c.nome,Object.assign(rotaDaCasa(c),{todo:1})])),'Pagamento não concluído':Object.assign(['4.3','4.3a','4.3e','4.3a','4.3g','4.3b','4.3c'],{todo:1}),'Pagar a luz com boleto':Object.assign(['4.4','4.4b','4.4e','4.4c','4.4'],{todo:1}),'Pagar a luz com cartão':Object.assign(['4.4','4.4b','4.4f','4.4c','4.4'],{todo:1}),'Conta da Enel em aberto':Object.assign(['4.3f','2.7b','2.8'],{todo:1})}]
 function build(p,key){
@@ -21,11 +21,11 @@ function start(key='',id,chain=false,ctx=null){
  route=build(prod,key)
  if(chain&&prod===1)route.push(...(ctx||{s:[1]}).s.length?rotaDaCasa(casaPorId[ctx?.casa]||CASAS[0]):groups[2])
  if(id){if(route.includes(id))index=route.indexOf(id);else{route=[id,...tail(id)];custom=true}}
- if(!id){Object.assign(store,{pixchave:'',pixvalor:'',resume:'',livre:null,pending:false,noCar:false,plan:0,owner:'Rafael Moura',extra0:0,extra1:0,extra2:0,autoPay:0,light:0,luz:0,seg:0,vist:0,request:'Guincho'});save()}
+ if(!id){Object.assign(store,{pixchave:'',pixvalor:'',resume:'',livre:null,pending:false,noCar:false,plan:0,owner:'Rafael Moura',nome:'',value:'',extra0:0,extra1:0,extra2:0,autoPay:0,light:0,luz:0,seg:0,vist:0,request:'Guincho'});save()}
  $('#follow').hidden=true;panel.hidden=false;document.body.classList.add('play');draw();enter()
 }
 function tail(id){const casa=store.ctx?.casa||(nodes[id].p===4?nodes[id].base:'1.2')
- if(nodes[id].p===4){const c=casaPorId[nodes[id].base],r=rotaDaCasa(c);if(casa===c.id&&r.includes(id))return r.slice(r.indexOf(id)+1);const t=tipoDe[id];if(c.soltas.includes(t))return SEGUE[t]==='fim'?[alvo(cobranca(store.ctx?.pagando||(c.no.pago?'luz':'cel')).fim,store.ctx||{casa}),casa]:nodes[segueDe(c,t)]?.p===4&&t==='falhou'?[segueDe(c,t),...tail(segueDe(c,t))]:t==='enel'?['2.7b','2.8']:[casa];const k=c.cadeias.find(k=>k.some(t=>c.no[t]===id));return k?[...k.slice(k.findIndex(t=>c.no[t]===id)+1).map(t=>casaPorId[casa]?.no[t]||c.no[t]),casa]:r.slice(1)}
+ if(nodes[id].p===4){const c=casaPorId[nodes[id].base],r=rotaDaCasa(c);if(casa===c.id&&r.includes(id))return r.slice(r.indexOf(id)+1);const t=tipoDe[id];if(t==='pagar'){const k=alvo(FORMA[+store.light||1],{...store.ctx||{casa},pagando:'luz'});return [k,...tail(k)]}if(c.soltas.includes(t))return SEGUE[t]==='fim'?[alvo(cobranca(store.ctx?.pagando||(c.no.pago?'luz':'cel')).fim,store.ctx||{casa}),casa]:nodes[segueDe(c,t)]?.p===4&&t==='falhou'?[segueDe(c,t),...tail(segueDe(c,t))]:t==='enel'?['2.7b','2.8']:[casa];const k=c.cadeias.find(k=>k.some(t=>c.no[t]===id));return k?[...k.slice(k.findIndex(t=>c.no[t]===id)+1).map(t=>casaPorId[casa]?.no[t]||c.no[t]),casa]:r.slice(1)}
  if(['1.2c','1.2d','1.2f','1.3','1.3a','1.3b','1.3c','1.3d','2.15','3.19'].includes(id))return [casa]
  if(id==='3.18')return ['3.19',casa]
  let n=nodes[id],a=groups[n.p],j=a.indexOf(n.alt?n.next:id);return j>=0?a.slice(j+(n.alt?0:1)):n.alt&&nodes[n.next]?[n.next,...(nodes[n.next].alt?[]:groups[nodes[n.next].p].slice(groups[nodes[n.next].p].indexOf(n.next)+1))]:[]}
@@ -38,7 +38,7 @@ function situacao(id,from){
  if(!store.ctx||raiz&&store.ctx.casa!==c){store.ctx={...estadoBase(c),casa:c};store.aba=''}
  const x=store.ctx
  const cobra=k=>{x.pagando=k}
- if(t==='pagar')cobra('luz');if(t==='quitar')cobra(x.p||'cel');if(t==='tconf')cobra('cel')
+ if(t==='pagar'){cobra('luz');x.fora=x.lista?-1:{boleto:1,senha:2}[tipoDe[from]]??0;x.lista=false;if((+store.light||0)===x.fora)store.light=x.fora?0:1}if(t==='quitar')cobra(x.p||'cel');if(t==='tconf')cobra('cel')
  if(FORMA.includes(t)){if(!x.pagando||x.pagando==='luz'&&x.paga)x.pagando=['4.3','4.17'].includes(n.base)?'cel':'luz'
   const k=x.pagando;if(k==='cel'&&!x.s.includes('cel')&&x.analise!=='cel')x.p='cel' // pediu o chip e ainda não pagou
   if(t!=='senha')x.esp={...x.esp,[k]:t==='boleto'?'Boleto':'Pix'}}
@@ -124,7 +124,7 @@ function choose(k){
  custom=true;route=route.slice(0,index+1).concat(k,tail(k));index++;enter()
 }
 function valid(){
- let field=$('.live [data-key=value]')
+ let field=ehCasa(selected)?null:$('.live [data-key=value]') // na Home o campo pode ficar vazio
  if(field&&!/^\d{1,7}([,.]\d{1,2})?$/.test(field.value)||field&&!(Number(field.value.replace(',','.'))>0))return field.value?'2.2b':'2.2a'
  if(selected==='2.14'&&store.pending)return '2.14d'
  if(selected==='3.3'&&store.noCar)return '3.3a'
@@ -142,6 +142,9 @@ function frame(t){
  // o dedo toca no botão, a luz sai, e a tela troca quando a luz está no meio do caminho
  if(!reduced&&!dedoFoi&&elapsed>=hold+wait+60){dedoFoi=true;const l=all('.live [data-to="'+next+'"]').filter(e=>e.offsetWidth&&!e.closest('.mi-velho'));mi.dedo(l.find(e=>e.matches('.action,.passos-nao'))||l[0]||$('.live tela-material')?.botao(tipoDe[next]))}
  if(!reduced&&!luzFoi&&elapsed>=hold+wait+travel-600){luzFoi=true;const err=valid();if(!err||nodes[err]?.p===prod)mi.parte(selected,err||next,{T:1150})}
+ if(elapsed>900&&['1.2a','2.2'].includes(selected)&&!temValor()){ // tocando sozinho, alguém precisa digitar o valor
+ const i=$('.live [data-key=value]');if(i){i.value=store.value='320,00';save();$('.live .calc').innerHTML=calcMiolo();mi.an(i,{scale:[.98,1]},300);updateNode(selected)}
+ }
  if(elapsed>1000&&['2.11','3.10','3.15'].includes(selected)){
  const c=$('.live input[type=checkbox]');if(c&&!c.checked){c.checked=true;mi.an(c,{scale:[.6,1]},300);store[c.dataset.key]=1;updateNode(selected)}
  }
@@ -165,7 +168,7 @@ document.oninput=e=>{
  }
  save()
  const conta=(s,v,h)=>{const e=$(s);if(!e)return;const era=mi.valorDe($(s+' '+v)?.textContent);e.innerHTML=h;if(era!=null)mi.corre($(s+' '+v),era,760)}
- if(k==='value')conta('.live .calc','.amount',valid()?'Informe um valor válido.':bill())
+ if(k==='value'){const l=e.target.closest('label'),x=l?.querySelector('.err');l?.classList.remove('invalid');if(x)x.textContent='';const c=$('.live .calc');conta('.live .calc','.amount',v&&!temValor()?'<p class="calc-vazio">Informe um valor válido.</p>':calcMiolo(c?.dataset.curto!=null));if(ehCasa(selected)&&temValor()&&store.ctx?.guia)Passos.concluiu('simular')}
  if(e.target.type!=='text')conta('.live .cost','strong',price());else if($('.live .cost'))$('.live .cost').innerHTML=price()
  updateNode(selected)
 }
@@ -179,12 +182,13 @@ const login=LoginQuadro.painel({
  acende:id=>$('[data-lg-d="'+id+'"]')?.classList.add('lit'),apaga:()=>$('.lit')?.classList.remove('lit'),
  pergunta(s){if(!s){somePergunta();return $('.lit')?.classList.remove('lit')}question.hidden=false;question.innerHTML=s;question.style.left=Math.max(10,innerWidth-770)+'px';question.style.top='90px'},
  enche:p=>question.style.setProperty('--fill',p+'%'),
- casa({primeira,titulo,texto,cliente,carro,interesse,destino},tocando){
+ casa({primeira,titulo,texto,cliente,carro,interesse,destino,valor,nome},tocando){
+ if(nome||!doMapa)store.nome=safe(nome||'').slice(0,60);if(!doMapa){store.value=valor||'';if(!cliente&&!destino)destino={celular:'tapres',seguro:'3.2'}[interesse]} // a escolha da 0.15 já abre o começo do serviço
  if(doMapa){delete doMapa.volta;if(/^0\.6/.test(login.tela)){if(!doMapa.s.includes('rec')){doMapa.nova=true;doMapa.saldo=0;ganha(doMapa,'rec')}titulo='Carro cadastrado';texto='A recarga já aparece na sua Home'}}
  // cliente entra com os serviços que tem; quem se cadastrou para carregar o carro tem só a recarga; quem criou a conta agora ainda não tem nenhum
- const c=doMapa?.casa||(cliente?'4.1':carro?'4.8':'4.2'),ctx=doMapa||{...estadoBase(c),casa:c,nova:!cliente,foco:interesse==='seguro'?'seg':''},id=primeira&&!doMapa&&!destino?'1.2d':c,veio=!!doMapa;doMapa=null;if(primeira&&!veio)Passos.zera()
- prod=nodes[id].p;start('',id,false,ctx);if(id==='1.2d'){route=['1.2d',...rotaDaCasa(casaPorId[c])];custom=true;if(c==='4.2')route.push(...groups[2]);index=0;enter();running=true}doLogin=index;if(!tocando){running=false;refresh()}if(veio&&ctx.nova&&ctx.s.includes('rec')&&ordena(ctx).length>1&&!destino)abreAba('rec')
- if(destino){running=false;ctx.mat={...(destino==='qr'?{carregador:'qr'}:destino==='lista'?{mapa:'lista'}:{})};choose(nodes[destino]?destino:alvo({qr:'carregador',lista:'mapa'}[destino]||destino,store.ctx));running=false;refresh()}else LoginQuadro.aviso($('.live'),titulo,texto)},
+ const c=doMapa?.casa||(cliente?'4.1':carro?'4.8':'4.2'),ctx=doMapa||{...estadoBase(c),casa:c,nova:!cliente,foco:{seguro:'seg',luz:'luz'}[interesse]||'',guia:!!primeira},id=c,veio=!!doMapa;doMapa=null;if(primeira&&!veio){Passos.zera({visto:true});if(valor)Passos.concluiu('simular')} // os primeiros passos ficam só na linha da Home
+ prod=nodes[id].p;start('',id,false,ctx);doLogin=index;if(!tocando){running=false;refresh()}if(veio&&ctx.nova&&ctx.s.includes('rec')&&ordena(ctx).length>1&&!destino)abreAba('rec')
+ if(destino){running=false;ctx.mat={...(destino==='qr'?{carregador:'qr'}:destino==='lista'?{mapa:'lista'}:{})};choose(nodes[destino]?destino:alvo({qr:'carregador',lista:'mapa'}[destino]||destino,store.ctx));running=false;refresh()}else{LoginQuadro.aviso($('.live'),titulo,texto);const i=$('.live .cs-simula [data-key=value]');if(i&&!valor&&!tocando)i.focus({preventScroll:true})}},
  deCasa:()=>!!doMapa
 })
 // ---------- folhas, avisos curtos e conferências ----------
@@ -230,7 +234,7 @@ document.onclick=e=>{
  let d=b.dataset
  if(d.lgRun){$('#results').innerHTML='';$('#find').value='';mode=0;prod=0;draw();return login.abre(d.lgRun)}
  if(d.lgIr){return play?login.ir(d.lgIr):jump(d.lgIr)}
- if('lgCasa'in d){closePlay();return jump(d.lgCasa||(selected==='0.5'?'1.2d':'1.2'))}
+ if('lgCasa'in d){closePlay();return jump(d.lgCasa||'1.2')}
  if(d.rota){closePlay();prod=4;return start(d.rota==='4.1'?'':casaPorId[d.rota].nome)}
  if('sv'in d||'svp'in d)return montaHome(d)
  if(d.tab!=null){closePlay();mode=+d.tab;draw();home();return}
@@ -248,6 +252,8 @@ document.onclick=e=>{
  if('car'in d){let field=$('.live [data-key=lookup]');field.value=['RMA2E41','SQX4F82','Mobi'][d.car];field.dispatchEvent(new Event('input',{bubbles:true}));return}
  if('dismiss'in d)return fecha()
  if(d.k)store.ctx.pagando=d.k
+ if('simula'in d&&!temValor())return erroNo($('.live [data-key=value]'),'Digite o valor da sua conta.')
+ if(store.ctx&&tipoDe[d.to]==='pagar')store.ctx.lista=b.matches('.pay-vence,.barra-linha,.cs-aberta') // de uma lista de contas, a folha mostra as três formas
  if(d.aviso){para();return avisa(d.aviso)}
  if(d.comp)return abreFolha(drawer(Barra.comprovante(d.comp,stBarra(store.ctx))))
  if(d.envia)return abreFolha(folhaEnvia(d.envia))
@@ -263,7 +269,7 @@ document.onclick=e=>{
  if(d.a==='seg'||d.a==='luz'){
  const dest=d.a==='seg'?'3.2':'2.2'
  if(d.a==='luz'&&selected==='3.1'){
- running=false;refresh();$('.live .painel').innerHTML=h('Quanto você pode economizar?')+txt('Sem CPF e sem conta Pay.')+calcField('')+action('Simular sem compromisso','2.2',true)
+ running=false;refresh();$('.live .painel').innerHTML=h('Quanto você pode economizar?')+simulador()
  all('.live [data-a]').forEach(el=>el.setAttribute('aria-selected',el.dataset.a==='luz'));return
  }
  return choose(dest)

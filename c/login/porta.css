@@ -36,6 +36,9 @@
 .porta .porta-bt:focus-visible{outline:3px solid #8fe3ad;outline-offset:2px}
 .porta .porta-sec{background:rgba(11,38,23,.55);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.72)}
 .porta .porta-sec:hover{background:#1b3f2a}
+.porta .porta-ver{width:auto;align-self:center;min-height:44px;margin:-2px 0 -10px;padding:8px 16px;border-radius:22px;background:none;font-size:15px;font-weight:700;color:#dbe6df}
+.porta .porta-ver span{text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:4px}
+.porta .porta-ver:hover{background:rgba(255,255,255,.08)}
 .porta .porta-troca{width:auto;min-height:44px;padding:0 15px;border-radius:22px;background:#fff;color:#276638;font-size:14.5px;box-shadow:inset 0 0 0 1.5px #338449}
 .porta .porta-troca:hover{background:#e3f1e7}
 .porta .porta-ajuda{width:auto;min-height:44px;padding:0 17px;border-radius:22px;background:rgba(9,38,22,.72);color:#fff;font-size:15px}

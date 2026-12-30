@@ -2,8 +2,8 @@
 const SERVICOS=['luz','cel','seg','rec','club'] // ordem-base: contas do mês, uso do dia a dia, proteção, uso avulso, vantagens
 const nomeServ={luz:'Luz',cel:'Celular',seg:'Seguro',rec:'Recarga',club:'Club'}
 const PASSOS={ // tela de detalhe: título, texto, botão principal, serviço a que pertence, por que existe
- economia:['Sua conta de luz','Economia do mês, conta a vencer e histórico.','Pagar conta','luz','Quem já paga pela luz quer saber quanto economizou e quando vence, não simular de novo.'],
- pagar:['Pagar a conta de luz','Conta de outubro • R$ 212,30 • vence em 11/10.','Pagar R$ 212,30','luz','A conta a vencer é o motivo mais frequente para abrir o app. Paga em dois toques a partir da Home.'],
+ economia:['Sua conta de luz','Economia do mês, conta a vencer e histórico.','Pagar com Pix','luz','Quem já paga pela luz quer saber quanto economizou e quando vence, não simular de novo.'],
+ pagar:['Pagar de outra forma','Boleto ou cartão. O Pix já abre direto da Home.','Gerar boleto','luz','Quem paga com Pix não passa por aqui. Só quem prefere boleto ou cartão escolhe a forma.'],
  pago:['Conta de luz paga','O comprovante fica na Carteira.','Voltar ao início','luz','A confirmação diz o que foi pago e a Home muda na volta.'],
  uso:['Sua internet','7,2 GB disponíveis de 12 GB. Renova em 15/10.','Voltar ao início','cel','O que falta do pacote e quando renova evitam ficar sem internet.'],
  apolice:['Seu seguro','Carro, plano, próxima parcela e assistência.','Pedir assistência','seg','Assistência é rara, mas urgente. Precisa estar a um toque.'],
@@ -11,7 +11,7 @@ const PASSOS={ // tela de detalhe: título, texto, botão principal, serviço a 
  recargas:['Suas recargas','Saldo, última recarga e carregador livre mais perto.','Encontrar carregador','rec','A recarga é uso avulso: saldo e carregador livre decidem a próxima parada.'],
  faturas:['Carteira','Contas para pagar, saldos e comprovantes.','Voltar ao início','','Um lugar só para dinheiro, com ou sem conta Pay.'],
  servicos:['Serviços','O que você tem e o que pode conhecer.','Voltar ao início','','Separa o que a pessoa tem do que ela pode conhecer.'],
- comeco:['Primeiros passos','Abre sozinha só na primeira entrada. Depois, fica em Rever os primeiros passos.','Agora não','','O guia sai do meio da Home e aparece só quando ajuda.'],
+ comeco:['Primeiros passos','Nunca abre sozinha. A pessoa toca em Continuar primeiros passos, abaixo do painel da Home.','Agora não','','O guia sai do meio da Home e aparece só quando ajuda.'],
  quitar:['Pagar o que falta','Mostra o que falta e o valor antes do pagamento.','Pagar','','Quem pediu e não pagou vê o valor e resolve sem procurar.'],
  quitado:['Pagamento confirmado','O pedido volta a andar.','Voltar ao início','','Confirma o pagamento sem prometer que o serviço já está ativo.'],
  falhou:['Pagamento não concluído','Nada foi cobrado. O pedido continua salvo.','Tentar de novo','','Diz que nada foi cobrado e mantém o caminho para tentar de novo.'],
@@ -54,10 +54,10 @@ const PASSOS={ // tela de detalhe: título, texto, botão principal, serviço a 
 }
 // passos de cada linha: "tipo" ou "tipo:letra". A letra fixa mantém os endereços que já existiam. A última coluna traz as telas fora do caminho principal
 const CASAS=[
- ['4.1','Todas as assinaturas','luz cel seg rec club','','economia:a pagar:b pixconta:i pago:c|uso:d|apolice:e|recargas:f|club:g|faturas:h','A tela mais cheia. Um painel por vez evita a pilha de cinco cartões.'],
+ ['4.1','Todas as assinaturas','luz cel seg rec club','','pixconta:i pago:c|economia:a|uso:d|apolice:e|recargas:f|club:g|faturas:h','A tela mais cheia. Um painel por vez evita a pilha de cinco cartões.','pagar:b'],
  ['4.2','Nenhum plano','','','comeco|servicos','Sem serviço ativo, a Home mostra por onde começar e quanto dá para economizar.'],
  ['4.3','Pagamento pendente','','cel','quitar:a pixconta:g quitado:b depois:c andamento:d','O que falta pagar vem antes de tudo, com o motivo, o valor e o botão.','falhou:e enel:f boleto:h senha:i'],
- ['4.4','Só luz','luz','','economia:a pagar:b pixconta:d pago:c','Economia do mês no lugar do simulador e a conta a vencer logo abaixo.','boleto:e senha:f'],
+ ['4.4','Só luz','luz','','pixconta:d pago:c|economia:a','Economia do mês no lugar do simulador e a conta a vencer logo abaixo.','pagar:b boleto:e senha:f'],
  ['4.5','Só celular','cel','','uso','Internet disponível, total e renovação na primeira tela.'],
  ['4.6','Só seguro','seg','','apolice','Carro protegido, próxima parcela e assistência.'],
  ['4.7','Só Club','club','','club','Onde usar o desconto agora.'],
@@ -80,8 +80,8 @@ const CASAS=[
  return {id,nome,s:s?s.split(' '):[],p,porque,no,cadeias:passos.split('|').map(limpa),soltas:limpa(soltas)}})
 const casaPorId=Object.fromEntries(CASAS.map(c=>[c.id,c])),tipoDe={}
 // para onde a tela fora do caminho principal segue e de qual tela ela sai
-const SEGUE={falhou:'quitar',enel:'2.7b',boleto:'fim',senha:'fim',veiculos:'posto',addsaldo:'posto',comorec:'posto'}
-const VEM={falhou:['quitar'],enel:[],boleto:['pagar','quitar','tconf'],senha:['pagar','quitar','tconf'],veiculos:['posto'],addsaldo:['posto'],comorec:['posto']}
+const SEGUE={pagar:'4.4e',falhou:'quitar',enel:'2.7b',boleto:'fim',senha:'fim',veiculos:'posto',addsaldo:'posto',comorec:'posto'}
+const VEM={pagar:[],falhou:['quitar'],enel:[],boleto:['pagar','quitar','tconf'],senha:['pagar','quitar','tconf'],veiculos:['posto'],addsaldo:['posto'],comorec:['posto']}
 const paiDe=(c,t)=>c.no[VEM[t].find(k=>c.no[k])]||c.id
 const segueDe=(c,t)=>SEGUE[t]==='fim'?c.no.pago||c.no.quitado:c.no[SEGUE[t]]||SEGUE[t]
 const rawCasas=CASAS.map(c=>{const l=[];c.cadeias.forEach(k=>k.forEach((t,j)=>l.push([c.no[t],t,k[j+1]?c.no[k[j+1]]:c.id,'outro'])));c.soltas.forEach(t=>l.push([c.no[t],t,segueDe(c,t),t==='falhou'?'erro':'outro']))

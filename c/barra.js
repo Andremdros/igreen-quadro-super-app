@@ -52,7 +52,7 @@ const linha=(c,ir,st)=>`<button type="button" class="barra-linha" data-to="${ir(
 function blocoAgora(l,st,ir){
  const [a,...r]=l
  return `<section class="barra-sec barra-agora"><h3>${l.length===1?'Para pagar':l.length+' contas para pagar'}</h3>
- <div class="barra-conta">${img(a.k)}<span>${a.t}<small>${a.s}</small></span></div><div class="barra-valor">${din(a.v)}</div>${bt({quitar:'Pagar agora',comprovante:'Enviar comprovante',boleto:'Ver boleto',pixconta:'Ver código Pix'}[a.ir]||'Pagar conta',ir(a.ir,st),'',a.esp?`data-k="${a.k}"`:'')}
+ <div class="barra-conta">${img(a.k)}<span>${a.t}<small>${a.s}</small></span></div><div class="barra-valor">${din(a.v)}</div>${bt({quitar:'Pagar agora',comprovante:'Enviar comprovante',boleto:'Ver boleto',pixconta:'Ver código Pix'}[a.ir]||'Pagar com Pix',ir(a.ir==='pagar'?'pixconta':a.ir,a.ir==='pagar'?{...st,pagando:'luz'}:st),'',a.esp||a.ir==='pagar'?`data-k="${a.k}"`:'')}${a.ir==='pagar'?bt('Pagar de outra forma',ir('pagar',st),'barra-sec2'):''}
  ${r.length?`<div class="barra-lista">${r.map(c=>linha(c,ir,st)).join('')}</div>`:''}</section>`
 }
 // esconder o saldo é uma escolha só, dividida com partes/pay: quem escondeu na Home não vê o valor aqui
@@ -82,13 +82,13 @@ function carteira(estado={},{ir=api.ir}={}){
 // conteúdo da folha do comprovante; quem integra põe dentro de drawer()
 function comprovante(id,estado={}){
  const c=contas(estado).pagas.find(x=>x.id===id);if(!c)return ''
- return `<div class="barra-comp"><h2>Comprovante</h2><p>${c.t}</p><div class="barra-valor">${din(c.v)}</div>${[['Situação','Pago'],['Data e hora',c.data],['Forma',c.forma],['Quem pagou','Rafael Moura'],['Quem recebeu',c.para],['Código',c.cod]].map(([a,b])=>`<div class="barra-dado"><span>${a}</span><strong>${b}</strong></div>`).join('')}<button type="button" class="barra-bt" data-envia="${id}">Enviar comprovante</button><button type="button" class="barra-bt barra-sec2" data-dismiss>Fechar</button></div>`
+ return `<div class="barra-comp"><h2>Comprovante</h2><p>${c.t}</p><div class="barra-valor">${din(c.v)}</div>${[['Situação','Pago'],['Data e hora',c.data],['Forma',c.forma],['Quem pagou',typeof pessoa==='function'?pessoa():'Rafael Moura'],['Quem recebeu',c.para],['Código',c.cod]].map(([a,b])=>`<div class="barra-dado"><span>${a}</span><strong>${b}</strong></div>`).join('')}<button type="button" class="barra-bt" data-envia="${id}">Enviar comprovante</button><button type="button" class="barra-bt barra-sec2" data-dismiss>Fechar</button></div>`
 }
 // tela inteira, com a barra: use dentro de <div class="phone native">
 const tela=(estado,o)=>`<div class="content barra-content">${carteira(estado,o)}</div>${barra('carteira',estado,o)}`
 
 const api={base:'',dados,itens:ITENS.map(i=>i.slice(0,2)),avisos,contas,barra,carteira,comprovante,tela,
  // endereços de hoje na C. Na integração, troque por alvo() (veja PARTE.md)
- ir:(k,st)=>({inicio:st?.casa||'1.2',servicos:'1.3',carteira:'1.3a',perfil:'1.3b',ajuda:'1.3c',pagar:'4.1b',uso:'4.1d',apolice:'4.1e',recargas:'4.1f',quitar:'4.3a'})[k]}
+ ir:(k,st)=>({inicio:st?.casa||'1.2',servicos:'1.3',carteira:'1.3a',perfil:'1.3b',ajuda:'1.3c',pagar:'4.1b',pixconta:'4.1i',uso:'4.1d',apolice:'4.1e',recargas:'4.1f',quitar:'4.3a'})[k]}
 return api
 })()

@@ -17,7 +17,7 @@ const falaOlho=()=>oculto?'Mostrar saldo':'Esconder saldo'
 const valor=v=>oculto?'<span aria-hidden="true">R$&nbsp;••••••</span><span class="pay-voz">Saldo escondido</span>':v
 const olho=()=>`<button type="button" class="pay-olho" data-pay-olho aria-label="${falaOlho()}" title="${falaOlho()}">${svg(IC.olho+'|'+IC.risco,22)}</button>`
 const saldo=v=>`<b class="pay-valor${v.length>17?' pay-longo':''}" data-pay-saldo="${v}">${valor(v)}</b>`
-const avisa=v=>`${v.nome}. ${v.quando}. ${reais(v.valor).replace('&nbsp;',' ')}. ${v.k?'Ver código':'Pagar conta'}`
+const avisa=v=>`${v.nome}. ${v.quando}. ${reais(v.valor).replace('&nbsp;',' ')}. ${v.k?'Ver código':'Ver como pagar'}`
 const nada=()=>typeof alvo==='function'&&typeof store!=='undefined'?alvo('abrirpay',store.ctx||{}):'4.19a'
 
 const carteira=(tem,v,q,analise)=>`<div class="pay-topo">

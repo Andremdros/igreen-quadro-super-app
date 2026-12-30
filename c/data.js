@@ -3,7 +3,7 @@ const raw=`1.2|Início|-|Os serviços da pessoa vêm primeiro. O que ela ainda n
 1.2a|Conta de luz|-|Quero saber quanto sobra no fim do mês.|Simular|2.2|outro
 1.2b|Seguro de carro|-|Quero comparar preços e coberturas sem compromisso.|Cotar seguro|3.2|outro
 1.2c|Conhecer o Club|-|Parceiros • Coco Bambu • Cinemark • Drogasil • Domino’s|Ver serviços|1.3|outro
-1.2d|Primeira entrada|-|Os primeiros passos abrem sozinhos só na primeira vez.|Agora não|1.2|outro
+1.2d|Primeiros passos|-|Nunca abrem sozinhos. Abrem quando a pessoa toca em Continuar primeiros passos, na Home.|Agora não|1.2|outro
 1.2f|Conhecer a recarga|-|Como funciona a recarga, antes de pedir carro ou localização.|Cadastrar meu carro|0.6d|outro
 1.3|Serviços|-|O que a pessoa tem e o que ela pode conhecer.|Voltar ao início|
 1.3a|Carteira|-|Contas para pagar, saldos e comprovantes.|Voltar ao início|1.2|outro

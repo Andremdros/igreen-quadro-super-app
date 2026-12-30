@@ -507,3 +507,36 @@
   .campo .acao::after, .usuario .trocar::after { content: ""; position: absolute; inset: -6px 0; }
   .folha-apple .a-x::after, button[aria-label="Fechar"]::after { content: ""; position: absolute; inset: -8px; }
   .g-link::after, .btn-g::after { content: ""; position: absolute; inset: -6px 0; }
+
+  /* ---------- o que o celular oferece em cima do teclado (código do SMS, dados salvos, senha forte) ---------- */
+  .sugere { position: absolute; left: 0; right: 0; bottom: 252px; height: 54px; padding: 5px 10px; box-sizing: border-box; background: #E3E8E5; border-top: 1px solid var(--borda); display: flex; align-items: center; gap: 8px; z-index: 1; }
+  .sugere[hidden], .sugere [hidden] { display: none; }
+  .sugere button { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 1px 0 rgba(17,21,19,0.18); color: var(--tinta); display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; font-family: inherit; }
+  .sugere button:active { background: #EAF4ED; }
+  .sugere .ic { display: flex; color: var(--verde-esc); flex-shrink: 0; }
+  .sugere .tx { min-width: 0; display: flex; flex-direction: column; }
+  .sugere small { font-size: 12px; line-height: 16px; font-weight: 600; color: #545C57; white-space: nowrap; }
+  .sugere b { font-size: 15px; line-height: 19px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .sugere { transition: opacity .25s ease, translate .25s cubic-bezier(.22,1,.36,1); }
+  .sugere.espera { opacity: 0; translate: 0 10px; pointer-events: none; }
+  .tela:has(> .sugere) > .rodape.sobre-teclado { bottom: 318px; }
+  .sugere.no-cadastro { position: static; margin: 0 -16px 10px; height: 54px; }
+  .sugere.no-cadastro #proximo { flex: 0 0 auto; margin-left: auto; padding: 0 16px; background: var(--verde-esc); color: #fff; font-size: 14.5px; font-weight: 800; box-shadow: none; }
+  .msg-ok { padding-left: 4px; display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; line-height: 17px; font-weight: 700; color: var(--verde-esc); }
+  .msg-ok svg { flex-shrink: 0; margin-top: 1.5px; }
+  /* Seus dados: o aceite fica na barra de baixo, sempre inteiro na tela */
+  .barra-acao.com-aceite { padding-top: 0; background: var(--fundo); box-shadow: 0 -1px 0 var(--borda); }
+  .barra-acao.com-aceite .check-termos { width: 100%; min-height: 48px; padding: 5px 6px; margin: 4px 0 6px; align-items: center; border-radius: 14px; font-family: inherit; }
+  .barra-acao.com-aceite #termos-msg:not(:empty) { margin: -2px 0 8px; }
+  .check-termos.falta { background: #FDF3F2; box-shadow: inset 0 0 0 1.5px #B23B32; }
+  .check-termos.falta .cx { border-color: #B23B32; }
+  .aviso-cpf { padding: 12px 14px; border-radius: 16px; background: #E4F1E8; color: #1F4B2D; display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 20px; font-weight: 600; }
+  .aviso-cpf svg { flex-shrink: 0; margin-top: 1px; }
+  .aviso-cpf b { white-space: nowrap; }
+  /* placa digitada */
+  .placa { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: #111513; font: inherit; letter-spacing: inherit; text-transform: uppercase; caret-color: #338449; }
+  .placa::placeholder { color: #9AA39E; opacity: 1; }
+  #placa-msg .msg-erro { padding: 0 0 12px; }
+  .acao#trocar-cpf, .usuario .trocar { min-height: 44px; }
+  /* nada de "deslizar" a moldura quando o cursor entra num campo: só .rola rola */
+  .raiz, .tela, #telas { overflow: clip; }

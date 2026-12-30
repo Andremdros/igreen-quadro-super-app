@@ -63,3 +63,8 @@
 .live .cs-barras i,.live .cs-gb i{animation:cs-cresce .8s cubic-bezier(.2,.8,.2,1)}.live .cs-roda{animation:cs-some .5s}.live .cs-pend,.live .cs-analise{animation:cs-chega .5s cubic-bezier(.2,.8,.2,1)}
 .live .cs button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.live .cs-barras i,.live .cs-gb i,.live .cs-roda,.live .cs-pend,.live .cs-analise,.cs-folha .shade{animation:none}}
+
+.phone.native .calc-vazio{margin:6px 0 0;padding:12px 14px;border-radius:14px;background:#eef3ef;color:#465149;font-size:15px;line-height:21px;font-weight:600}
+.phone.native .cs-simula{margin-top:2px}.phone.native .cs-simula .cs-h{color:#fff}.phone.native .cs-simula .painel{margin-top:0}
+.phone.native .cs-painel>.cs-bt+.cs-dupla .cs-bt{margin-top:8px}
+.phone.native .field input::placeholder{color:#6f7a72;font-weight:600;opacity:1}

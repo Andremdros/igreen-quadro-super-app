@@ -19,7 +19,7 @@ const SERVICOS=[['dfedb3b93e','Luz'],['a75622b42d','Celular'],['9ef4bdc069','Seg
 const PESSOA={nome:'Rafael',completo:'Rafael Moura',cpf:'***.333.444-**',foto:'9028121450'} // os mesmos dados da tela 0.7c
 const ENTRADA={digital:['Entrar com a digital','0.7','bio-ok','0.7c'],rosto:['Entrar com Face ID','0.7h','face-ok','0.7j'],senha:['Entrar com a senha','0.7e','v2-bio','']}
 const bt=(t,to,cen,{cl='',ic='',rot=''}={})=>`<button type="button" class="porta-bt ${cl}" data-to="${to}" data-porta-cen="${cen}"${rot?` aria-label="${rot}"`:''}>${ic?svg(IC[ic]):''}<span>${t}</span></button>`
-const criar=()=>bt('Criar conta','0.11','prop-conta',{cl:'porta-sec'})
+const criar=()=>bt('Criar conta','0.11','criar-conta',{cl:'porta-sec'})
 const FALA={
  primeira:o=>({corpo:+o.op===1?`<div class="porta-chip" aria-hidden="true"><i>${svg(IC.recarga,19)}</i><span><b>Recarga iniciada</b><small>C-02 · 22 kW · R$&nbsp;1,89/kWh</small></span></div>
 <h2 class="porta-t">Recarregue seu carro na rede iGreen</h2>
@@ -27,7 +27,7 @@ const FALA={
   :`<h2 class="porta-t">Tudo da iGreen em um só app</h2>
 <ul class="porta-serv" aria-label="Serviços iGreen">${SERVICOS.map(([p,n])=>`<li><span><img src="@${p}.webp" alt="" width="42" height="42"></span>${n}</li>`).join('')}</ul>
 <p class="porta-p">Já é cliente? Entre com seu CPF, mesmo que seja a primeira vez no app.</p>`,
-  acoes:bt('Entrar','0.2','primeiro')+criar()}),
+  acoes:bt('Entrar','0.2','primeiro')+criar()+bt('Ver quanto eu economizo','0.11a','conhecer-antes',{cl:'porta-ver'})}),
  conta:o=>{const e=ENTRADA[o.entrada]||ENTRADA.digital,ic=o.entrada==='senha'?'':ENTRADA[o.entrada]?o.entrada:'digital';return {
   corpo:`<h2 class="porta-t">Oi, ${PESSOA.nome}! Que bom te ver</h2>
 <div class="porta-eu"><img src="@${PESSOA.foto}.webp" alt="" width="46" height="46"><span class="porta-quem"><strong>${PESSOA.completo}</strong><small>CPF ${PESSOA.cpf}</small></span>${bt('Trocar','0.2','saiu',{cl:'porta-troca',rot:'Trocar de conta'})}</div>`,
