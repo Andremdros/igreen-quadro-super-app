@@ -1,5 +1,5 @@
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],plane=$('#plane'),nodes={},groups=[[],[],[],[]],tabs=['Fluxos','Estados','Mapa','Antes e depois']
-let prod=0,mode=0,selected='0.1',zoom=.65,x=0,y=0,W,H,paths={},play=false,slow=false
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],plane=$('#plane'),nodes={},groups=[[],[],[],[],[]],tabs=['Fluxos','Estados','Mapa','Antes e depois']
+let prod=4,mode=0,selected='4.1',zoom=.65,x=0,y=0,W,H,paths={},play=false,slow=false
 const store=JSON.parse(sessionStorage.getItem('qb')||'{}'),save=()=>sessionStorage.setItem('qb',JSON.stringify(store))
 for(const line of (raw+'\n'+auto).split('\n')){
  let [id,title,ref,desc,cta,q,type,why,keep]=line.split('|'),base=id.replace(/[a-z]$/,''),p=+id[0],alt=id!==base
@@ -10,7 +10,8 @@ for(const line of (raw+'\n'+auto).split('\n')){
 }
 for(let p=1;p<=3;p++)groups[p].forEach((id,i,a)=>nodes[id].next=a[i+1]||(p===1?'2.1':a[0]))
 for(const id of LoginQuadro.ids){const n=nodes[id]={...LoginQuadro.nos[id],ref:'-',desc:'',cta:'',q:'',problem:'',next:null};if(!n.alt)groups[0].push(id)}
-const exits=n=>!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):[n.next,...n.children,...({'1.3':['3.1','1.2c'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
+for(const id of T30.ids){const n=nodes[id]=T30.nos[id];if(!n.alt)groups[4].push(id)}
+const exits=n=>n.p===4?T30.saidas(n.id):!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):[n.next,...n.children,...({'1.3':['3.1','1.2c'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
 const cars=['BYD Dolphin Mini • RMA2E41','Fiat Pulse flex • SQX4F82','Fiat Mobi flex • exemplo'],plans=['Premium','Basic','Parcial'],money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const row=(a,b='')=>'<div class="row">'+a+'<strong>'+b+'</strong></div>'
 function choice(k,label,items){return '<label>'+label+'<select data-key="'+k+'">'+items.map((v,i)=>'<option value="'+i+'" '+((store[k]||0)==i?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
@@ -36,9 +37,10 @@ function before(n){
 }
 function draw(){
  paths={};let html='',wires='',a=groups[prod],map=mode===2,states=mode===1,diff=mode===3,dy=map?305:1460,dx=1140,top=map?796:490
- $('#product').value=prod;$('#tabs').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" class="'+(i===mode?'on':'')+'">'+t+'</button>').join('')
- html+=box(60,150,'legend',legends.map((s,i)=>'<span><i style="color:'+['#9ba8a1','#a1bdb2','#ff9781','#aaa','#76df9b','#76df9b'][i]+'">'+s[0]+'</i>'+s.slice(1)+'</span>').join(''))+box(60,226,'','<h1>'+products[prod]+'</h1>')+box(810,246,'green','▶　 Executar '+products[prod],'data-start')+box(60,363,'','<h2><em>'+prod+'</em>　'+titles[prod]+'　·　'+tabs[mode]+'</h2>')
+ $('#product').value=prod;$('#tabs').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" class="'+(i===mode?'on':'')+'">'+(prod===4&&i===3?'Notas':t)+'</button>').join('')
+ html+=box(60,150,'legend',legends.map((s,i)=>'<span><i style="color:'+['#9ba8a1','#a1bdb2','#ff9781','#aaa','#76df9b','#76df9b'][i]+'">'+s[0]+'</i>'+s.slice(1)+'</span>').join(''))+box(60,226,'','<h1>'+products[prod]+'</h1>')+box(810,246,'green','▶　 Executar '+products[prod],'data-start')+box(60,363,'','<h2><em>'+prod+'</em>　'+titles[prod]+'　·　'+(prod===4&&mode===3?'Notas':tabs[mode])+'</h2>')
  if(!prod){drawLogin(html);return}
+ if(prod===4){const L=T30.desenha(mode,nodes);paths=L.trilhos;W=L.w+200;H=L.fim;plane.innerHTML=html+L.html+'<div id="dot" class="pos" hidden></div>';plane.style.width=W+'px';plane.style.height=H+'px';T30.rola(plane);return}
  if(map)html+=box(60,460,'why','<b>Ana · Luz</b><p>“Quanto pago ao todo?” Pode desistir se a foto vier antes da estimativa.</p>','data-jump="2.2"')+box(490,460,'why','<b>Rafael · Seguro</b><p>“E se eu bater?” Pode sair se a franquia só aparecer no fim.</p>','data-jump="3.5"')+box(940,460,'intro','Próximos • Telecom, Telemedicina, Eletroposto e Pagamento automático.')
  const compared=list().filter(n=>n.ref!=='-'), fresh=list().filter(n=>n.ref==='-')
  const novelTop=top+Math.ceil(compared.length/3)*1160+175
@@ -113,15 +115,15 @@ let drag,block=false
 $('main').onpointerdown=e=>{if(e.target.closest('.old'))return;drag=[e.clientX,e.clientY,x,y];block=false}
 onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>5){block=true;x=drag[2]+dx;y=drag[3]+dy;apply();if(play){following=false;$('#follow').hidden=false}}}
 onpointerup=()=>drag=null
-$('main').onwheel=e=>{if(e.target.closest('.old,.native .content')&&!e.ctrlKey&&!e.metaKey&&e.target.closest('.old,.native .content').scrollHeight>e.target.closest('.old,.native .content').clientHeight)return;e.preventDefault();if(e.ctrlKey||e.metaKey)scale(Math.exp(-e.deltaY*.005),e.clientX,e.clientY);else{x-=e.deltaX;y-=e.deltaY;apply()} }
-$('#product').innerHTML=products.map((p,i)=>'<option value="'+i+'">'+i+' • '+p+'</option>').join('')
+$('main').onwheel=e=>{const rolavel=e.target.closest('.old,.native .content,.t3 .content');if(rolavel&&!e.ctrlKey&&!e.metaKey&&rolavel.scrollHeight>rolavel.clientHeight)return;e.preventDefault();if(e.ctrlKey||e.metaKey)scale(Math.exp(-e.deltaY*.005),e.clientX,e.clientY);else{x-=e.deltaX;y-=e.deltaY;apply()} }
+$('#product').innerHTML=[4,0,1,2,3].map(i=>'<option value="'+i+'">'+i+' • '+products[i]+'</option>').join('')
 $('#product').onchange=e=>{closePlay();prod=+e.target.value;selected=prod+'.1';draw();home();history.replaceState(null,'','#'+selected)}
 $('#find').oninput=e=>{let norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=norm(e.target.value.trim());$('#results').innerHTML=q?Object.values(nodes).filter(n=>norm(n.id+' '+n.title+' '+products[n.p]+' '+titles[n.p]+' '+n.type).includes(q)).map(n=>'<button data-jump="'+n.id+'">'+n.id+' · '+n.title+'</button>').join('')+LoginQuadro.busca(s=>norm(s).includes(q))||'Nenhuma tela encontrada':''}
 $('#less').onclick=()=>scale(.8);$('#more').onclick=()=>scale(1.25)
 $('#fit').onclick=()=>{zoom=Math.min((innerWidth-(play?460:40))/W,(innerHeight-160)/H);x=(innerWidth-(play?450:0)-W*zoom)/2;y=(innerHeight-H*zoom)/2;apply()}
 function step(i){if(play)return move(i);let a=list(),j=a.findIndex(n=>n.id===selected);focusNode(a[(j+i+a.length)%a.length].id)}
 $('#left').onclick=()=>step(-1);$('#right').onclick=()=>step(1);$('#slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);document.getAnimations().forEach(a=>a.playbackRate=slow?.4:1)}
-onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
+onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();if(e.key==='Enter'&&e.target.closest('.live .t3'))aviso30('Esta tela ainda não foi desenhada','');return}
  if(e.key===' '&&play){e.preventDefault();toggle();return}
  let k={ArrowLeft:'left',ArrowRight:'right','+':'more','=':'more','-':'less','0':'fit','/':'find'}[e.key];if(k){e.preventDefault();if(k==='find')$('#find').focus();else $('#'+k).click()}}
 onhashchange=()=>{let id=location.hash.slice(1);if(nodes[id])jump(id)}

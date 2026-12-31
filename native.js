@@ -36,6 +36,7 @@ function homeScreen(n){
  return '<div class="content">'+s+'</div>'+menuHome
 }
 function phone(n){
+ if(n.p===4)return T30.tela(n.id)
  const id=n.id,home=['1.2','2.1','3.1'].includes(id),post=['1.3','1.3a','1.3b','2.15','3.17'].includes(id)
  let result=home?homeScreen(n):screen(n)
  return '<div class="phone native '+(home?'nativeHome':'')+'" data-screen="'+id+'">'+(home?result:'<div class="content" '+(post?'style="bottom:90px"':'')+'>'+result+'</div>'+(post?menuHome.replace('aria-current="page"','').replace('data-to="'+(n.p===1?id:'1.3')+'"','aria-current="page" data-to="'+(n.p===1?id:'1.3')+'"'):'') )+'<div class="modal-layer"></div></div>'
