@@ -11,8 +11,8 @@ const PEND={ // quadro 4.3: a primeira cobrança do pedido. Luz é a variação 
 const cobranca=k=>k==='luz'?{t:'Conta de luz, outubro',v:NUM.conta,vence:'11/10',para:'iGreen',ini:'pagar',fim:'pago'}:{t:PEND[k].falta,v:PEND[k].v,vence:PEND[k].vence,para:PEND[k].para,ini:'quitar',fim:'quitado'}
 const FORMA=['pixconta','boleto','senha'],AGORA='06/10/2026, 14:32'
 const PIC={luz:'dfedb3b93e',cel:'a75622b42d',seg:'9ef4bdc069',rec:'1f3ed103cf',club:'e45786ee38',saude:'b600977575',cash:'b6f821a524'}
-const DE={economia:'luz',pagar:'luz',uso:'cel',apolice:'seg',club:'club',recargas:'rec',posto:'rec'}
-const PRINCIPAL={luz:'economia',cel:'uso',seg:'apolice',rec:'recargas',club:'club'}
+const DE={economia:'luz',pagar:'luz',uso:'cel',apolice:'seg',club:'club'}
+const PRINCIPAL={luz:'economia',cel:'uso',seg:'apolice',rec:'posto',club:'club'}
 const svg=(d,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(p=>`<path d="${p}"/>`).join('')}</svg>`
 const IC={pix:'m12 3 9 9-9 9-9-9z|M7 8l5 5 5-5|M7 16l5-5 5 5',pagar:'M4 5v14|M8 5v14|M12 5v14|M16 5v14|M20 5v14',receber:'M12 4v12m-5-5 5 5 5-5M5 20h14',cartao:'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z|M3 10h18M7 15h3',vai:'m9 6 6 6-6 6',x:'M18 6 6 18|m6 6 12 12',casa:'m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',fatura:'M5 2h14v20l-3-2-4 2-4-2-3 2Z|M9 7h6M9 11h6M9 15h4',grade:'M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z|M15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z|M4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z|M15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z',eu:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0|M4 21a8 8 0 0 1 16 0',ok:'m5 12 5 5 9-10',relogio:'M12 6v6l4 2|M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'}
 const din=n=>money(n).replace(/\s/g,'&nbsp;')
@@ -20,11 +20,13 @@ const din=n=>money(n).replace(/\s/g,'&nbsp;')
 // ---------- a regra ----------
 // 1. o que a pessoa pediu e não pagou vem antes de tudo; 2. depois vem o serviço com prazo mais perto;
 // 3. sem prazo, vale a ordem-base; 4. só um painel aberto por vez; 5. o que ela não tem fica embaixo, em "Conheça também".
-const urgencia=(k,st)=>Faturas.vencidas(st).some(f=>f.k===k)?100:k==='luz'&&!st.paga?50:k==='cel'&&NUM.gb/NUM.total<=.1?40:0
+// recarga feita e não cobrada: só existe quando o Eletroposto diz que há pendência
+const pendRec=st=>st?.el?.pend?{v:st.el.pend,onde:(st.el.pendDe?.p||'Estação Paulista')+', hoje'}:null
+const urgencia=(k,st)=>k==='rec'&&pendRec(st)?60:Faturas.vencidas(st).some(f=>f.k===k)?100:k==='luz'&&!st.paga?50:k==='cel'&&NUM.gb/NUM.total<=.1?40:0
 const ordena=st=>SERVICOS.filter(k=>st.s.includes(k)).sort((a,b)=>urgencia(b,st)-urgencia(a,st)||SERVICOS.indexOf(a)-SERVICOS.indexOf(b))
 const estadoBase=id=>{const c=casaPorId[id];if(id==='4.16')return {s:[...(store.livre?.s||c.s)],p:store.livre?.p||''}
  if(c)return {s:[...c.s],p:c.p,venc:[...c.venc],pay:['4.1','4.20'].includes(id)};return {s:[...SERVICOS],p:'',pay:true}}
-const casaDe=n=>n.p===4?n.base:{'2.1':'4.2','3.1':'4.2','2.15':'4.4','3.17':'4.6','3.18':'4.6','3.19':'4.6'}[n.id]||'1.2'
+const casaDe=n=>n.p===4?n.base:n.p===5?'4.15':{'2.1':'4.2','3.1':'4.2','2.15':'4.4','3.17':'4.6','3.18':'4.6','3.19':'4.6'}[n.id]||'1.2'
 const ehCasa=id=>/^4\.\d+$/.test(id)||['1.2','1.2d','2.1','3.1'].includes(id)||['comeco','depois','quitar','enel','pixchave','pixvalor','pixconfere'].includes(tipoDe[id])
 // ---------- faturas: o módulo faz as telas; aqui só os endereços ----------
 // fdia é o detalhe de uma conta em dia; fcomp e fnada são a lista em outra situação
@@ -48,13 +50,13 @@ const pagaMes=(st,k)=>Faturas.lista(st).some(f=>f.id===k+'-10'&&f.grupo==='paga'
 // no celular do painel vale a situação da pessoa agora; no quadro, a do próprio fluxo
 const agora=n=>!!(play&&store.ctx&&route[index]===n.id)
 const estadoDe=n=>{const st=agora(n)?store.ctx:{...estadoBase(casaDe(n)),casa:casaDe(n)};if(ehFatura(tipoDe[n.id])&&!agora(n))entraFatura(tipoDe[n.id],st);return ['depois','andamento'].includes(tipoDe[n.id])?{...st,analise:st.p||st.analise,p:''}:tipoDe[n.id]==='enel'?{...st,p:'luz',analise:''}:st}
-const alvo=(t,st)=>casaPorId[st.casa]?.no[t]||{faturas:'1.3a',servicos:'1.3',comeco:'1.2d',quitar:'4.3a',quitado:'4.3b',depois:'4.3c',falhou:'4.3e',andamento:'4.3d',comprovante:'2.7b',...(['cel','seg'].includes(st.pagando)?{pixconta:'4.3g',boleto:'4.3h',senha:'4.3i'}:{pixconta:'4.4d',boleto:'4.4e',senha:'4.4f'})}[t]||CASAS.find(c=>c.no[t])?.no[t]
+const alvo=(t,st)=>casaPorId[st.casa]?.no[t]||{posto:'5.1',pendrec:'5.11c',recargas:'5.12',saldorec:'5.9',addsaldo:'5.9b',faturas:'1.3a',servicos:'1.3',comeco:'1.2d',quitar:'4.3a',quitado:'4.3b',depois:'4.3c',falhou:'4.3e',andamento:'4.3d',comprovante:'2.7b',...(['cel','seg'].includes(st.pagando)?{pixconta:'4.3g',boleto:'4.3h',senha:'4.3i'}:{pixconta:'4.4d',boleto:'4.4e',senha:'4.4f'})}[t]||CASAS.find(c=>c.no[t])?.no[t]
 const bt=(t,k,cl='',mais='')=>`<button class="cs-bt ${cl}" data-to="${k}" ${mais}>${t}</button>`
 const saldoRec=st=>st.saldo??(st.nova?0:NUM.saldo),saldoPay=st=>typeof st.pay==='number'?st.pay:st.pay?NUM.pay:null
 const pagandoDe=(n,st)=>agora(n)&&st.pagando||(['4.3','4.17'].includes(n.base)?'cel':'luz')
 const curto=n=>'R$ '+(n%1?n.toFixed(2).replace('.',','):n)
 // Aguardando pagamento: a pessoa gerou o Pix ou o boleto e o dinheiro ainda não caiu
-const espera=(k,st)=>{const c=cobranca(k),b=st.esp[k]==='Boleto';return `<div class="cs-prazo cs-espera"><span>Aguardando pagamento<small>${b?'Boleto gerado, vence em '+c.vence:'Código Pix gerado'}</small></span><strong>${din(c.v)}</strong></div>`+bt(b?'Ver boleto':'Ver código Pix',alvo(b?'boleto':'pixconta',{...st,pagando:k}),'',`data-k="${k}"`)}
+const espera=(k,st)=>{const c=cobranca(k),b=st.esp[k]==='Boleto',ja=st.avisou?.[k];return ja?`<div class="cs-prazo cs-espera"><span>Conferindo o pagamento<small>Você avisou que pagou. Não pague de novo</small></span><strong>${din(c.v)}</strong></div>`+bt('Acompanhar',alvo(b?'boleto':'pixconta',{...st,pagando:k}),'',`data-k="${k}"`): `<div class="cs-prazo cs-espera"><span>Aguardando pagamento<small>${b?'Boleto gerado, vence em '+c.vence:'Código Pix gerado'}</small></span><strong>${din(c.v)}</strong></div>`+bt(b?'Ver boleto':'Ver código Pix',alvo(b?'boleto':'pixconta',{...st,pagando:k}),'',`data-k="${k}"`)}
 
 // ---------- blocos ----------
 const topoCasa=()=>originalHome.slice(0,originalHome.indexOf('<div class="card rapidas">')).replace('<b>Rafael</b>',()=>'<b>'+pessoa().split(' ')[0]+'</b>')
@@ -66,7 +68,7 @@ const paineis={
  luz:st=>(st.esp?.luz?espera('luz',st)+bt('Ver economia',alvo('economia',st),'sec'):st.paga?prazo('Conta de luz de outubro','Paga hoje','Paga')+bt('Ver economia',alvo('economia',st)):prazo('Conta de luz de outubro','Vence em 5 dias, 11/10',din(NUM.conta))+bt('Pagar luz com Pix',alvo('pixconta',{...st,pagando:'luz'}),'','data-k="luz"')+`<div class="cs-dupla">${bt('Outra forma',alvo('pagar',st),'sec')+bt('Ver economia',alvo('economia',st),'sec')}</div>`),
  cel:st=>titPainel('cel','Internet disponível','7,2&nbsp;GB','de 12 GB no Plano Start')+`<div class="cs-gb"><i style="--w:60%"></i></div>`+prazo('Renova em 15/10','Você já usou 4,8 GB','Restam 60%')+bt('Ver uso da internet',alvo('uso',st)),
  seg:st=>titPainel('seg','Seguro ativo',car().split(' • ')[0],'Placa '+(car().split(' • ')[1]||''))+(pagaMes(st,'seg')?prazo('Parcela de outubro','Paga hoje','Paga'):prazo('Próxima parcela','Vence em 20/10',din(NUM.parcela)))+`<div class="cs-dupla">${bt('Pedir assistência','3.18')+bt('Ver seguro',alvo('apolice',st),'sec')}</div>`,
- rec:st=>{const n=st.nova&&!saldoRec(st);return n?titPainel('rec','Pronto para recarregar','1,2&nbsp;km','até o carregador livre mais perto')+prazo('Estação Paulista, C-01','60 kW. Você só paga pelo que usar',din(1.89)+'/kWh')+bt('Encontrar carregador',alvo('posto',st)):titPainel('rec','Saldo para recarregar',din(saldoRec(st)),'Você só paga pelo que usar')+prazo('Carregador livre a 1,2 km','Estação Paulista, C-01, 60 kW',din(1.89)+'/kWh')+`<div class="cs-dupla">${bt('Encontrar carregador',alvo('posto',st))+bt('Ver recargas',alvo('recargas',st),'sec')}</div>`},
+ rec:st=>{const n=st.nova&&!saldoRec(st),q=pendRec(st);return (q?`<div class="cs-prazo cs-espera"><span>Recarga não cobrada<small>${q.onde}. Pague para carregar de novo</small></span><strong>${din(q.v)}</strong></div>`+bt('Pagar pendência',alvo('pendrec',st)):'')+(n?titPainel('rec','Pronto para recarregar','1,2&nbsp;km','até o carregador livre mais perto')+prazo('Estação Paulista, C-01','60 kW. Você só paga pelo que usar',din(1.89)+'/kWh')+bt('Encontrar carregador',alvo('posto',st)):titPainel('rec','Saldo para recarregar',din(saldoRec(st)),'Você só paga pelo que usar')+prazo('Carregador livre a 1,2 km','Estação Paulista, C-01, 60 kW',din(1.89)+'/kWh')+`<div class="cs-dupla">${bt('Encontrar carregador',alvo('posto',st),q?'sec':'')+bt('Ver recargas',alvo('recargas',st),'sec')}</div>`)},
  club:st=>titPainel('club','Perto de você','4 parceiros','com desconto para usar hoje')+prazo('Pizzaria parceira','Mostre o app no caixa','50%')+bt('Ver descontos',alvo('club',st))
 }
 // o painel aberto: o que a pessoa escolheu ou, na abertura, o mais urgente
@@ -125,7 +127,8 @@ const luzConteudo=st=>heading('Sua conta de luz','Enel SP • Conexão ativa')+`
 const compBt=id=>`<button class="alt" data-comp="${id}">Ver comprovante</button>`
 // código de exemplo: não é de banco nenhum e não paga nada
 const codigo={Pix:v=>'00020126IGREEN0000005204000053039865406'+v.toFixed(2)+'5802BR6009SAO PAULO6304IGRN',Boleto:v=>'00000.00000 12345.678901 23456.789012 3 0000'+String(Math.round(v*100)).padStart(10,'0')}
-const caixaCodigo=(t,c)=>paper(h(t)+`<p class="cs-codigo">${c}</p><button class="cs-bt sec" data-aviso="Código copiado">Copiar código</button>`)
+const caixaCodigo=(t,c)=>paper(h(t)+`<p class="cs-codigo">${c}</p>`)
+const copiar=`<button type="button" class="action" data-aviso="Código copiado">Copiar código</button>`
 const selo=(t,s)=>`<div class="cs-analise cs-selo"><span class="cs-ok">${svg(IC.relogio,22)}</span><span><b>${t}</b><small>${s}</small></span></div>`
 // Notificações: só o que a Home e a Carteira já dizem sobre esta pessoa
 const novidades=st=>{const l=[];if(st.corrigir)l.push(['conta','Seu pedido precisa de você','Falta corrigir uma pendência',st.corrigir])
@@ -141,7 +144,8 @@ function detalhe(n,back){
  case 'pagar':return pagePlain(back,luzConteudo(st))+drawer(heading('Pagar a conta de luz','Outubro • vence em 11/10')+`<div class="cs-total">${din(NUM.conta)}</div>`+comForma(agora(n)?+store.light||0:1,()=>radioFormas(foraDe(n,st))+botaoForma({...st,pagando:'luz'}))+action('Agora não',st.casa))
  case 'pago':return pagePlain(back,'<div class="center">'+stamp()+heading('Conta de luz paga','O comprovante fica na Carteira.')+'</div>'+paper(rows(['Valor',din(NUM.conta)],['Conta','Outubro • Enel SP'],['Forma',st.como?.luz||'Pix'])),inicio+compBt('luz10')+action('Ver carteira',alvo('faturas',st)))
  case 'pixconta':case 'boleto':{const k=pagandoDe(n,st),q=cobranca(k),b=t==='boleto'
- return pagePlain(back,heading(b?'Boleto gerado':'Pague com Pix',q.t)+`<div class="cs-total">${din(q.v)}</div>`+selo('Aguardando pagamento',b?'Vence em '+q.vence+'. Pode levar até 3 dias úteis para confirmar':'A conta só fica paga quando o Pix cair')+caixaCodigo(b?'Código do boleto':'Pix copia e cola',codigo[b?'Boleto':'Pix'](q.v))+txt('Copie o código e pague no app do seu banco. Você acompanha na Home e na Carteira.'),inicio+action('Pagar de outra forma',alvo(q.ini,st)))}
+ if(agora(n)&&st.avisou?.[k])return pagePlain(back,'<div class="center">'+heading('Estamos conferindo seu pagamento','Não pague de novo enquanto isso.')+'</div>'+paper(rows([q.t,din(q.v)],['Situação','Em confirmação']))+txt(b?'O banco pode levar até 3 dias úteis para confirmar. A conta só fica paga depois disso.':'A conta só fica paga quando o banco confirmar.'),inicio+`<button type="button" class="alt" data-japaguei="">Ainda não paguei</button>`)
+ return pagePlain(back,heading(b?'Boleto gerado':'Pague com Pix',q.t)+`<div class="cs-total">${din(q.v)}</div>`+selo('Aguardando pagamento',b?'Vence em '+q.vence+'. Pode levar até 3 dias úteis para confirmar':'A conta só fica paga quando o Pix cair')+caixaCodigo(b?'Código do boleto':'Pix copia e cola',codigo[b?'Boleto':'Pix'](q.v))+txt('Copie o código e pague no app do seu banco. Você acompanha na Home e na Carteira.'),copiar+`<button type="button" class="alt" ${k==='luz'?`data-fat="luz-10" data-to="${alvo(b?'fcompensa':'fconfere',st)}"`:`data-japaguei="${k}"`}>${b?'Já paguei o boleto':'Já paguei'}</button>`+action('Pagar de outra forma',alvo(q.ini,st))+action('Voltar ao início',st.casa))}
  case 'senha':{const q=cobranca(pagandoDe(n,st));return pagePlain(back,heading('Confira e pague',q.t)+`<div class="cs-total">${din(q.v)}</div>`+paper(rows(['Cartão','Mastercard •••• 4821'],['Para',q.para],['Vencimento',q.vence]))+paper(campoSenha()),`<button class="action" data-confere="senhaapp" data-to="${alvo(q.fim,st)}">Pagar ${din(q.v)}</button>`+action('Pagar de outra forma',alvo(q.ini,st)))}
  case 'pixok':{const d=agora(n)&&st.pix||pixDados();return pagePlain(back,'<div class="center">'+stamp()+heading('Pix enviado','O comprovante fica na Carteira.')+'</div>'+paper(rows(['Valor',din(d.v)],['Para',d.nome],['Chave',d.chave],['Quando',AGORA])),inicio+compBt('pix'))}
  case 'cashback':return pagePlain(back,Economia.telaCashback(st),inicio)
@@ -150,14 +154,13 @@ function detalhe(n,back){
  case 'apolice':return pagePlain(back,heading('Seu seguro','BP Seguradora • Premium')+`<div class="paper cs-carro">${img('17cb4468','')}<div><strong>${car().split(' • ')[0]}</strong><small>${car().split(' • ')[1]||''}</small>${tag('Seguro ativo')}</div></div>`+paper(rows(...(pagaMes(st,'seg')?[['Parcela de outubro','Paga hoje']]:[['Próxima parcela',din(NUM.parcela)],['Vence em','20/10']]),['Franquia em batidas','R$ 4.800']))+paper(line('c22ce37a','Apólice','BP Seguradora • EX-2026',actionSmall('Abrir','3.17')))+Faturas.entrada(st,'seg'),action('Pedir assistência','3.18',true)+action('Avisar sinistro','3.17a')+action('Voltar ao início',st.casa))
  case 'club':return pagePlain(back,heading('Seu Club','4 parceiros perto de você')+`<div class="darkcard cs-escuro"><small>Pizzaria parceira</small><h2>50% de desconto</h2>Mostre o app no caixa</div>`+paper(['Coco Bambu','Cinemark','Drogasil','Domino’s'].map((s,i)=>row(s,['Restaurante','Cinema','Farmácia','Pizzaria'][i])).join('')),inicio)
  case 'andamento':return pagePlain(back,heading('Pedido do chip','Plano iGreen Total, 25 GB')+timeline([['Pagamento confirmado',din(PEND.cel.v)],['Chip em preparação','Avisamos quando sair para entrega'],['Entrega do chip','No endereço do seu cadastro'],['Internet liberada','Depois de ativar o chip']],1),inicio)
- case 'recargas':{const novo=st.nova&&!st.recarga,u=st.recarga;return pagePlain(back,heading('Suas recargas','Você só paga pelo que usar')+`<div class="darkcard cs-escuro"><small>Saldo para recarregar</small><h2>${din(saldoRec(st))}</h2>${novo&&!saldoRec(st)?'Adicione saldo para a primeira recarga':'Vale em toda a rede iGreen'}</div>`+paper(h('Carregador livre mais perto')+rows(['Estação Paulista','1,2 km'],['Carregador','C-01, 60 kW'],['Preço',din(1.89)+' por kWh']))+(novo?paper(h('Suas recargas aparecem aqui')+txt('Depois da primeira, você vê o valor e a energia de cada uma.')):paper(h('Última recarga')+rows(['Energia',u?String(u.e).replace('.',',')+' kWh':'18,4 kWh'],['Valor',din(u?u.c:34.78)]))),action('Encontrar carregador',alvo('posto',st),true)+action('Adicionar saldo',alvo('addsaldo',st))+(novo?action('Ver bônus de recarga','0.6j'):'')+action('Voltar ao início',st.casa))}
  case 'servicos':return pagePlain(back,heading('Serviços',st.s.length?'O que você tem e o que pode conhecer.':'Simule primeiro. Decida depois.')+(st.corrigir?paper(h('Seu pedido precisa de você')+txt('Falta corrigir uma pendência para continuar.')+action('Corrigir agora',st.corrigir,true)):'')+(st.analise?blocoAnalise(st):'')+(st.s.length?`<h3 class="cs-sub">Seus serviços</h3><div class="cs-lista forte">${ordena(st).map(k=>linhaServ(k,[CONHECA[k][0],{luz:'Economia de '+din(NUM.eco)+' neste mês',cel:'7,2 GB disponíveis',seg:'Seguro ativo',rec:st.nova&&!saldoRec(st)?'Pronto para a primeira recarga':'Saldo de '+din(saldoRec(st)),club:'4 parceiros perto de você'}[k],`data-to="${alvo(PRINCIPAL[k],st)}"`])).join('')}</div><h3 class="cs-sub">Conheça também</h3>`:'')+`<div class="cs-lista">${faltam(st).map(k=>linhaServ(k,CONHECA[k])).join('')}</div>`)
  case 'quitado':return pagePlain(back,'<div class="center">'+stamp()+heading('Pagamento confirmado',c.ok)+'</div>'+paper(rows(...c.partes.map(([t,v])=>[t,din(v)]),['Total',din(c.v)],['Forma',st.como?.[agora(n)?st.pagando||'cel':'cel']||'Pix'])),action('Voltar ao início',casaPorId[st.casa]?.no.depois||st.casa,true)+compBt('pedido')+action('Ver carteira',alvo('faturas',st)))
  case 'falhou':{const f=st.p?[c.falta,c.v,alvo('quitar',st),'Seu pedido continua salvo.']:n.base==='4.3'&&!agora(n)?[PEND.cel.falta,PEND.cel.v,'4.3a','Seu pedido continua salvo.']:['Conta de luz, outubro',NUM.conta,alvo('pagar',st),'A conta continua em aberto.']
  return pagePlain(back,'<div class="center">'+stamp('warn')+heading('Pagamento não concluído','Nada foi cobrado. '+f[3])+'</div>'+paper(rows([f[0],din(f[1])],['Forma',pay[store.light||0]])),action('Tentar de novo',f[2],true)+action('Voltar ao início',st.casa))}
  }
 }
-const temBarra=t=>['economia','uso','apolice','club','recargas','servicos','andamento'].includes(t)
+const temBarra=t=>['economia','uso','apolice','club','servicos','andamento'].includes(t)
 
 // ---------- seletor: liga e desliga serviços ----------
 const seletor=()=>{const st=play&&store.ctx||estadoBase('4.16');return `<div class="cs-seletor"><b>Monte a Home</b><p>Ligue o que a pessoa tem.</p><div>${SERVICOS.map(k=>`<button data-sv="${k}" aria-pressed="${st.s.includes(k)}">${nomeServ[k]}</button>`).join('')}</div><p>Pediu e não pagou</p><div>${[['','Nada'],['cel','Celular'],['seg','Seguro'],['luz','Luz (Enel em aberto)']].map(([k,t])=>`<button data-svp="${k}" aria-pressed="${(st.p||'')===k}">${t}</button>`).join('')}</div></div>`}
@@ -185,8 +188,8 @@ const comparaPay=y=>{const tela=(x,t,s)=>box(x,y+60,'','<div class="caption">'+t
 const folhaPay=(f,st)=>f==='receber dinheiro'?drawer(heading('Receber dinheiro','Passe sua chave Pix para quem vai pagar.')+row('Sua chave','rafael.m@example.com')+'<button class="action" data-aviso="Chave copiada">Copiar chave</button>'+fechaFolha('Fechar',false))
  :drawer(heading('Seu cartão','Mastercard •••• 4821')+linhaSaldo(st)+row('Situação','Ativo')+fechaFolha('Fechar'))
 
-// ---------- telas do material (recarga e plano de celular) ----------
-const VARIA={tplano:['tplano','tplanook'],tlinha:['tlinha','toper','tlinhaok','tnovo'],tpag:['tpag','tpagpix','tpagbol','tpagcartao'],tconf:['tconfpix','tconfbol','tconfcartao'],carregador:['carregador','qr'],confira:['confira','valor'],mapa:['mapa','lista'],addsaldo:['addsaldo','addpix']}
+// ---------- telas do material (plano de celular) ----------
+const VARIA={tplano:['tplano','tplanook'],tlinha:['tlinha','toper','tlinhaok','tnovo'],tpag:['tpag','tpagpix','tpagbol','tpagcartao'],tconf:['tconfpix','tconfbol','tconfcartao']}
 const NOQUADRO={tlinha:'tlinhaok',tpag:'tpagpix'}
 const ehMaterial=t=>!!MATERIAL[t]||t==='tlinha'||t==='tconf'
 const matDe=(n,st)=>{const t=tipoDe[n.id];if(t==='tconf')return VARIA.tconf[+store.light||0];if(!agora(n))return NOQUADRO[t]||t;return st.mat?.[t]||t}

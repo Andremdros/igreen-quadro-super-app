@@ -1,4 +1,4 @@
-const products=['Login','Entrada','Conta de luz','Seguro de carro','Homes por situação'],titles=['Entrar no app','Conhecer o app','Simular e aderir','Cotar e proteger','Cada cliente, a sua Home']
+const products=['Login','Entrada','Conta de luz','Seguro de carro','Homes por situação','Eletroposto'],titles=['Entrar no app','Conhecer o app','Simular e aderir','Cotar e proteger','Cada cliente, a sua Home','Encontrar, carregar e pagar']
 const raw=`1.2|Início|-|Os serviços da pessoa vêm primeiro. O que ela ainda não tem fica embaixo.|Ver serviços|
 1.2a|Conta de luz|-|Quero saber quanto sobra no fim do mês.|Simular|2.2|outro
 1.2b|Seguro de carro|-|Quero comparar preços e coberturas sem compromisso.|Cotar seguro|3.2|outro

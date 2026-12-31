@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],plane=$('#plane'),nodes={},groups=[[],[],[],[],[]],tabs=['Fluxos','Estados','Mapa','Antes e depois']
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],plane=$('#plane'),nodes={},groups=[[],[],[],[],[],[]],tabs=['Fluxos','Estados','Mapa','Antes e depois']
 let prod=0,mode=0,selected='0.1',zoom=.65,x=0,y=0,W,H,paths={},play=false,slow=false
 const store=JSON.parse(sessionStorage.getItem('qc')||'{}'),save=()=>sessionStorage.setItem('qc',JSON.stringify(store))
 for(const line of (raw+'\n'+auto+'\n'+rawCasas).split('\n')){
@@ -9,13 +9,14 @@ for(const line of (raw+'\n'+auto+'\n'+rawCasas).split('\n')){
  if(['2.8','3.13','3.15a','2.14c'].includes(id))n.anim=true; if(alt)nodes[base].children.push(id);else groups[p].push(id)
 }
 for(let p=1;p<=3;p++)groups[p].forEach((id,i,a)=>nodes[id].next=a[i+1]||(p===1?'1.2':p===2?'4.4':'4.6'))
-for(const c of CASAS){const n=nodes[c.id],um=c.cadeias[0][0];n.next=c.no[um];n.cta=PASSOS[um][0]}
+for(const c of CASAS){const n=nodes[c.id],um=c.cadeias[0]?.[0];n.next=um?c.no[um]:'5.1';n.cta=um?PASSOS[um][0]:'Encontrar carregador'}
+for(const n of EletroC.nos){nodes[n.id]=n;groups[5].push(n.id)}
 nodes['4.3b'].type='sucesso';for(const id in tipoDe)if(['pago','fpago'].includes(tipoDe[id]))Object.assign(nodes[id],{type:'sucesso',anim:true})
 for(const id of LoginQuadro.ids){const n=nodes[id]={...LoginQuadro.nos[id],ref:'-',desc:'',cta:'',q:'',problem:'',next:null};if(!n.alt)groups[0].push(id)}
-const saiDe={economia:['pagar','1.3a'],pagar:['boleto','senha','4.3e'],quitar:['boleto','senha','4.3e'],tconf:['boleto','senha'],pixconta:['pagar','4.3e'],boleto:['4.3e'],senha:['4.3e'],apolice:['3.18','3.17a','3.17'],recargas:['4.18a','4.18m'],cashback:['1.3a'],servicos:['1.2a','1.2b','1.2c','1.2f','4.17a'],comeco:['2.2'],posto:['mapa','veiculos','addsaldo','comorec'],mapaposto:['confira'],confira:['addsaldo'],veiculos:['0.6d'],pago:['1.3a'],quitado:['1.3a'],pixok:['1.3a'],fdetalhe:['fpix','fboleto','fcartao','fconfere'],fdia:['fpix','fboleto','fcartao'],fpix:['fpago','fpixfim','fconfere'],fpixfim:['fpix','fconfere'],fconfere:['fpago'],fcartao:['fpago','frecusado','fbanco'],frecusado:['fcartao','fpix'],fbanco:['fpago','fpix'],fboleto:['fcompensa'],fcompensa:['fpago'],flista:['fpix','fdetalhe','fdia','fcomp','fnada'],fcomp:['flista']}
+const saiDe={economia:['pagar','1.3a'],pagar:['boleto','senha','4.3e'],quitar:['boleto','senha','4.3e'],tconf:['boleto','senha'],pixconta:['pagar','4.3e'],boleto:['4.3e'],senha:['4.3e'],apolice:['3.18','3.17a','3.17'],cashback:['1.3a'],servicos:['1.2a','1.2b','1.2c','1.2f','4.17a'],comeco:['2.2'],pago:['1.3a'],quitado:['1.3a'],pixok:['1.3a'],fdetalhe:['fpix','fboleto','fcartao','fconfere'],fdia:['fpix','fboleto','fcartao'],fpix:['fpago','fpixfim','fconfere'],fpixfim:['fpix','fconfere'],fconfere:['fpago'],fcartao:['fpago','frecusado','fbanco'],frecusado:['fcartao','fpix'],fbanco:['fpago','fpix'],fboleto:['fcompensa'],fcompensa:['fpago'],flista:['fpix','fdetalhe','fdia','fcomp','fnada'],fcomp:['flista']}
 // 'boleto' e 'senha' ficam na própria linha quando ela tem; senão, na linha da conta de luz ou do pedido
 const saiCasa=n=>(saiDe[tipoDe[n.id]]||[]).map(k=>nodes[k]?k:casaPorId[n.base].no[k]||(k[0]==='f'&&k!=='falhou')?casaPorId[n.base].no[k]:(tipoDe[n.id]==='quitar'?casaPorId['4.3']:casaPorId['4.4']).no[k]).filter(k=>k&&k!==n.id)
-const exits=n=>!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):n.p===4?[...new Set([n.next,...(n.alt?saiCasa(n):[...casaPorId[n.id].cadeias.map(c=>casaPorId[n.id].no[c[0]]),...(casaPorId[n.id].no.pagar?[casaPorId[n.id].no.pagar]:[]),...(n.id==='4.2'?['2.2','3.2','1.2f']:n.id==='4.3'?['4.3f']:[])])])].filter(k=>nodes[k]):[n.next,...n.children,...({'1.2':['4.17a','4.19a'],'1.2c':['4.17a'],'1.3':['1.2a','1.2b','1.2c','1.2f','4.17a'],'1.3b':['1.2d','1.3c','0.10a'],'2.15':['4.4a'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
+const exits=n=>n.p===5?EletroC.saidas(n):!n.p?LoginQuadro.saidas[n.id].filter(k=>k!=='casa'):n.p===4?[...new Set([n.next,...(n.alt?saiCasa(n):[...casaPorId[n.id].cadeias.map(c=>casaPorId[n.id].no[c[0]]),...(casaPorId[n.id].no.pagar?[casaPorId[n.id].no.pagar]:[]),...(casaPorId[n.id].s.includes('rec')?['5.1']:[]),...(n.id==='4.2'?['2.2','3.2','1.2f']:n.id==='4.3'?['4.3f']:[])])])].filter(k=>nodes[k]):[n.next,...n.children,...({'1.2':['4.17a','4.19a'],'1.2c':['4.17a'],'1.3':['1.2a','1.2b','1.2c','1.2f','4.17a'],'1.3b':['1.2d','1.3c','0.10a'],'2.15':['4.4a'],'2.4a':['2.4c'],'2.7a':['2.5'],'2.6b':['2.5'],'2.11':['2.10'],'3.10':['3.5'],'3.17a':['3.17'],'3.12c':['3.12d']}[n.id]||[])]
 const cars=['BYD Dolphin Mini • RMA2E41','Fiat Pulse flex • SQX4F82','Fiat Mobi flex • MOB1A23'],plans=['Premium','Basic','Parcial'],money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const row=(a,b='')=>'<div class="row">'+a+'<strong>'+b+'</strong></div>'
 function choice(k,label,items){return '<label>'+label+'<select data-key="'+k+'">'+items.map((v,i)=>'<option value="'+i+'" '+((store[k]||0)==i?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
@@ -52,14 +53,15 @@ const mi=Micro.cria({
  peso:[1,1],segue:()=>play&&following,jogando:()=>play,mundo:()=>plane,luz:()=>$('#dot'),celular:()=>$('.live'),casca:f=>f,atual:()=>selected,no:id=>daqui(id)?$('#plane [data-id="'+id+'"]'):null,
  caixa:id=>daqui(id)?{x:nodes[id].x,y:nodes[id].y,h:2*meioDe()}:null,saida:id=>daqui(id)?[nodes[id].x+390,nodes[id].y+meioDe()]:null,entrada:id=>[nodes[id].x-9,nodes[id].y+meioDe()],
  repouso(id){if(daqui(id))return repouso(nodes[id]);const r=repouso(nodes[selected]);r.x-=300*r.z;return r}, // o destino está em outro fluxo: só acompanha a saída
- linha(a,b){if(!prod){const d=LoginQuadro.linha(a,b,trilhosLogin);return d&&{d}}const v=document.getElementById('p'+a+'_'+b);if(v)return {d:v.getAttribute('d')};const w=daqui(b)&&document.getElementById('p'+b+'_'+a);return w&&{d:w.getAttribute('d'),volta:true}}
+ linha(a,b){if(!prod){const d=LoginQuadro.linha(a,b,trilhosLogin);return d&&{d}}const v=document.getElementById('p'+a+'_'+b);if(v)return {d:v.getAttribute('d')};const w=daqui(b)&&document.getElementById('p'+b+'_'+a);if(w)return {d:w.getAttribute('d'),volta:true};const e=prod===5&&EletroC.linha(a,b);return e&&{d:e}}
 })
 function draw(){
  if(play&&desenhado&&desenhado!==prod+'/'+mode)mi.mundo();desenhado=prod+'/'+mode
  paths={};let html='',wires='',a=groups[prod],map=mode===2,states=mode===1,diff=mode===3,dy=map?305:1460,dx=1140,top=map?796:490
  $('#product').value=prod;$('#tabs').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" class="'+(i===mode?'on':'')+'">'+t+'</button>').join('')
- html+=box(60,150,'legend',legends.map((s,i)=>'<span><i style="color:'+['#9ba8a1','#a1bdb2','#ff9781','#aaa','#76df9b','#76df9b'][i]+'">'+s[0]+'</i>'+s.slice(1)+'</span>').join(''))+box(60,226,'','<h1>'+products[prod]+'</h1>')+box(420,240,'lg-rotulo','Dados e valores de exemplo')+box(810,246,'green','▶　 Executar '+products[prod],'data-start')+box(60,363,'','<h2><em>'+prod+'</em>　'+titles[prod]+'　·　'+tabs[mode]+'</h2>')
+ html+=box(60,150,'legend',legends.map((s,i)=>'<span><i style="color:'+['#9ba8a1','#a1bdb2','#ff9781','#aaa','#76df9b','#76df9b'][i]+'">'+s[0]+'</i>'+s.slice(1)+'</span>').join(''))+box(60,226,'','<h1>'+products[prod]+'</h1>')+box(prod===5?540:420,240,'lg-rotulo','Dados e valores de exemplo')+box(810,246,'green','▶　 Executar '+products[prod],'data-start')+box(60,363,'','<h2><em>'+prod+'</em>　'+titles[prod]+'　·　'+tabs[mode]+'</h2>')
  if(!prod){drawLogin(html);return}
+ if(prod===5)return EletroC.desenha(html,mode)
  if(prod===4&&!diff){drawCasas(html,map);return}
  if(map)html+=box(60,460,'why','<b>Ana · Luz</b><p>“Quanto pago ao todo?” Pode desistir se a foto vier antes da estimativa.</p>','data-jump="2.2"')+box(490,460,'why','<b>Rafael · Seguro</b><p>“E se eu bater?” Pode sair se a franquia só aparecer no fim.</p>','data-jump="3.5"')+box(940,460,'intro','Próximos • Telecom, Telemedicina, Eletroposto e Pagamento automático.')
  const compared=list().filter(n=>n.ref!=='-'), fresh=list().filter(n=>n.ref==='-')
@@ -120,14 +122,14 @@ function drawCasas(html,map){
  html+=box(60,topo+(map?-10:120),'cs-fila','<h2>'+c.id+' · '+c.nome+'</h2><p>'+c.porque+'</p><button class="green" data-rota="'+c.id+'">▶　Executar fluxo</button>'+(c.id==='4.16'&&!map?seletor():''))
  for(const id of ids){const n=nodes[id];n.x=x;n.y=topo;x+=dx;html+=box(n.x,topo,'node',map?'<button class="map"><b>'+id+'</b> • '+n.title+'<small>'+n.type+' · novo</small></button>':'<div class="caption"><b>'+id+'</b> • '+n.title+' <small> · novo</small></div>'+phone(n)+exits(n).map((k,i)=>'<button class="short '+(nodes[k].error?'bad':'')+'" data-jump="'+k+'">'+(nodes[k].p!==4?'➜':k===c.id?'↶':'→')+' '+k+' · '+nodes[k].title+'</button>').join(''),'data-id="'+id+'"')}
  const X=L,cy=topo+meio,bus=topo-(map?22:86),volta=topo-(map?40:112)
- for(const k of c.cadeias)k.forEach((t,j)=>{const id=c.no[t],n=nodes[id],ant=j?c.no[k[j-1]]:t==='mapa'?c.no.posto:c.id,AX=nodes[ant].x
+ for(const k of c.cadeias)k.forEach((t,j)=>{const id=c.no[t],n=nodes[id],ant=j?c.no[k[j-1]]:c.id,AX=nodes[ant].x
  fio(ant,id,nodes[ant].x+dx===n.x?'M'+(n.x-dx+390)+' '+cy+' H'+(n.x-9):'M'+(AX+390)+' '+cy+' h40 V'+bus+' H'+(n.x-50)+' V'+cy+' H'+(n.x-9),0)
  if(j===k.length-1)fio(id,c.id,'M'+(n.x+390)+' '+(cy+(map?30:150))+' h30 V'+volta+' H'+(X-50)+' V'+cy+' H'+(X-9),3)})
  for(const t of c.soltas)if(VEM[t].length&&t!=='falhou'){const p=nodes[paiDe(c,t)],n=nodes[c.no[t]];fio(p.id,n.id,'M'+(p.x+390)+' '+(cy+60)+' h55 V'+(topo-(map?31:99))+' H'+(n.x-65)+' V'+(cy+60)+' H'+(n.x-9),1)}
  for(const t of c.soltas){const v=nodes[segueDe(c,t)],n=nodes[c.no[t]];if(VEM[t].length&&t!=='falhou'&&v?.p===4)fio(n.id,v.id,'M'+(n.x+390)+' '+(cy+(map?20:120))+' h30 V'+volta+' H'+(v.x-58)+' V'+(cy+(map?20:40))+' H'+(v.x-9),3)} // da tela fora do caminho para onde ela segue
  if(c.no.pagar){const n=nodes[c.no.pagar];fio(c.id,n.id,'M'+(X+390)+' '+cy+' h40 V'+bus+' H'+(n.x-50)+' V'+cy+' H'+(n.x-9),0)} // a Home também paga direto
  if(c.id==='4.3'){const a=nodes['4.3a'],d=nodes['4.3e'],b=topo-(map?31:99);fio('4.3','4.3f','M'+(X+390)+' '+cy+' h40 V'+bus+' H'+(nodes['4.3f'].x-50)+' V'+cy+' H'+(nodes['4.3f'].x-9),1);fio('4.3a','4.3e','M'+(a.x+390)+' '+(cy+60)+' h55 V'+b+' H'+(d.x-65)+' V'+(cy+60)+' H'+(d.x-9),2);fio('4.3e','4.3a','M'+d.x+' '+(cy-90)+' h-30 V'+volta+' H'+(a.x-65)+' V'+(cy-90)+' H'+(a.x-9),3)}
- {const r=rotaDaCasa(c);for(let i=1;i<r.length;i++)if(r[i]!==c.id&&!paths[r[i-1]+'_'+r[i]]){const a=nodes[r[i-1]],b=nodes[r[i]];if(b.x>a.x)fio(a.id,b.id,'M'+(a.x+390)+' '+(cy+60)+' h55 V'+(topo-(map?31:99))+' H'+(b.x-65)+' V'+(cy+60)+' H'+(b.x-9),1);else fio(a.id,b.id,'M'+a.x+' '+(cy-(map?25:90))+' h-30 V'+volta+' H'+(b.x-65)+' V'+(cy-(map?25:90))+' H'+(b.x-9),3)}} // caminhos que voltam ou pulam uma tela
+ {const r=rotaDaCasa(c);for(let i=1;i<r.length;i++)if(r[i]!==c.id&&nodes[r[i]].p===4&&nodes[r[i-1]].p===4&&!paths[r[i-1]+'_'+r[i]]){const a=nodes[r[i-1]],b=nodes[r[i]];if(b.x>a.x)fio(a.id,b.id,'M'+(a.x+390)+' '+(cy+60)+' h55 V'+(topo-(map?31:99))+' H'+(b.x-65)+' V'+(cy+60)+' H'+(b.x-9),1);else fio(a.id,b.id,'M'+a.x+' '+(cy-(map?25:90))+' h-30 V'+volta+' H'+(b.x-65)+' V'+(cy-(map?25:90))+' H'+(b.x-9),3)}} // caminhos que voltam ou pulam uma tela
  w=Math.max(w,x);y=topo+alt+(map?90:28+Math.max(...ids.map(id=>exits(nodes[id]).length))*62+(c.id==='4.16'?120:90))
  }
  W=w+200;H=y+100
@@ -145,14 +147,14 @@ function drawLogin(html){
  else{L=trilhosLogin=LoginQuadro.desenha({x0:60,y0:470,modo:mode,no:id=>'data-id="'+id+'" data-lg="'+id+'"',classe:'node'});for(const id in L.pos){nodes[id].x=L.pos[id].x;nodes[id].y=L.pos[id].y}W=L.w+200;H=L.fim;plane.innerHTML=html0+L.html+'<div id="dot" class="pos" hidden></div>';LoginQuadro.hidrata(plane)}
  plane.style.width=W+'px';plane.style.height=H+'px'
 }
-function apply(){plane.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';$('#pct').textContent=Math.round(zoom*100)+'%'}
+function apply(){plane.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';$('#pct').textContent=Math.round(zoom*100)+'%';EletroC.viu()}
 function home(){mi.mexeu();zoom=Math.min(.66,(innerHeight-140)/1400);x=15;y=8;apply()}
 function scale(f,cx=innerWidth/2,cy=innerHeight/2){mi.mexeu();const z=Math.max(.015,Math.min(2,zoom*f));x=cx-(cx-x)*z/zoom;y=cy-(cy-y)*z/zoom;zoom=z;apply()}
 // endereços que mudaram de número continuam abrindo a tela certa
-const ANTIGOS={'1.1':'0.1','1.1b':'0.1b','1.1c':'0.1c','1.1a':'1.2d','1.2e':'1.3a'}
+const ANTIGOS={'4.18':'5.1',...Object.fromEntries([['a','5.1'],['b','5.5'],['c','5.5a'],['d','5.5i'],['e','5.6'],['f','5.6e'],['g','5.6h'],['h','5.7'],['i','5.2'],['j','5.2h'],['k','5.2k'],['l','5.16'],['m','5.9b'],['n','5.13']].map(([l,k])=>['4.18'+l,k])),'4.1f':'5.1','4.8a':'5.1','4.11b':'5.1','4.13c':'5.1','4.15c':'5.1','1.1':'0.1','1.1b':'0.1b','1.1c':'0.1c','1.1a':'1.2d','1.2e':'1.3a'}
 function focusNode(id,change=true){
  let n=nodes[id=ANTIGOS[id]||id];if(!n)return
- const m=!n.p&&(mode===3||n.original)?modoDe(id):mode
+ const m=!n.p&&(mode===3||n.original)?modoDe(id):n.p===5&&(mode===1&&!n.variacao||mode===3&&!EletroC.T[n.eid].q)?0:mode
  if(prod!==n.p||m!==mode){mode=m;prod=n.p;draw()}
  const de=selected,mesmo=visto===desenhado;visto=desenhado
  selected=id;all('.node.active').forEach(el=>el.classList.remove('active'));$('[data-id="'+id+'"]').classList.add('active')
@@ -173,7 +175,7 @@ $('#less').onclick=()=>scale(.8);$('#more').onclick=()=>scale(1.25)
 $('#fit').onclick=()=>{mi.mexeu();zoom=Math.min((innerWidth-(play?460:40))/W,(innerHeight-160)/H);x=(innerWidth-(play?450:0)-W*zoom)/2;y=(innerHeight-H*zoom)/2;apply()}
 function step(i){if(play)return move(i);let a=list(),j=a.findIndex(n=>n.id===selected);focusNode(a[(j+i+a.length)%a.length].id)}
 $('#left').onclick=()=>step(-1);$('#right').onclick=()=>step(1);$('#slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);document.getAnimations().forEach(a=>a.playbackRate=slow?.4:1)}
-onkeydown=e=>{if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.closest('.live .eco'))$('.live [data-calcula]').click();if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
+onkeydown=e=>{if(e.composedPath()[0]!==e.target&&e.composedPath()[0].matches?.('input,textarea,select,[contenteditable]'))return;if(e.key==='Escape'){closePlay();$('#results').innerHTML='';return}if(e.target.matches('input,select')){if(e.key==='Enter'&&e.target.closest('.live .eco'))$('.live [data-calcula]').click();if(e.key==='Enter'&&e.target.id==='find')$('#results button')?.click();return}
  if(e.key===' '&&play){e.preventDefault();toggle();return}
  let k={ArrowLeft:'left',ArrowRight:'right','+':'more','=':'more','-':'less','0':'fit','/':'find'}[e.key];if(k){e.preventDefault();if(k==='find')$('#find').focus();else $('#'+k).click()}}
 onhashchange=()=>{let id=location.hash.slice(1);id=ANTIGOS[id]||id;if(nodes[id])jump(id)}

@@ -1,0 +1,2062 @@
+{
+ "HomeV04Completa": {
+  "numero": "5.1",
+  "grupo": "Início do Eletroposto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Home completa · base V04 (Seu veículo)"
+ },
+ "HomeServicosSheet": {
+  "numero": "5.1a",
+  "grupo": "Início do Eletroposto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Todos os serviços (ao tocar na grade)",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "HomeAtiva": {
+  "numero": "5.1b",
+  "grupo": "Início do Eletroposto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Home com o carro carregando"
+ },
+ "HomeSemPosto": {
+  "numero": "5.1c",
+  "grupo": "Início do Eletroposto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Estados · Home sem posto perto e sem recargas"
+ },
+ "PropV3Pilula": {
+  "numero": "5.1d",
+  "grupo": "Início do Eletroposto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · entrada · Fechou a folha: a pílula fica na home e abre a folha de novo"
+ },
+ "MapaPostos": {
+  "numero": "5.2",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 1 · postos no mapa"
+ },
+ "MapaLista": {
+  "numero": "5.2a",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 2 · lista (próximos, recentes, favoritos)"
+ },
+ "MapaFiltros": {
+  "numero": "5.2b",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 3 · filtros (sheet)",
+  "folha": true,
+  "sobre": "MapaPostos"
+ },
+ "MapaBusca": {
+  "numero": "5.2c",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa · Buscar endereço ou posto"
+ },
+ "MapaBuscaVazia": {
+  "numero": "5.2d",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa · Busca sem resultado"
+ },
+ "MapaCompativeis": {
+  "numero": "5.2e",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa · Só eletropostos compatíveis com o carro"
+ },
+ "MapaSemLocal": {
+  "numero": "5.2f",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Estados · Mapa sem permissão de localização"
+ },
+ "MapaSemResultado": {
+  "numero": "5.2g",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Estados · Mapa sem resultados na área"
+ },
+ "MapaPosto": {
+  "numero": "5.2h",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 5 · detalhe do posto e carregadores"
+ },
+ "MapaPostoSobre": {
+  "numero": "5.2i",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 5b · sobre o local (aba do posto)"
+ },
+ "MapaCalculadora": {
+  "numero": "5.2j",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 6 · calculadora de valor (sheet)",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "MapaRota": {
+  "numero": "5.2k",
+  "grupo": "Mapa e postos",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Mapa 4 · rota até o posto"
+ },
+ "PropV3Chegou": {
+  "numero": "5.3",
+  "grupo": "Chegar ao posto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 1 · Chegou no posto: folha média que abre sozinha (toque no posto abre os detalhes)",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PropV3DoisPostos": {
+  "numero": "5.3a",
+  "grupo": "Chegar ao posto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · entrada · Perto de dois postos: escolher em qual (folha média)",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "ACaminhoOcupado": {
+  "numero": "5.3b",
+  "grupo": "Chegar ao posto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Chegada · Carregador ocupado no caminho"
+ },
+ "CarregadorEmUso": {
+  "numero": "5.3c",
+  "grupo": "Chegar ao posto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Carregador · Em uso por outra pessoa"
+ },
+ "CarregadorOffline": {
+  "numero": "5.3d",
+  "grupo": "Chegar ao posto",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Carregador · Fora do ar"
+ },
+ "PropV3QR": {
+  "numero": "5.4",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · entrada · Ler o QR do carregador (a lista fica de saída se o QR falhar)"
+ },
+ "PropV3QRPasso": {
+  "numero": "5.4a",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · entrada · QR lido: posto e carregador já vêm, cai direto no valor e pagamento (passo 1 de 2)",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "CodigoDigitar": {
+  "numero": "5.4b",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 6 · Digitar código do carregador"
+ },
+ "CodigoInvalido": {
+  "numero": "5.4c",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 7 · Código não encontrado"
+ },
+ "QrConectores": {
+  "numero": "5.4d",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 1 · Carregador encontrado: escolha o conector"
+ },
+ "QrQualConector": {
+  "numero": "5.4e",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 1b · Qual conector escolher (sheet)",
+  "folha": true,
+  "sobre": "QrConectores"
+ },
+ "QrSemCamera": {
+  "numero": "5.4f",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 2 · Sem acesso à câmera"
+ },
+ "QrInvalido": {
+  "numero": "5.4g",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 3 · Código não reconhecido"
+ },
+ "QrOutraRede": {
+  "numero": "5.4h",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 4 · Carregador de outra rede"
+ },
+ "QrSemInternet": {
+  "numero": "5.4i",
+  "grupo": "Começar pelo QR ou pelo código",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "QR 5 · Sem internet"
+ },
+ "PropV3Carregador": {
+  "numero": "5.5",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 2 · Passo 1 de 3: posto fixo no topo e os carregadores com o conector de cada um",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PropV3Confira": {
+  "numero": "5.5a",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 3 · Passo 2 de 3: valor já preenchido e os cards de energia e de pagamento do fluxo completo",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PropV3Valor": {
+  "numero": "5.5b",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 3a · Editar: folha com o teclado (o modo, os atalhos e \"Usar R$ 75,00\")",
+  "folha": true,
+  "sobre": "PropV3Confira"
+ },
+ "PropV3Modo": {
+  "numero": "5.5c",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 3b · O botão do modo, na folha do valor, abre Como você quer carregar",
+  "folha": true,
+  "sobre": "PropV3Confira"
+ },
+ "PropV3Bateria": {
+  "numero": "5.5d",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 3c · Carregar por % da bateria: a mesma folha com o teclado",
+  "folha": true,
+  "sobre": "PropV3Confira"
+ },
+ "PropV3Pagamento": {
+  "numero": "5.5e",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 3d · Trocar: a folha de forma de pagamento da Proposta 3c (carteira, cartão ou Pix)",
+  "folha": true,
+  "sobre": "PropV3Confira"
+ },
+ "PropV3SaldoInsuf": {
+  "numero": "5.5f",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 3e · Saldo insuficiente: quanto falta, adicionar a diferença ou pagar tudo no cartão",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PropV3PrimeiraVez": {
+  "numero": "5.5g",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · variação · Primeira recarga: passo 2 com valor sugerido e Pix",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PropPixRecarga": {
+  "numero": "5.5h",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta 3d · Pix gerado: a recarga começa sozinha",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PropV3Confirmacao": {
+  "numero": "5.5i",
+  "grupo": "Carregador, valor e pagamento (Proposta V3)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 4 · Passo 3 de 3: Confira e inicie com o posto e o carregador fixos no topo, como no passo 2",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PropV3Conectar": {
+  "numero": "5.6",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 5 · Conecte o cabo: tela cheia, com o posto, o carregador e o cashback da reserva"
+ },
+ "ConectorNaoEncaixa": {
+  "numero": "5.6a",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · O conector não encaixa (sheet)",
+  "folha": true,
+  "sobre": "PropV3Conectar"
+ },
+ "Iniciando": {
+  "numero": "5.6b",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Iniciando: o carregador confirma o carro"
+ },
+ "NaoIniciou": {
+  "numero": "5.6c",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · O carregador não iniciou"
+ },
+ "TempoEsgotadoV2": {
+  "numero": "5.6d",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Tempo para plugar acabou · v2"
+ },
+ "PagCarregando": {
+  "numero": "5.6e",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Pagamento 4 · Carregando"
+ },
+ "CarregandoAC": {
+  "numero": "5.6f",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Carregando em AC (sem % da bateria)"
+ },
+ "CarregandoOffline": {
+  "numero": "5.6g",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Carregando sem internet no celular"
+ },
+ "EncerrarSheet": {
+  "numero": "5.6h",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Encerrar a recarga (sheet)",
+  "folha": true,
+  "sobre": "PagCarregando"
+ },
+ "Notificacoes": {
+  "numero": "5.6i",
+  "grupo": "Durante a recarga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Notificações enquanto você está longe"
+ },
+ "PropV3Concluida": {
+  "numero": "5.7",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta V3 · 6 · Recarga concluída: o que pagou, quanto o cashback cobriu e quanto ganhou (saldo recolhido)"
+ },
+ "ConcluidaLimiteV2": {
+  "numero": "5.7a",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Concluída: limite atingido · v2"
+ },
+ "ConcluidaCheiaV2": {
+  "numero": "5.7b",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Concluída: bateria cheia · v2"
+ },
+ "ConcluidaManualV2": {
+  "numero": "5.7c",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Concluída: encerrada por você · v2"
+ },
+ "PropConcluidaV2": {
+  "numero": "5.7d",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Proposta 5 · Recarga concluída: reservado, cobrado, liberado · v2"
+ },
+ "InterrompidaV2": {
+  "numero": "5.7e",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Interrompida por falha do equipamento · v2"
+ },
+ "CaboDesconectadoV2": {
+  "numero": "5.7f",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Cabo desconectado no meio · v2"
+ },
+ "NaoFuiEu": {
+  "numero": "5.7g",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Cabo desconectado: não fui eu (sheet)",
+  "folha": true,
+  "sobre": "CaboDesconectadoV2"
+ },
+ "AvaliarRecarga": {
+  "numero": "5.7h",
+  "grupo": "Fim da recarga (conjunto v2)",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Recarga · Avaliar a recarga (sheet)",
+  "folha": true,
+  "sobre": "ConcluidaLimiteV2"
+ },
+ "AvisoPostoCheio": {
+  "numero": "5.8",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Posto com todos os carregadores ocupados"
+ },
+ "AvisoBombaSheet": {
+  "numero": "5.8a",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Carregador ocupado: quer ser avisado?",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "AvisoAtivado": {
+  "numero": "5.8b",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Aviso ativado no carregador"
+ },
+ "AvisoPostoSheet": {
+  "numero": "5.8c",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Posto cheio: avisar no primeiro que liberar",
+  "folha": true,
+  "sobre": "AvisoPostoCheio"
+ },
+ "AvisoHome": {
+  "numero": "5.8d",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Home com o aviso em aberto"
+ },
+ "AvisoPushFechado": {
+  "numero": "5.8e",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Push com o app fechado"
+ },
+ "AvisoLiberouApp": {
+  "numero": "5.8f",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Alerta dentro do app quando liberou"
+ },
+ "AvisoHomeLiberou": {
+  "numero": "5.8g",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Home quando o carregador liberou"
+ },
+ "AvisoLiberouPosto": {
+  "numero": "5.8h",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Posto com o carregador que liberou"
+ },
+ "AvisoChegouAntes": {
+  "numero": "5.8i",
+  "grupo": "Aviso de vaga",
+  "dono": "a",
+  "tipo": "principal",
+  "nome": "Aviso de vaga · Alguém conectou antes",
+  "folha": true,
+  "sobre": "AvisoPostoCheio"
+ },
+ "CarteiraHome": {
+  "numero": "5.9",
+  "grupo": "Carteira",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 1 · Minha carteira"
+ },
+ "CarteiraCashback": {
+  "numero": "5.9a",
+  "grupo": "Carteira",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 1b · Cashback",
+  "folha": true,
+  "sobre": "CarteiraHome"
+ },
+ "CarteiraAdicionar": {
+  "numero": "5.9b",
+  "grupo": "Carteira",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 2 · Adicionar saldo"
+ },
+ "CarteiraPix": {
+  "numero": "5.9c",
+  "grupo": "Carteira",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 2b · Pix gerado",
+  "folha": true,
+  "sobre": "CarteiraAdicionar"
+ },
+ "PixAguardando": {
+  "numero": "5.9d",
+  "grupo": "Carteira",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira · Aguardando a confirmação do Pix"
+ },
+ "PixRecebido": {
+  "numero": "5.9e",
+  "grupo": "Carteira",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira · Pix recebido, saldo adicionado"
+ },
+ "CarteiraPagamentos": {
+  "numero": "5.10",
+  "grupo": "Formas de pagamento",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 3 · Formas de pagamento"
+ },
+ "CarteiraNovoCartao": {
+  "numero": "5.10a",
+  "grupo": "Formas de pagamento",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 3b · Adicionar cartão"
+ },
+ "CartaoErro": {
+  "numero": "5.10b",
+  "grupo": "Formas de pagamento",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira · Adicionar cartão com erros"
+ },
+ "CartaoVerificar": {
+  "numero": "5.10c",
+  "grupo": "Formas de pagamento",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira · Banco pede confirmação do cartão"
+ },
+ "CartaoGerenciar": {
+  "numero": "5.10d",
+  "grupo": "Formas de pagamento",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira · Gerenciar um cartão (sheet)",
+  "folha": true,
+  "sobre": "CarteiraPagamentos"
+ },
+ "CartaoRemover": {
+  "numero": "5.10e",
+  "grupo": "Formas de pagamento",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira · Remover cartão (confirmação)",
+  "folha": true,
+  "sobre": "CarteiraPagamentos"
+ },
+ "SaldoZero": {
+  "numero": "5.11",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Carteira sem saldo (ao escolher a carteira)",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PixExpirado": {
+  "numero": "5.11a",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Pix expirado",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "ReservaRecusada": {
+  "numero": "5.11b",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Cartão recusou a reserva ao iniciar"
+ },
+ "CartaoRecusadoV2": {
+  "numero": "5.11c",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Cartão recusado no fim (pendência) · v2"
+ },
+ "HomePendencia": {
+  "numero": "5.11d",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Home com pendência em aberto"
+ },
+ "PendenciaBloqueio": {
+  "numero": "5.11e",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Pendência impede nova recarga (sheet)",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PendenciaPaga": {
+  "numero": "5.11f",
+  "grupo": "Problemas no pagamento e pendências",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Pagamento · Pendência quitada"
+ },
+ "CarteiraRecargas": {
+  "numero": "5.12",
+  "grupo": "Minhas recargas e extrato",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 4 · Minhas recargas"
+ },
+ "DetalheRecarga": {
+  "numero": "5.12a",
+  "grupo": "Minhas recargas e extrato",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Conta · Detalhe da recarga"
+ },
+ "CarteiraExtrato": {
+  "numero": "5.12b",
+  "grupo": "Minhas recargas e extrato",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Carteira 5 · Extrato"
+ },
+ "AjudaComo": {
+  "numero": "5.13",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Como recarregar (passo a passo)"
+ },
+ "AjudaReportar": {
+  "numero": "5.13a",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Reportar um problema"
+ },
+ "ReportEnviado": {
+  "numero": "5.13b",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Relato enviado com protocolo"
+ },
+ "MeusChamados": {
+  "numero": "5.13c",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Meus chamados"
+ },
+ "ChamadoDetalhe": {
+  "numero": "5.13d",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Chamado resolvido com estorno"
+ },
+ "Contestar": {
+  "numero": "5.13e",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Contestar a cobrança"
+ },
+ "ChatSuporte": {
+  "numero": "5.13f",
+  "grupo": "Ajuda, relatos e contestação",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Ajuda · Chat com o atendimento"
+ },
+ "AtivarEnergia": {
+  "numero": "5.14",
+  "grupo": "Desconto na conta de luz",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Recarga grátis · Ativar desconto na conta de luz"
+ },
+ "EnergiaFoto": {
+  "numero": "5.14a",
+  "grupo": "Desconto na conta de luz",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Recarga grátis · Enviar foto da conta de luz"
+ },
+ "EnergiaAnalise": {
+  "numero": "5.14b",
+  "grupo": "Desconto na conta de luz",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Recarga grátis · Conta de luz em análise"
+ },
+ "EnergiaNaoElegivel": {
+  "numero": "5.14c",
+  "grupo": "Desconto na conta de luz",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Recarga grátis · Conta de luz não elegível"
+ },
+ "CashbackOk": {
+  "numero": "5.14d",
+  "grupo": "Desconto na conta de luz",
+  "dono": "b",
+  "tipo": "principal",
+  "nome": "Recarga grátis · Cashback concedido"
+ },
+ "BoasVindas1": {
+  "numero": "5.15",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Primeiro acesso 1 · Cadastre seu carro"
+ },
+ "BoasVindas2": {
+  "numero": "5.15a",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Primeiro acesso 2 · Pague com Pix"
+ },
+ "BoasVindas3": {
+  "numero": "5.15b",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Primeiro acesso 3 · Carregador livre por perto"
+ },
+ "PermLocal": {
+  "numero": "5.15c",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Primeiro acesso 4 · Permissão de localização"
+ },
+ "PermNotificacoes": {
+  "numero": "5.15d",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Primeiro acesso 5 · Permissão de notificações"
+ },
+ "HomeSemVeiculo": {
+  "numero": "5.15e",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Home sem veículo cadastrado"
+ },
+ "VeiculoOk": {
+  "numero": "5.15f",
+  "grupo": "Primeiro acesso",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Primeiro acesso 6 · Veículo cadastrado"
+ },
+ "VeiculosLista": {
+  "numero": "5.16",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Meus veículos (lista)"
+ },
+ "VeiculosListaVazia": {
+  "numero": "5.16a",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Meus veículos · nenhum cadastrado"
+ },
+ "VeiculoNovoVazio": {
+  "numero": "5.16b",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Novo veículo · vazio"
+ },
+ "VeiculoEscolherModelo": {
+  "numero": "5.16c",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Novo veículo · escolher modelo",
+  "folha": true,
+  "sobre": "VeiculoNovoVazio"
+ },
+ "VeiculoNovoPreenchido": {
+  "numero": "5.16d",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Novo veículo · preenchido (definitivo)"
+ },
+ "VeiculoFichaSheet": {
+  "numero": "5.16e",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Novo veículo · dados de recarga (sheet do botão ⓘ)",
+  "folha": true,
+  "sobre": "VeiculoNovoPreenchido"
+ },
+ "VeiculoDetalhe": {
+  "numero": "5.16f",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Veículos · Editar veículo"
+ },
+ "VeiculoRemover": {
+  "numero": "5.16g",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Veículos · Remover veículo (confirmação)",
+  "folha": true,
+  "sobre": "VeiculosLista"
+ },
+ "VeiculoNaoAchei": {
+  "numero": "5.16h",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Veículos · Meu carro não está na lista"
+ },
+ "VeiculoPlacaRepetida": {
+  "numero": "5.16i",
+  "grupo": "Veículos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Veículos · Placa já cadastrada em outra conta"
+ },
+ "HomeSemFoto": {
+  "numero": "5.17",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Home com \"Reportar falta de imagem\""
+ },
+ "SemFotoReportarSheet": {
+  "numero": "5.17a",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Reportar falta de imagem (sheet)",
+  "folha": true,
+  "sobre": "HomeSemFoto"
+ },
+ "HomeSemFotoReportada": {
+  "numero": "5.17b",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Home depois de reportar"
+ },
+ "VeiculoNovoSemFoto": {
+  "numero": "5.17c",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Novo veículo com a silhueta"
+ },
+ "VeiculoOkSemFoto": {
+  "numero": "5.17d",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Veículo cadastrado"
+ },
+ "VeiculosListaSemFoto": {
+  "numero": "5.17e",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Meus veículos"
+ },
+ "HomeAtivaSemFoto": {
+  "numero": "5.17f",
+  "grupo": "Carro sem foto",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sem foto · Home com o carro carregando"
+ },
+ "Configuracoes": {
+  "numero": "5.18",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Configurações"
+ },
+ "PerfilEditar": {
+  "numero": "5.18a",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Meus dados"
+ },
+ "CentralNotificacoes": {
+  "numero": "5.18b",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Central de notificações"
+ },
+ "PrefNotificacoes": {
+  "numero": "5.18c",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Preferências de notificação"
+ },
+ "Termos": {
+  "numero": "5.18d",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Termos e privacidade"
+ },
+ "SairConta": {
+  "numero": "5.18e",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Sair da conta (confirmação)",
+  "folha": true,
+  "sobre": "Configuracoes"
+ },
+ "SessaoExpirada": {
+  "numero": "5.18f",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Sessão expirada (sheet)",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "SenhaRedefinida": {
+  "numero": "5.18g",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Login · Senha nova criada (esqueci a senha)"
+ },
+ "LoginPrepararAparelho": {
+  "numero": "5.18h",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Login · Aparelho novo: vamos preparar"
+ },
+ "EncerrarConta": {
+  "numero": "5.18i",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Encerrar conta"
+ },
+ "ContaEncerrada": {
+  "numero": "5.18j",
+  "grupo": "Perfil, avisos e segurança",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Conta encerrada"
+ },
+ "Ofertas": {
+  "numero": "5.19",
+  "grupo": "Vantagens, resumo e meus pontos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Recarga grátis · Ofertas de cashback"
+ },
+ "Indicar": {
+  "numero": "5.19a",
+  "grupo": "Vantagens, resumo e meus pontos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Indicar amigos"
+ },
+ "MeuResumo": {
+  "numero": "5.19b",
+  "grupo": "Vantagens, resumo e meus pontos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Meu resumo: economia vs. gasolina"
+ },
+ "MeusPontos": {
+  "numero": "5.19c",
+  "grupo": "Vantagens, resumo e meus pontos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Meus pontos (carregadores particulares)"
+ },
+ "AdicionarPonto": {
+  "numero": "5.19d",
+  "grupo": "Vantagens, resumo e meus pontos",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Conta · Adicionar ponto particular"
+ },
+ "RecargasVazio": {
+  "numero": "5.20",
+  "grupo": "Telas ainda vazias",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Vazio · Minhas recargas"
+ },
+ "ExtratoVazio": {
+  "numero": "5.20a",
+  "grupo": "Telas ainda vazias",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Vazio · Extrato do mês"
+ },
+ "FavoritosVazio": {
+  "numero": "5.20b",
+  "grupo": "Telas ainda vazias",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Vazio · Postos favoritos"
+ },
+ "PontosVazio": {
+  "numero": "5.20c",
+  "grupo": "Telas ainda vazias",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Vazio · Meus pontos"
+ },
+ "NotificacoesVazio": {
+  "numero": "5.20d",
+  "grupo": "Telas ainda vazias",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Vazio · Notificações"
+ },
+ "Carregando": {
+  "numero": "5.21",
+  "grupo": "Sistema",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Estados · Carregando a home (esqueleto)"
+ },
+ "ErroRede": {
+  "numero": "5.21a",
+  "grupo": "Sistema",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Estados · Sem conexão (padrão das telas)"
+ },
+ "AtualizarApp": {
+  "numero": "5.21b",
+  "grupo": "Sistema",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sistema · Atualização obrigatória"
+ },
+ "Manutencao": {
+  "numero": "5.21c",
+  "grupo": "Sistema",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Sistema · Em manutenção"
+ },
+ "SeguroInicio": {
+  "numero": "5.22",
+  "grupo": "Seguro do carro elétrico",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Seguro auto · O seguro do seu elétrico"
+ },
+ "SeguroDados": {
+  "numero": "5.22a",
+  "grupo": "Seguro do carro elétrico",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Seguro auto · Dados para a cotação"
+ },
+ "SeguroCotacoes": {
+  "numero": "5.22b",
+  "grupo": "Seguro do carro elétrico",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Seguro auto · Três cotações para comparar"
+ },
+ "SeguroPlano": {
+  "numero": "5.22c",
+  "grupo": "Seguro do carro elétrico",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Seguro auto · Detalhes do plano Completo"
+ },
+ "SeguroContratar": {
+  "numero": "5.22d",
+  "grupo": "Seguro do carro elétrico",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Seguro auto · Confira e contrate"
+ },
+ "SeguroContratado": {
+  "numero": "5.22e",
+  "grupo": "Seguro do carro elétrico",
+  "dono": "c",
+  "tipo": "principal",
+  "nome": "Seguro auto · Contratado"
+ },
+ "HomeV09Completa": {
+  "numero": "5.30",
+  "grupo": "Variações: início",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Home completa · base V09 (Cartão do veículo)"
+ },
+ "HomeV10Vitrine": {
+  "numero": "5.30a",
+  "grupo": "Variações: início",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Home completa · base V10 (cartão estilo vitrine)"
+ },
+ "PropAtalhoHome": {
+  "numero": "5.30b",
+  "grupo": "Variações: início",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 1 · Recarregar de novo (card da home)"
+ },
+ "PropBenchmark": {
+  "numero": "5.30c",
+  "grupo": "Variações: início",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta · benchmark de pagamento com fontes",
+  "documento": true
+ },
+ "CardProx1Mapa": {
+  "numero": "5.31",
+  "grupo": "Variações: Mais próximo de você",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Mais próximo · 1 mapa em destaque"
+ },
+ "CardProx2Painel": {
+  "numero": "5.31a",
+  "grupo": "Variações: Mais próximo de você",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Mais próximo · 2 mapa de fundo"
+ },
+ "CardProx3Conectores": {
+  "numero": "5.31b",
+  "grupo": "Variações: Mais próximo de você",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Mais próximo · 3 conectores livres"
+ },
+ "CardProx4Ticket": {
+  "numero": "5.31c",
+  "grupo": "Variações: Mais próximo de você",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Mais próximo · 4 ticket"
+ },
+ "CardProx5Carrossel": {
+  "numero": "5.31d",
+  "grupo": "Variações: Mais próximo de você",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Mais próximo · 5 carrossel de estações"
+ },
+ "CardProx6Rota": {
+  "numero": "5.31e",
+  "grupo": "Variações: Mais próximo de você",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Mais próximo · 6 linha de rota"
+ },
+ "Bombas1Radio": {
+  "numero": "5.32",
+  "grupo": "Variações: lista de carregadores",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Carregadores · 1 cartões com seleção"
+ },
+ "Bombas2Grade": {
+  "numero": "5.32a",
+  "grupo": "Variações: lista de carregadores",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Carregadores · 2 grade de blocos"
+ },
+ "Bombas3Escolher": {
+  "numero": "5.32b",
+  "grupo": "Variações: lista de carregadores",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Carregadores · 3 por tipo com botão"
+ },
+ "Bombas4Carrossel": {
+  "numero": "5.32c",
+  "grupo": "Variações: lista de carregadores",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Carregadores · 4 carrossel"
+ },
+ "Bombas5Expansivel": {
+  "numero": "5.32d",
+  "grupo": "Variações: lista de carregadores",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Carregadores · 5 lista expansível"
+ },
+ "BombaConectorLista": {
+  "numero": "5.33",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · Proposta 1 · tudo à vista, agrupado por bomba: um toque no cabo escolhe os dois",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaConector9Aberto": {
+  "numero": "5.33a",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · Proposta 9 · 2 de 2: a bomba aberta, da rápida para a que não encaixa",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaConector6V3": {
+  "numero": "5.33b",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · Proposta 6 v3 · planta com carros maiores: a sombra na vaga livre e o seu carro verde na escolhida",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaConector9Agrupada": {
+  "numero": "5.33c",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · Proposta 9 v2 · variação: os cabos numa lista agrupada dentro da bomba",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaConector9BordasLista": {
+  "numero": "5.33d",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · Proposta 9 v2 · variação A2: colada nas bordas, com a lista da 5 v3 (painel cinza e ícones brancos)",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaConector6PlantaCartoes": {
+  "numero": "5.33e",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · Planta A · variação 1: cada vaga é um card que se aperta; as cheias ficam rentes ao chão",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaConectorPlantaJunta": {
+  "numero": "5.33f",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e conector · planta 1 + 2: canteiro no meio e a sua vaga verde, altura baixa, só \"Bomba 01\" e a vaga livre branca",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaEtiquetaCardsSuave": {
+  "numero": "5.33g",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e vaga · etiquetas · 1 com a sua vaga em verde suave",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "BombaEtiquetaBalaoSuave": {
+  "numero": "5.33h",
+  "grupo": "Variações: bomba e conector",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Bomba e vaga · etiquetas · 3 com a sua vaga em verde suave",
+  "folha": true,
+  "sobre": "HomeV04Completa"
+ },
+ "PagQuanto": {
+  "numero": "5.34",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 1 · Quanto carregar"
+ },
+ "PagModoSheet": {
+  "numero": "5.34a",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 1a · Como definir a recarga (sheet)",
+  "folha": true,
+  "sobre": "PagQuanto"
+ },
+ "PagMetodoSheet": {
+  "numero": "5.34b",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 1b · Forma de pagamento (sheet do Trocar)",
+  "folha": true,
+  "sobre": "PagQuanto"
+ },
+ "PagPixSheet": {
+  "numero": "5.34c",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 1c · Adicionar saldo: quanto (sheet)",
+  "folha": true,
+  "sobre": "PagQuanto"
+ },
+ "PagPixCodigo": {
+  "numero": "5.34d",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 1d · Pix gerado: QR code e copia e cola (sheet)",
+  "folha": true,
+  "sobre": "PagQuanto"
+ },
+ "PagConfirmar": {
+  "numero": "5.34e",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 2 · Confira e inicie"
+ },
+ "PagLiberado": {
+  "numero": "5.34f",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 3 · Carregador liberado"
+ },
+ "PagConectarTimer3Rodape": {
+  "numero": "5.34g",
+  "grupo": "Variações: pagamento anterior",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Pagamento 3b · timer 3 cartão no rodapé"
+ },
+ "PropQR": {
+  "numero": "5.35",
+  "grupo": "Variações: propostas 2 a 4",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 2 · Ler o QR do carregador"
+ },
+ "PropConfira": {
+  "numero": "5.35a",
+  "grupo": "Variações: propostas 2 a 4",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 3 · Pagamento: escolha como e quanto carregar",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PropModo": {
+  "numero": "5.35b",
+  "grupo": "Variações: propostas 2 a 4",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 3e · Como carregar (abre pelo botão do valor)",
+  "folha": true,
+  "sobre": "PropConfira"
+ },
+ "PropSaldoInsuf": {
+  "numero": "5.35c",
+  "grupo": "Variações: propostas 2 a 4",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 3b · Mesma sheet quando o saldo não cobre",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PropPrimeiraVez": {
+  "numero": "5.35d",
+  "grupo": "Variações: propostas 2 a 4",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 3c · Só na primeira recarga: como pagar",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PropConectar": {
+  "numero": "5.35e",
+  "grupo": "Variações: propostas 2 a 4",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 4 · Conecte o cabo (une Liberado e Conecte)"
+ },
+ "Chegou": {
+  "numero": "5.36",
+  "grupo": "Variações: chegada",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Chegada · Você chegou ao posto",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "PostoLotado": {
+  "numero": "5.36a",
+  "grupo": "Variações: chegada",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Chegada · Posto lotado: avisar quando liberar",
+  "folha": true,
+  "sobre": "MapaPosto"
+ },
+ "ConcluidaLimite": {
+  "numero": "5.37",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Concluída: limite atingido"
+ },
+ "ConcluidaCheia": {
+  "numero": "5.37a",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Concluída: bateria cheia"
+ },
+ "ConcluidaManual": {
+  "numero": "5.37b",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Concluída: encerrada por você"
+ },
+ "TempoEsgotado": {
+  "numero": "5.37c",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Tempo para plugar acabou"
+ },
+ "Interrompida": {
+  "numero": "5.37d",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Interrompida por falha do equipamento"
+ },
+ "CaboDesconectado": {
+  "numero": "5.37e",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Cabo desconectado no meio"
+ },
+ "PropConcluida": {
+  "numero": "5.37f",
+  "grupo": "Variações: fim da recarga v1",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Proposta 5 · Recarga concluída: reservado, cobrado, liberado"
+ },
+ "ConcluidaLimiteV3": {
+  "numero": "5.38",
+  "grupo": "Variações: fim da recarga v3",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Concluída: limite atingido · v3"
+ },
+ "CaboDesconectadoV3": {
+  "numero": "5.38a",
+  "grupo": "Variações: fim da recarga v3",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Cabo desconectado no meio · v3"
+ },
+ "InterrompidaV3": {
+  "numero": "5.38b",
+  "grupo": "Variações: fim da recarga v3",
+  "dono": "a",
+  "tipo": "variacao",
+  "nome": "Recarga · Interrompida por falha do equipamento · v3"
+ },
+ "CartaoRecusado": {
+  "numero": "5.39",
+  "grupo": "Variações: cartão recusado v1",
+  "dono": "b",
+  "tipo": "variacao",
+  "nome": "Pagamento · Cartão recusado no fim (pendência)"
+ },
+ "BannerP1": {
+  "numero": "5.40",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 1 · Cor profunda + objeto 3D"
+ },
+ "BannerP2": {
+  "numero": "5.40a",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 2 · Branco + objeto escultural"
+ },
+ "BannerP3": {
+  "numero": "5.40b",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 3 · Ticket que sai do card"
+ },
+ "BannerP4": {
+  "numero": "5.40c",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 4 · Cofre esmeralda"
+ },
+ "BannerP5": {
+  "numero": "5.40d",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 5 · Argila verde-lima"
+ },
+ "BannerP8": {
+  "numero": "5.40e",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 8 · Faixa compacta"
+ },
+ "BannerP9": {
+  "numero": "5.40f",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 9 · Cards verticais"
+ },
+ "BannerP10": {
+  "numero": "5.40g",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 10 · Carteira com cartão"
+ },
+ "BannerP11": {
+  "numero": "5.40h",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 11 · Missão em 3 passos"
+ },
+ "BannerP12": {
+  "numero": "5.40i",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 12 · Etiqueta pendurada"
+ },
+ "BannerP8V2": {
+  "numero": "5.40j",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 8 · v2 · Faixa compacta com 3 ofertas"
+ },
+ "BannerP8V3": {
+  "numero": "5.40k",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 8 · v3 · Títulos com desconto"
+ },
+ "BannerP8V4": {
+  "numero": "5.40l",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 8 · v4 · Títulos com ganhe"
+ },
+ "BannerP1V2": {
+  "numero": "5.40m",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 1 · v2 · Cor profunda + objeto 3D"
+ },
+ "BannerP13": {
+  "numero": "5.40n",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 13 · Objeto que salta do card"
+ },
+ "BannerP14": {
+  "numero": "5.40o",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 14 · Missão centralizada"
+ },
+ "BannerP15": {
+  "numero": "5.40p",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 15 · Título gigante em carrossel"
+ },
+ "BannerP16": {
+  "numero": "5.40q",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 16 · Personagem no pódio"
+ },
+ "BannerP17": {
+  "numero": "5.40r",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 17 · Formas e marca-texto"
+ },
+ "BannerP18": {
+  "numero": "5.40s",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 18 · Cápsulas geométricas"
+ },
+ "BannerP19": {
+  "numero": "5.40t",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 19 · Promoção com celular"
+ },
+ "BannerP20": {
+  "numero": "5.40u",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 20 · Número gigante no escuro"
+ },
+ "BannerP21": {
+  "numero": "5.40v",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 21 · Aba e objetos por baixo"
+ },
+ "BannerP22": {
+  "numero": "5.40w",
+  "grupo": "Variações: banners",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Banners · Proposta 22 · Celular com a conta"
+ },
+ "HomeVerdeTesla": {
+  "numero": "5.41",
+  "grupo": "Variações: carro verde",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Carro verde · Home com o Tesla Model S Plaid"
+ },
+ "HomeVerdeGwm": {
+  "numero": "5.41a",
+  "grupo": "Variações: carro verde",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Carro verde · Home com o GWM WEY 07"
+ },
+ "CarregandoVerdeTesla": {
+  "numero": "5.41b",
+  "grupo": "Variações: carro verde",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Carro verde · Carregando o Tesla Model S Plaid"
+ },
+ "CarregandoVerdeGwm": {
+  "numero": "5.41c",
+  "grupo": "Variações: carro verde",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Carro verde · Carregando o GWM WEY 07"
+ },
+ "CarregandoVerdeTeslaV2": {
+  "numero": "5.41d",
+  "grupo": "Variações: carro verde",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Carro verde · Carregando o Tesla Model S Plaid · V2 bateria vazia com o tracejado final"
+ },
+ "CarregandoVerdeGwmV2": {
+  "numero": "5.41e",
+  "grupo": "Variações: carro verde",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Carro verde · Carregando o GWM WEY 07 · V2 bateria vazia com o tracejado final"
+ },
+ "HomeSemFotoAuto": {
+  "numero": "5.42",
+  "grupo": "Variações: foto pedida sozinha",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Sem foto · Home com reporte automático"
+ },
+ "SemFotoAutoSheet": {
+  "numero": "5.42a",
+  "grupo": "Variações: foto pedida sozinha",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Sem foto · Reporte automático (sheet)",
+  "folha": true,
+  "sobre": "HomeSemFotoAuto"
+ },
+ "VeiculoNovoPreenchidoVitrine": {
+  "numero": "5.43",
+  "grupo": "Variações: novo veículo e lembrete do bônus",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Novo veículo · preenchido (estilo vitrine)"
+ },
+ "BonusLembreteVariacoes": {
+  "numero": "5.43a",
+  "grupo": "Variações: novo veículo e lembrete do bônus",
+  "dono": "c",
+  "tipo": "variacao",
+  "nome": "Bônus de recarga · Lembrete na home · 8 variações no mesmo frame"
+ },
+ "LoginSplash": {
+  "numero": "0.7",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Abrir com biometria",
+  "existe": "0.7"
+ },
+ "LoginDigital": {
+  "numero": "0.1b",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Biometria cancelada: digital ou senha",
+  "existe": "0.1b"
+ },
+ "LoginSenha": {
+  "numero": "0.7c",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Senha de 6 dígitos",
+  "existe": "0.7c"
+ },
+ "LoginSenhaErro": {
+  "numero": "0.2e",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Senha incorreta",
+  "existe": "0.2e"
+ },
+ "LoginBloqueado": {
+  "numero": "0.2f",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Acesso pausado por tentativas",
+  "existe": "0.2f"
+ },
+ "LoginIdentificar": {
+  "numero": "0.2",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Digite seu CPF, e-mail ou celular",
+  "existe": "0.2"
+ },
+ "LoginCanal": {
+  "numero": "0.3",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Para onde enviamos o código",
+  "existe": "0.3"
+ },
+ "LoginCodigo": {
+  "numero": "0.4",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Código de 6 dígitos",
+  "existe": "0.4"
+ },
+ "LoginCodigoErro": {
+  "numero": "0.4",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Código incorreto",
+  "existe": "0.4"
+ },
+ "LoginCriarSenha": {
+  "numero": "0.5",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Crie sua senha de 6 dígitos",
+  "existe": "0.5"
+ },
+ "LoginBiometria": {
+  "numero": "0.7e",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Ativar biometria neste aparelho",
+  "existe": "0.7e"
+ },
+ "LoginQualEmail": {
+  "numero": "0.2b",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Qual desses e-mails é seu",
+  "existe": "0.2b"
+ },
+ "LoginNovoEmail": {
+  "numero": "0.2c",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Cadastre o e-mail que é seu",
+  "existe": "0.2c"
+ },
+ "LoginCriarConta": {
+  "numero": "0.13",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Ainda não é cliente: criar conta",
+  "existe": "0.13"
+ },
+ "LoginNovoAparelho": {
+  "numero": "0.2d",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Aparelho novo: senha",
+  "existe": "0.2d"
+ },
+ "LoginBiometriaOff": {
+  "numero": "0.7f",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Biometria desativada pelo sistema",
+  "existe": "0.7f"
+ },
+ "LoginGoogleConta": {
+  "numero": "0.8",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Google: escolher a conta",
+  "existe": "0.8"
+ },
+ "LoginGoogleCpf": {
+  "numero": "0.8b",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Google: falta só o CPF",
+  "existe": "0.8b"
+ },
+ "LoginGoogleCompletar": {
+  "numero": "0.13",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Google: complete seu cadastro",
+  "existe": "0.13"
+ },
+ "LoginGoogleVincular": {
+  "numero": "0.8c",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Google: já existe conta com esse e-mail",
+  "existe": "0.8c"
+ },
+ "LoginAjuda": {
+  "numero": "0.10",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Ajuda de segurança",
+  "existe": "0.10"
+ },
+ "LoginIdentidade": {
+  "numero": "0.10c",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Confirmar a identidade de outro jeito",
+  "existe": "0.10c"
+ },
+ "LoginBloquearPagamentos": {
+  "numero": "0.10a",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Bloquear pagamentos da conta",
+  "existe": "0.10a"
+ },
+ "LoginBloqueioOk": {
+  "numero": "0.10b",
+  "grupo": "Login: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Login · Pagamentos bloqueados",
+  "existe": "0.10b"
+ },
+ "BonusListaIlustrada": {
+  "numero": "0.6i",
+  "grupo": "Bônus: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Bônus de recarga · Lista ilustrada (escolhida) · sheet ao chegar na home",
+  "folha": true,
+  "sobre": "BonusHomeLembreteV3",
+  "existe": "0.6i"
+ },
+ "BonusHomeLembreteV3": {
+  "numero": "0.6j",
+  "grupo": "Bônus: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Bônus de recarga · Home depois de fechar v3 · lembrete com barra para encher (escolhido)",
+  "existe": "0.6j"
+ },
+ "BonusListaIlustradaAnalise": {
+  "numero": "0.6k",
+  "grupo": "Bônus: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Bônus de recarga · Lista ilustrada · conta de luz em análise",
+  "folha": true,
+  "sobre": "BonusHomeLembreteV3",
+  "existe": "0.6k"
+ },
+ "BonusListaIlustradaAtivo": {
+  "numero": "0.6l",
+  "grupo": "Bônus: já existe no fluxo 0",
+  "dono": "c",
+  "tipo": "ja-existe",
+  "nome": "Bônus de recarga · Lista ilustrada · conta de luz ativada e portabilidade em análise",
+  "folha": true,
+  "sobre": "BonusHomeLembreteV3",
+  "existe": "0.6l"
+ }
+}

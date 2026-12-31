@@ -122,7 +122,8 @@ function todas(st){
 // ---------- telas ----------
 // código de exemplo: não é de banco nenhum e não paga nada
 const codigo={Pix:c=>'00020126IGREEN0000005204000053039865406'+(c/100).toFixed(2)+'5802BR6009SAO PAULO6304IGRN',Boleto:c=>'00000.00000 12345.678901 23456.789012 3 0000'+String(c).padStart(10,'0')}
-const caixa=(t,c)=>paper(h3(t)+`<p class="cs-codigo">${c}</p><button type="button" class="cs-bt sec" data-aviso="Código copiado">Copiar código</button>`)
+const caixa=(t,c)=>paper(h3(t)+`<p class="cs-codigo">${c}</p>`)
+const copiar='<button type="button" class="action" data-aviso="Código copiado">Copiar código</button>'
 const valor=f=>`<div class="cs-total">${din(f.total)}</div>`
 const cartao=st=>CARTOES[+st.cartao||0]
 const TELAS={
@@ -142,7 +143,7 @@ const TELAS={
    +dupla(...(f.sit==='boleto'?[bt('Pagar com Pix','fpix',st,f,'sec'),bt('Cartão','fcartao',st,f,'sec')]:f.sit==='banco'?[bt('Pagar com Pix','fpix',st,f,'sec'),bt('Boleto','fboleto',st,f,'sec')]:[bt(f.dias?'2ª via do boleto':'Boleto','fboleto',st,f,'sec'),bt('Cartão','fcartao',st,f,'sec')]))
    +(['banco'].includes(f.sit)?'':acao('Já paguei esta conta','fconfere',st,f,false))]},
  fpix:(st,f)=>[titulo('Pague com Pix',Maiuscula(daConta(f)))+valor(f)+(f.dias?`<p class="fat-obs">Valor de hoje, com multa e juros.</p>`:'')+selo('Aguardando pagamento','O código vale até hoje, 23:59')+caixa('Pix copia e cola',codigo.Pix(f.total))+p('Copie o código e pague no app do seu banco. A conta muda para paga quando o Pix cair.'),
-  acao('Voltar ao início','casa',st)+acao('Já paguei','fconfere',st,f,false)+acao('Pagar de outra forma','fdetalhe',st,f,false)],
+  copiar+acao('Já paguei','fconfere',st,f,false)+acao('Pagar de outra forma','fdetalhe',st,f,false)+acao('Voltar ao início','casa',st,null,false)],
  fpixfim(st,f){const era=f.dias?f.v+f.multa+encargos(f.v,f.dias-1).juros:f.total
   return ['<div class="center">'+carimbo(false)+titulo('Este código Pix venceu','Ele valia até ontem, 05/10, às 23:59.')+'</div>'
   +paper(h3('Ainda não pagou?')+p(`Nada foi cobrado. Gere outro código com o valor de hoje.`)+linhas([Maiuscula(daConta(f)),din(f.total),'fat-total'])+(era!==f.total?p(`Ontem eram ${din(era)}. Os juros contam por dia.`):'')+bt('Gerar outro código','fpix',st,f))
@@ -153,7 +154,7 @@ const TELAS={
   acao('Voltar ao início','casa',st)+acao('Ainda não paguei','fdetalhe',st,f,false,'data-fdesfaz')],
  fboleto:(st,f)=>[titulo(f.dias?'Segunda via do boleto':'Boleto gerado',Maiuscula(daConta(f)))+valor(f)+(f.dias?`<p class="fat-obs">${din(f.v)} da conta, ${din(f.multa)} de multa e ${din(f.juros)} de juros.</p>`:'')
   +selo('Aguardando pagamento',f.dias?'Pague até 09/10. Até lá, o valor não muda':`Vence em ${f.vence}`)+caixa('Código do boleto',codigo.Boleto(f.total))+(f.dias?nota('Use só este boleto','O boleto antigo está sem a multa e os juros.'):'')+p('O banco pode levar até 3 dias úteis para confirmar. Para confirmar na hora, use o Pix.'),
-  acao('Já paguei o boleto','fcompensa',st,f)+acao('Voltar ao início','casa',st,null,false)+acao('Pagar de outra forma','fdetalhe',st,f,false)],
+  copiar+acao('Já paguei o boleto','fcompensa',st,f,false)+acao('Pagar de outra forma','fdetalhe',st,f,false)+acao('Voltar ao início','casa',st,null,false)],
  fcompensa:(st,f)=>[titulo('Boleto pago, aguardando o banco','Você não precisa pagar de novo.')+valor(f)+passos([['Boleto gerado',Maiuscula(daConta(f))],['Você avisou que pagou','Hoje, 14:32'],['O banco confirma','Em até 3 dias úteis'],['Conta paga','O comprovante fica na Carteira']],2)+nota('Agendou para outro dia?','O prazo conta a partir do dia do pagamento.'),
   acao('Voltar ao início','casa',st)+acao('Ainda não paguei','fboleto',st,f,false,'data-fdesfaz')],
  fcartao:(st,f)=>[titulo('Pagar com cartão',Maiuscula(daConta(f)))+valor(f)+(f.sit==='recusado'?selo('Escolha outro cartão','Nada foi cobrado na primeira tentativa.','aviso'):'')

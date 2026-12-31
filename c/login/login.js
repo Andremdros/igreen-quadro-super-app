@@ -1305,7 +1305,7 @@ const cabEletro = html => {
 };
 const ligaEletro = el => {
   if (!aoEntrar) return;
-  const n = x => x.textContent.replace(/\s+/g, ' ').trim(), vai4 = destino => aoEntrar({ cliente: !naoCliente(), primeira: novato(), carro: true, interesse: S.interesse || '', nome: naoCliente() ? S.cad.nome.trim() : '', titulo: '', texto: '', destino });
+  const n = x => x.textContent.replace(/\s+/g, ' ').trim(), vai4 = destino => aoEntrar({ cliente: !naoCliente(), primeira: novato(), carro: true, interesse: S.interesse || '', nome: naoCliente() ? S.cad.nome.trim() : '', titulo: '', texto: '', destino, placa: S.placa || '' });
   const R = [[/^@Voltar$/, null], [/^@Central de ajuda/, '1.3c'], [/^@Trocar veículo/, 'veiculos'], [/^@Ver todos os serviços|^Ver todos$/, 'lista'], [/^@Traçar rota/, 'rota'], [/^Adicionar$/, 'addsaldo'], [/^Mapa$/, 'mapa'], [/^QR Code$/, 'qr'], [/^Recargas$/, 'recargas'], [/^Saldo$|^Saldo e pagamentos/, 'faturas'], [/^Veículos$/, 'veiculos'], [/^Carregar aqui$/, 'carregador'], [/^Como recarregar/, 'comorec'], [/^Reportar um problema/, '1.3c']];
   $('.home-eletro', el).addEventListener('click', e => {
     const b = e.target.closest('button, a'); if (!b || b.closest('.mapa-vazio, .bonus-lembrete')) return;
@@ -2059,7 +2059,7 @@ const atualizaSim = () => {
 var aoEntrar = null, aoTocar = null, deCasa = null, acoesAgora = [];
 const novato = () => !S.jaTinha && (['conta', 'livre'].includes(S.fluxoSenha) || ['sem-acesso', 'varios-emails'].includes(perfil(S.cpf)));
 const naoCliente = () => S.homeAlvo === 'eletroposto' || ['conta', 'livre'].includes(S.fluxoSenha);
-const chegaNaHome = (titulo = '', texto = '') => aoEntrar({ cliente: !naoCliente(), primeira: novato(), carro: S.homeAlvo === 'eletroposto' || S.interesse === 'carro', interesse: S.interesse || '', valor: S.valor || '', nome: naoCliente() ? S.cad.nome.trim() : '', titulo, texto });
+const chegaNaHome = (titulo = '', texto = '') => aoEntrar({ cliente: !naoCliente(), primeira: novato(), carro: S.homeAlvo === 'eletroposto' || S.interesse === 'carro', interesse: S.interesse || '', valor: S.valor || '', nome: naoCliente() ? S.cad.nome.trim() : '', titulo, texto, placa: S.placa || '' });
 
 // passos que no original são só um botão "Simular" e aqui também são telas do quadro
 const passosDe = id => CENARIOS.find(c => c.id === id).passos;

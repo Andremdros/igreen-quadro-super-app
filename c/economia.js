@@ -27,12 +27,12 @@ const primeiro=st=>{const e=conta(st);return e.total?cartao(st,e):!st.s.length&&
 // ---------- grade: três por linha. Com 2, 4 ou 5 itens a última linha se divide por igual ----------
 function grade(st,sel){
  const l=SERVICOS.filter(k=>st.s.includes(k)),tem=saldoPay(st)!=null,venc=Faturas.vencidas(st)
- const ponto=k=>venc.some(f=>f.k===k)?'conta vencida':k==='luz'&&!st.paga&&!Faturas.CONFIRMA.includes(Faturas.situacao(st,'luz-10'))?'conta a vencer':''
+ const ponto=k=>venc.some(f=>f.k===k)?'conta vencida':k==='luz'&&!st.paga&&!Faturas.CONFIRMA.includes(Faturas.situacao(st,'luz-10'))?'conta a vencer':k==='rec'&&pendRec(st)?'pagamento pendente':''
  return `<div class="eco-grade n${l.length+1}" role="group" aria-label="Seus serviços">${l.map(k=>{const p=ponto(k);return `<button type="button" data-aba="${k}" aria-pressed="${k===sel}"${p?` aria-label="${nomeServ[k]}, ${p}"`:''}>${img(PIC[k],'')}<span>${nomeServ[k]}</span>${p?'<i aria-hidden="true"></i>':''}</button>`}).join('')}<button type="button" class="eco-pay" data-to="${alvo(tem||st.payAnalise?'faturas':'abrirpay',st)}"><img src="pay.webp" alt=""><span>iGreen Pay<small>Pix e cartão</small></span></button></div>`
 }
 // ---------- telas ----------
 const linhas=e=>rows(...e.partes.map(([k,v])=>[LINHA[k],reais(v)]),...(e.cashback?[['Cashback',reais(e.cashback)]]:[]),['Total',reais(e.total)])
 const resumo=st=>{const e=conta(st);return e.desde?paper(h('Sua economia desde '+DESDE)+linhas(e)):''}
-const telaCashback=st=>{const e=conta(st);return heading('Seu cashback','Dinheiro que voltou dos serviços que você já usa.')+`<div class="darkcard cs-escuro"><small>Cashback em conta</small><h2>${reais(e.cashback)}</h2>Já está na soma da sua economia</div>`+paper(h('De onde veio')+rows(...e.cash.map(([k,v])=>[LINHA[k],reais(v)]),['Total',reais(e.cashback)]))+resumo(st)}
+const telaCashback=st=>{const e=conta(st);return heading('Seu cashback','Dinheiro que voltou dos serviços que você já usa.')+`<div class="darkcard cs-escuro"><small>Cashback em conta</small><h2>${reais(e.cashback)}</h2>Já está na soma da sua economia</div>`+paper(h('De onde veio')+rows(...e.cash.map(([k,v])=>[LINHA[k],reais(v)]),['Total',reais(e.cashback)])+txt('Onde usar e até quando: a confirmar com a iGreen.'))+resumo(st)}
 return {conta,frase,primeiro,miolo,grade,resumo,telaCashback,TOTAL,CASH}
 })()

@@ -34,7 +34,7 @@ const SERV={
  luz:['economia','Ver quanto você economizou','Na conta de luz deste mês','Ver economia'],
  cel:['uso','Ver a internet disponível','Quanto resta e quando renova','Ver internet'],
  seg:['apolice','Ver seu seguro','Próxima parcela e assistência','Ver seguro'],
- rec:['recargas','Ver seu saldo de recarga','E o carregador livre mais perto','Ver recargas'],
+ rec:['saldorec','Ver seu saldo de recarga','E as suas recargas','Ver saldo'],
  club:['club','Ver descontos perto de você','Parceiros do Club para usar hoje','Ver descontos']}
 function passosDe(st){
  st={s:[],...st};const m={feitos:[],andamento:'',novos:[],...st.passos},l=[],k=st.p||st.analise

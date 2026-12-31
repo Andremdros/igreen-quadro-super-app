@@ -40,6 +40,7 @@ function stageTop(n){
 }
 let noPainel=false
 function phone(n,vivo){
+ if(n.p===5)return EletroC.fone(n,vivo)
  celularN++;noPainel=!!vivo
  const id=n.id,home=ehCasa(id),t=tipoDe[id]||{'1.3':'servicos','1.3d':'avisos'}[id],st=estadoDe(n),cart=id==='1.3a'||t==='faturas',bar=temBarra(t)||['1.3b','2.15','3.17'].includes(id)
  return '<div class="phone native '+(home?'nativeHome':'')+'" data-screen="'+id+'">'+(home?casa(n):ehFatura(t)?'<div class="content" '+(/^f(lista|comp|nada)$/.test(t)?'style="bottom:90px"':'')+'>'+Faturas.tela(telaFatura(t),st,stageTop(n))+'</div>'+(/^f(lista|comp|nada)$/.test(t)?Barra.barra('carteira',stBarra(st)):'')+(t==='fcomp'?'<div class="cs-folha">'+drawer(Barra.comprovante(Faturas.lista(st).find(f=>f.grupo==='paga').id,stBarra(st)))+'</div>':''):cart?Barra.tela(stBarra(st)):ehMaterial(t)?'<div class="content cs-mat">'+telaMaterial(matDe(n,st),st)+'</div>':t==='abrirpay'?'<div class="content cs-mat">'+(noPainel?'<iframe class="cs-modulo" title="Abrir a conta Pay" src="pay-conta/index.html"></iframe>':'<img class="cs-modulo" src="pay-conta/capa.jpg" alt="Abrir a conta Pay">')+'</div>':'<div class="content" '+(bar?'style="bottom:90px"':'')+'>'+(t?detalhe(n,stageTop(n)):screen(n))+'</div>'+(bar?Barra.barra(t==='servicos'?'servicos':id==='1.3b'?'perfil':'inicio',st):''))+'<div class="modal-layer"></div></div>'
